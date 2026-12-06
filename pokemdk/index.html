@@ -5690,6 +5690,10 @@ function doImport() {
         const ti = { ...(d.settings.title || {}) };
         ['f1', 'f2'].forEach(k => { if (idMap[ti[k]]) ti[k] = idMap[ti[k]]; });
         S.settings = normSettings({ ...d.settings, title: ti, muted: S.settings.muted });
+        { const M = id => idMap[id] || id, st = S.settings;
+          if (st.town.npcs) st.town.npcs = st.town.npcs.map(M); st.town.heroFighter = M(st.town.heroFighter);
+          st.bar.barman = M(st.bar.barman); if (st.bar.patrons) st.bar.patrons = st.bar.patrons.map(M);
+          if (st.bar.els) st.bar.els.forEach(e => { if (e.f) e.f = M(e.f); }); }
       }
     } else { S.fighters = S.fighters.concat(fighters); S.arenas = S.arenas.concat(arenas); }
     ed.sel = fighters[0]?.id || ed.sel; edA.sel = arenas[0]?.id || edA.sel;
@@ -6162,7 +6166,9 @@ async function twLoad(T) {
   try { await document.fonts.load('20px "Press Start 2P"'); } catch (e) {}
   const ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
   const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
-  const npcF = (T.npcs ? T.npcs.map(getF).filter(Boolean) : S.fighters.slice(0, 6)).slice(0, 8);
+  let npcF = (T.npcs || []).map(getF).filter(Boolean);
+  if (!npcF.length) npcF = S.fighters.slice(0, 6);
+  npcF = npcF.slice(0, 8);
   const [hero, ...ims] = await Promise.all([ld(heroRef), ...npcF.map(f => ld(f.img))]);
   const map = twBuildMap(T);
   const P = (c, r) => [c * 16 + 8, r * 16 + 12];
@@ -6385,7 +6391,18 @@ function normBarEl(e) {
     flip: !!e.flip, text: typeof e.text === 'string' ? e.text.slice(0, 40) : 'GORA!', color: hex(e.color, '#ffffff'), bg: e.bg === '' ? '' : hex(e.bg, '#d52b1e'),
     img: refOr(e.img), f: typeof e.f === 'string' ? e.f : '' };
 }
-function barEls() { const C = S.settings.bar; if (!C.els) { C.els = barDefaultEls(); } return C.els; }
+function barEls() {
+  const C = S.settings.bar; if (!C.els) C.els = barDefaultEls();
+  /* personas cuyo personaje ya no existe (p. ej. tras importar): se les asigna uno de los tuyos */
+  const lost = C.els.filter(e => e.t === 'person' && !getF(e.f));
+  if (lost.length && S.fighters.length) {
+    const used = new Set(C.els.filter(e => e.t === 'person' && getF(e.f)).map(e => e.f));
+    const free = S.fighters.filter(f => !used.has(f.id)).concat(S.fighters);
+    lost.forEach((e, i) => { e.f = free[i % free.length].id; });
+    save();
+  }
+  return C.els;
+}
 function barBuild() {
   const C = S.settings.bar, m = document.createElement('canvas'); m.width = 320; m.height = 180;
   const g = m.getContext('2d'), rnd = twRand(11), px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
@@ -6604,7 +6621,8 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keyup', e => { if (!BAR.open) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; BAR.keys[k] = false; });
 function townCard() {
   const T = S.settings.town, fo = cur => `<option value="">— Automático —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
-  const npcs = T.npcs || S.fighters.slice(0, 6).map(f => f.id);
+  let npcs = (T.npcs || []).filter(id => getF(id));
+  if (!npcs.length) npcs = S.fighters.slice(0, 6).map(f => f.id);
   return `<div class="card">
     <h3>🏘️ El pueblo <span class="arow"><button class="btn primary sm" data-act="twPlay">▶ Probar el pueblo</button></span></h3>
     <p class="tip">Después de la secuencia inicial apareces en el pueblo. Te mueves con las flechas (o WASD) o tocando el suelo, y tienes que entrar por la puerta del bar.</p>
@@ -6940,7 +6958,7 @@ $('#tForm').addEventListener('click', e => {
   }
   const np = e.target.closest('[data-twnpc]');
   if (np) {
-    const T = S.settings.town, id = np.dataset.twnpc; let L = T.npcs || S.fighters.slice(0, 6).map(f => f.id);
+    const T = S.settings.town, id = np.dataset.twnpc; let L = (T.npcs || []).filter(x => getF(x)); if (!L.length) L = S.fighters.slice(0, 6).map(f => f.id);
     L = L.includes(id) ? L.filter(x => x !== id) : L.concat(id).slice(-8);
     T.npcs = L; save(); renderTitleEditor(); return;
   }
