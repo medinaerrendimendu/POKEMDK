@@ -294,6 +294,32 @@ body.th-ab .vs-l{background:linear-gradient(135deg,#5e0f09,#d52b1e)}
 body.th-ab .vs-r{background:linear-gradient(225deg,#00361a,#009b48)}
 body.th-ab .vs-big{font-family:var(--ab-sten);color:#fff;text-shadow:1cqmin 1cqmin 0 #000,-.4cqmin -.4cqmin 0 #d52b1e}
 body.th-ab .vs-name{font-family:var(--ab-font);letter-spacing:2px}
+/* ---- combate con estilo ezker abertzale ---- */
+body.th-ab .arena{border:4px solid #f4f1ea;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 0 0 5px #d52b1e}
+body.th-ab .hud{background:#f4f1ea;color:#111;border:3px solid #111;border-radius:2px;box-shadow:5px 5px 0 #000;font-family:var(--ab-font);font-size:clamp(9px,1.9cqw,18px);letter-spacing:.5px;clip-path:polygon(0 3%,100% 0,99% 100%,1% 97%)}
+body.th-ab .hud[class*="hpos-0"]{border-top:7px solid #d52b1e}
+body.th-ab .hud[class*="hpos-1"]{border-top:7px solid #009b48}
+body.th-ab .hud.active{outline-color:#d52b1e}
+body.th-ab .hud-name .n{text-transform:uppercase}
+body.th-ab .hpbar b{color:#d52b1e;font-family:var(--ab-font)}
+body.th-ab .hp-num{font-family:var(--ab-font)}
+body.th-ab .box{background:repeating-linear-gradient(45deg,transparent 0 26px,rgba(0,155,72,.12) 26px 34px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(0,155,72,.12) 26px 34px),#141414;border:4px solid #f4f1ea;border-top:0;border-radius:0 0 4px 4px;box-shadow:0 0 0 5px #d52b1e}
+body.th-ab .msg{background:#f4f1ea;color:#111;border:4px solid #111;border-radius:2px;font-family:var(--ab-font);font-size:clamp(14px,1.9vw,20px);letter-spacing:.5px;line-height:1.45;box-shadow:5px 5px 0 #d52b1e;transform:rotate(-.4deg)}
+body.th-ab .move{background:#f4f1ea;color:#111;border:3px solid #111;border-left:12px solid var(--c,#8d99ae);border-radius:2px;font-family:var(--ab-font);font-size:clamp(14px,1.6vw,18px);letter-spacing:.5px;text-transform:uppercase}
+body.th-ab .move:nth-child(odd){transform:rotate(-.6deg)}
+body.th-ab .move:nth-child(even){transform:rotate(.6deg)}
+body.th-ab .move:hover{background:#fff;box-shadow:4px 4px 0 #d52b1e;transform:translateY(-2px)}
+body.th-ab .move small{font-family:'Nunito',sans-serif;text-transform:none;letter-spacing:0;color:#555}
+body.th-ab .move.mega{background:linear-gradient(90deg,#ffe1dc,#f4f1ea)}
+body.th-ab .move.mega.on{background:#d52b1e;color:#fff}
+body.th-ab .move.mega.on small{color:#ffe1dc}
+body.th-ab .rcard{background:#f4f1ea;color:#111;border:4px solid #111;border-radius:2px;box-shadow:10px 10px 0 #d52b1e;transform:rotate(-1deg)}
+body.th-ab .rcard h3{font-family:var(--ab-font);font-size:clamp(24px,4cqw,40px);letter-spacing:1px;text-transform:uppercase;font-weight:400}
+body.th-ab #rematchBtn{background:#d52b1e;border-color:#111;color:#fff;font-family:var(--ab-font);letter-spacing:1px;font-weight:400;font-size:17px}
+body.th-ab #rematchBtn::before{content:'BERRIRO! · '}
+body.th-ab #backBtn{font-family:var(--ab-font);letter-spacing:.5px;font-weight:400;font-size:16px}
+body.th-ab .result{background:rgba(20,6,4,.6)}
+body.th-ab:has(#battle:not([hidden])){background:radial-gradient(ellipse at 50% 0%,#3a0d0a,#0c0c0c 70%) fixed}
 .mlist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .mlist .file-btn{align-self:flex-start}
 .setup-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
