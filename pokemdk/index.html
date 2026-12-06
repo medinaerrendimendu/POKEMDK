@@ -74,6 +74,8 @@ body.sel-on{background:transparent}
 .bar-help{position:absolute;left:12px;top:14px;color:#ffe8c2;font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:8px}
 body.bar-lock{overflow:hidden}
 @media (max-width:700px),(max-height:500px){.bar-help{display:none}}
+.tw-blds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+.tw-bld{border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .bar-props{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:rgba(0,0,0,.25);border:2px solid #ffd166;border-radius:10px;padding:10px}
 .bar-props > b{flex-basis:100%}
 .bar-props .bp-s{min-width:180px}
@@ -411,6 +413,11 @@ body.th-menu #setup::after{content:'★ Prezio herrikoiak · BEZa barne · Gora 
 body.th-menu .bag-h[data-eu]::before{content:attr(data-eu);display:block;flex-basis:100%;font-family:var(--mn-serif);font-style:italic;font-size:.45em;letter-spacing:2px;color:#7b6a55}
 body.th-menu .bag-h{flex-wrap:wrap}
 @media (max-width:700px){body.th-menu .sf-grid{grid-template-columns:1fr}body.th-menu .sf-tile::before{display:none}body.th-menu .sf-stage-h[data-menu]::before{font-size:28px}}
+@media (pointer:coarse),(max-width:820px){
+  #startBtn,.bar-hint,.arc-modes button.on,.arc-fmts button.on,.sf-vs,.sf-turn{animation:none!important}
+  #setup{backdrop-filter:none!important}
+  .result{backdrop-filter:none!important}
+}
 .mlist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .mlist .file-btn{align-self:flex-start}
 .setup-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1861,7 +1868,12 @@ function normTown(x) {
     npcNames: Array.isArray(x.npcNames) ? x.npcNames.filter(n => typeof n === 'string').slice(0, 8) : null,
     npcs: Array.isArray(x.npcs) ? x.npcs.filter(i => typeof i === 'string').slice(0, 8) : null,
     musics: normList(Array.isArray(x.musics) ? x.musics : x.music ? [{ ref: x.music, refTrim: x.musicTrim }] : []), musicMode: oneOf(x.musicMode === 'own' ? 'title' : x.musicMode, ['title', 'synth', 'none'], 'title'),
-    roof1: hex(x.roof1, '#d1495b'), roof2: hex(x.roof2, '#3a86ff'), roof3: hex(x.roof3, '#2a9d8f'), grass: hex(x.grass, '#7ccf5a') };
+    roof1: hex(x.roof1, '#d1495b'), roof2: hex(x.roof2, '#3a86ff'), roof3: hex(x.roof3, '#2a9d8f'), grass: hex(x.grass, '#7ccf5a'),
+    wall1: hex(x.wall1, '#f4eee0'), wall2: hex(x.wall2, '#f4eee0'), wall3: hex(x.wall3, '#f4eee0'),
+    door1: hex(x.door1, '#7f5539'), door2: hex(x.door2, '#7f5539'), door3: hex(x.door3, '#7f5539'),
+    label1: typeof x.label1 === 'string' ? x.label1.slice(0, 14) : '', label2: typeof x.label2 === 'string' ? x.label2.slice(0, 14) : '',
+    msg1: typeof x.msg1 === 'string' ? x.msg1.slice(0, 120) : 'La puerta está cerrada. Aquí no vive nadie... de momento.', msg2: typeof x.msg2 === 'string' ? x.msg2.slice(0, 120) : '¡Ep! Esta casa está cerrada. El ambiente está en el bar.',
+    img1: refOr(x.img1), img2: refOr(x.img2), img3: refOr(x.img3), flags: x.flags !== false };
 }
 function normBar(x) {
   x = x && typeof x === 'object' ? x : {};
@@ -1869,7 +1881,7 @@ function normBar(x) {
     barmanName: str(x.barmanName, 'Camarero', 20), barman: typeof x.barman === 'string' ? x.barman : '', barmanImg: refOr(x.barmanImg),
     patrons: Array.isArray(x.patrons) ? x.patrons.filter(i => typeof i === 'string').slice(0, 8) : null, barmanF: typeof x.barmanF === 'string' ? x.barmanF.slice(0, 40) : '',
     wall: hex(x.wall, '#6b4226'), floor: hex(x.floor, '#c08552'), counter: hex(x.counter, '#a0522d'), musics: normList(x.musics),
-    els: Array.isArray(x.els) ? x.els.map(e => normBarEl(e)).filter(Boolean).slice(0, 60) : null };
+    els: Array.isArray(x.els) ? x.els.map(e => normBarEl(e)).filter(Boolean).slice(0, 60) : null, signAdded: !!x.signAdded };
 }
 function normIntro(x) {
   if (!x || typeof x !== 'object') x = {};
@@ -3071,7 +3083,7 @@ function renderSetup() {
     const o0 = B.sel[0].indexOf(f.id), o1 = B.sel[1].indexOf(f.id);
     return `<button class="sf-tile ${o0 >= 0 ? 's0' : ''} ${o1 >= 0 ? 's1' : ''}" data-sfid="${f.id}" title="${esc(f.name)}" data-price="${((f.hp + f.atk + f.def + f.spd) / 25).toFixed(2).replace('.', ',')} €" data-desc="Bizitza ${f.hp} · Erasoa ${f.atk} · Defentsa ${f.def} · Abiadura ${f.spd}">
       ${o0 >= 0 ? `<span class="t0">1P${n > 1 ? ' ' + (o0 + 1) : ''}</span>` : ''}${o1 >= 0 ? `<span class="t1">${B.mode === 'cpu' ? 'CPU' : '2P'}${n > 1 ? ' ' + (o1 + 1) : ''}</span>` : ''}
-      ${f.transform.enabled ? '<span class="mg">✨</span>' : ''}<img src="${esc(src(f.img))}" alt=""><b>${esc(f.name)}</b></button>`;
+      ${f.transform.enabled ? '<span class="mg">✨</span>' : ''}<img src="${esc(thumbSrc(f.img))}" data-thref="${esc(f.img)}" alt="" decoding="async"><b>${esc(f.name)}</b></button>`;
   }).join('');
 }
 /* paneles grandes de cada bando */
@@ -3628,6 +3640,24 @@ async function resolveTurn(actions) {
   await endTurn();
   beginTurn();
 }
+/* miniaturas: las fotos grandes de los personajes se reducen para la cuadrícula de selección (mucho más rápido en móviles) */
+const THUMB = {}, THUMB_BUSY = {};
+function thumbSrc(ref, h = 128) {
+  if (!ref) return '';
+  if (THUMB[ref]) return THUMB[ref];
+  if (!THUMB_BUSY[ref]) {
+    THUMB_BUSY[ref] = true;
+    const im = new Image();
+    im.onload = () => {
+      if (im.height <= h * 1.3) { THUMB[ref] = src(ref); return; }
+      const c = document.createElement('canvas'); c.height = h; c.width = Math.max(1, Math.round(im.width * h / im.height));
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+      c.toBlob(b => { if (!b) return; THUMB[ref] = URL.createObjectURL(b); document.querySelectorAll('img[data-thref]').forEach(x => { if (x.dataset.thref === ref) x.src = THUMB[ref]; }); }, 'image/png');
+    };
+    im.src = src(ref);
+  }
+  return src(ref);
+}
 /* público del bar: tus personajes animan cuando hay golpes fuertes */
 const CROWD_SHOUTS = ['¡AUPA!', '¡GORA!', '¡OSTIA!', '¡HORI DA!', '¡TOMA YA!', '¡IIIEPA!', '¡ZORIONAK!', '¡BEGIRA!'];
 function crowdSetup() {
@@ -3656,12 +3686,6 @@ function crowdCheer(big) {
   const d = B.crowd; if (!d || !d.isConnected) return;
   d.classList.remove('cheer'); void d.offsetWidth; d.classList.add('cheer');
   crowdRoar(big);
-  const imgs = $$('img', d), im = imgs[Math.floor(Math.random() * imgs.length)];
-  if (!im) return;
-  const b = document.createElement('span'); b.className = 'crowd-shout';
-  b.textContent = CROWD_SHOUTS[Math.floor(Math.random() * CROWD_SHOUTS.length)];
-  b.style.left = (im.offsetLeft + im.offsetWidth / 2) + 'px';
-  d.appendChild(b); setTimeout(() => b.remove(), 1400);
   if (big) setTimeout(() => crowdCheer(false), 500);
 }
 function setHP(C, v) {
@@ -4279,7 +4303,7 @@ function onTrimInput(el) {
   if (info) { drawWave($('canvas', box), info, trim); $('.dur', box).textContent = trimText(info, trim); }
   save();
 }
-const IMG_MAX = { 'tw:hero': 300, 'bar:barmanImg': 300, 'in:img': 700, 'in:bg': 1400, 'itset:icon': 200, 'it:img': 200, 'sel:bg': 1400, 'sel:logo': 800, 'ti:bg': 1400, 'ti:logo': 800, 'f:img': 400, 'tf:img': 400, 'f:poseAtk': 400, 'f:poseHurt': 400, 'ar:bg': 1400, 'ar:platImg': 500 };
+const IMG_MAX = { 'tw:img1': 480, 'tw:img2': 480, 'tw:img3': 560, 'tw:hero': 300, 'bar:barmanImg': 300, 'in:img': 700, 'in:bg': 1400, 'itset:icon': 200, 'it:img': 200, 'sel:bg': 1400, 'sel:logo': 800, 'ti:bg': 1400, 'ti:logo': 800, 'f:img': 400, 'tf:img': 400, 'f:poseAtk': 400, 'f:poseHurt': 400, 'ar:bg': 1400, 'ar:platImg': 500 };
 function rerenderFor(key) {
   if (/^(mm|tim|inm):/.test(key)) {
     [S.settings.menuMusics, S.settings.title.musics, S.settings.intro.musics].forEach(L => { for (let i = L.length - 1; i >= 0; i--) if (!L[i].ref) L.splice(i, 1); });
@@ -6358,8 +6382,19 @@ const edT = { tm: 0, phone: false };
 const TW = { open: false };
 function twShade(hex, d) { const n = parseInt(hex.slice(1), 16); const c = s => clamp(((n >> s) & 255) + d, 0, 255); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 function twRand(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+/* reduce una imagen grande a un lienzo pequeño: dibujarla cada fotograma es mucho más rápido (sobre todo en móviles) */
+function shrinkImg(im, h) {
+  if (!im) return null;
+  if (im.height <= h * 1.2) return im;
+  const c = document.createElement('canvas'); c.height = h; c.width = Math.max(1, Math.round(im.width * h / im.height));
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+  return c;
+}
+/* lienzos más ligeros en móviles: la mitad de resolución y 30 imágenes por segundo */
+const LOWPOWER = matchMedia('(pointer:coarse)').matches || innerWidth < 900;
+const CANVAS_K = LOWPOWER ? .5 : 1;
 /* mapa de 20 x 26 casillas de 16 px */
-function twBuildMap(T) {
+function twBuildMap(T, bims = {}) {
   const W = 20, H = 26, m = document.createElement('canvas'); m.width = W * 16; m.height = H * 16;
   const g = m.getContext('2d'), rnd = twRand(7);
   const grid = Array.from({ length: H }, () => Array(W).fill('g'));
@@ -6387,16 +6422,24 @@ function twBuildMap(T) {
   }
   /* bordes del agua */
   g.strokeStyle = '#1d6fa5'; g.lineWidth = 2; g.strokeRect(2 * 16 + 1, 15 * 16 + 1, 6 * 16 - 2, 5 * 16 - 2);
-  const house = (c, r, w, h, roof, door, label) => {
+  const house = (c, r, w, h, roof, door, label, wall = '#f4eee0', doorC = '#7f5539', im = null) => {
     const x = c * 16, y = r * 16, rh = 26, wh = h * 16 - rh;
+    if (im) {
+      /* imagen propia del edificio: se ajusta a su sitio y queda pixelada */
+      px(x + 2, y + h * 16 - 2, w * 16, 4, 'rgba(0,0,0,.18)');
+      const bw = w * 16 + 6, bh = h * 16 + 8, sc = Math.min(bw / im.width, bh / im.height), iw = im.width * sc, ih = im.height * sc;
+      g.imageSmoothingEnabled = false; g.drawImage(im, x - 3 + (bw - iw) / 2, y - 8 + (bh - ih), iw, ih);
+      const dx = (door - c) * 16 + x + 3;
+      return { dx: dx + 5, dy: y + h * 16 };
+    }
     px(x + 2, y + h * 16 - 2, w * 16, 4, 'rgba(0,0,0,.18)');
-    px(x, y + rh, w * 16, wh, '#f4eee0'); px(x, y + h * 16 - 4, w * 16, 4, '#c9bfa8');
+    px(x, y + rh, w * 16, wh, wall); px(x, y + h * 16 - 4, w * 16, 4, twShade(wall, -40));
     px(x - 3, y, w * 16 + 6, rh, roof);
     for (let k = 4; k < rh; k += 5) px(x - 3, y + k, w * 16 + 6, 1, twShade(roof, -35));
     px(x - 3, y, w * 16 + 6, 3, twShade(roof, 40)); px(x - 3, y + rh - 3, w * 16 + 6, 3, twShade(roof, -60));
     px(x + w * 16 - 20, y - 8, 8, 10, '#8d99ae'); px(x + w * 16 - 21, y - 9, 10, 3, '#6c7589');
     for (let k = 0; k < w; k++) if (k !== door - c) { const wx = x + k * 16 + 3; px(wx, y + rh + 6, 10, 8, '#3d405b'); px(wx + 1, y + rh + 7, 8, 6, '#8ecae6'); px(wx + 1, y + rh + 7, 3, 2, '#e0fbfc'); }
-    const dx = (door - c) * 16 + x + 3; px(dx, y + h * 16 - 18, 10, 14, '#5e3a1e'); px(dx + 1, y + h * 16 - 17, 8, 13, '#7f5539'); px(dx + 7, y + h * 16 - 11, 1, 2, '#ffd166');
+    const dx = (door - c) * 16 + x + 3; px(dx, y + h * 16 - 18, 10, 14, twShade(doorC, -35)); px(dx + 1, y + h * 16 - 17, 8, 13, doorC); px(dx + 7, y + h * 16 - 11, 1, 2, '#ffd166');
     if (label) {
       g.font = '6px "Press Start 2P", monospace'; const tw = Math.min(w * 16 - 8, g.measureText(label).width + 8);
       const lx = x + w * 8 - tw / 2, ly = y + rh + 2;
@@ -6405,13 +6448,13 @@ function twBuildMap(T) {
     }
     return { dx: dx + 5, dy: y + h * 16 };
   };
-  const h1 = house(2, 3, 5, 5, T.roof1, 4), h2 = house(13, 3, 5, 5, T.roof2, 15);
-  const h3 = house(12, 15, 7, 6, T.roof3, 15, T.building.toUpperCase());
+  const h1 = house(2, 3, 5, 5, T.roof1, 4, (T.label1 || '').toUpperCase(), T.wall1, T.door1, bims.img1), h2 = house(13, 3, 5, 5, T.roof2, 15, (T.label2 || '').toUpperCase(), T.wall2, T.door2, bims.img2);
+  const h3 = house(12, 15, 7, 6, T.roof3, 15, T.building.toUpperCase(), T.wall3, T.door3, bims.img3);
   /* cartel del pueblo */
   px(11 * 16 + 7, 23 * 16 + 4, 2, 12, '#7f5539'); px(11 * 16, 23 * 16 - 2, 16, 9, '#a0703c'); px(11 * 16 + 1, 23 * 16 - 1, 14, 7, '#c98d4e');
   const flowers = [];
   for (let i = 0; i < 60; i++) { const c = 1 + Math.floor(rnd() * 18), r = 2 + Math.floor(rnd() * 22); if (grid[r][c] === 'g') flowers.push({ x: c * 16 + 4 + Math.floor(rnd() * 8), y: r * 16 + 4 + Math.floor(rnd() * 8), c: ['#ef476f', '#ffd166', '#ffffff', '#c77dff'][i % 4], p: rnd() * 6 }); }
-  grid[20][15] = 'D';
+  grid[20][15] = 'D'; grid[7][4] = 'H1'; grid[7][15] = 'H2';
   return { cv: m, W: m.width, H: m.height, h1, h2, h3, flowers, grid };
 }
 /* dónde está el protagonista en el segundo t: sale de casa, habla y entra en el bar */
@@ -6425,7 +6468,7 @@ function twDrawSprite(g, im, x, y, h, flip) {
 }
 /* dibuja el fotograma del segundo t (lienzo final de 1280 x 720) */
 /* ---- pueblo jugable ---- */
-function twWalkable(map, c, r) { const k = map.grid[r] && map.grid[r][c]; return k === 'g' || k === 'p' || k === 'D' || k === 'f2'; }
+function twWalkable(map, c, r) { const k = map.grid[r] && map.grid[r][c]; return k === 'g' || k === 'p' || k === 'D' || k === 'H1' || k === 'H2' || k === 'f2'; }
 function twTileAt(map, x, y) { return [Math.floor(x / 16), Math.floor(y / 16)]; }
 function twPath(map, sx, sy, tx, ty) {
   const W = 20, H = 26, [sc, sr] = twTileAt(map, sx, sy);
@@ -6457,8 +6500,9 @@ async function twLoad(T) {
   let npcF = (T.npcs || []).map(getF).filter(Boolean);
   if (!npcF.length) npcF = S.fighters.slice(0, 6);
   npcF = npcF.slice(0, 8);
-  const [hero, ...ims] = await Promise.all([ld(heroRef), ...npcF.map(f => ld(f.img))]);
-  const map = twBuildMap(T);
+  const [hero0, b1, b2, b3, ...ims0] = await Promise.all([ld(heroRef), ld(T.img1), ld(T.img2), ld(T.img3), ...npcF.map(f => ld(f.img))]);
+  const hero = shrinkImg(hero0, 64), ims = ims0.map(im => shrinkImg(im, 56));
+  const map = twBuildMap(T, { img1: shrinkImg(b1, 140), img2: shrinkImg(b2, 140), img3: shrinkImg(b3, 160) });
   const P = (c, r) => [c * 16 + 8, r * 16 + 12];
   const routes = [
     [P(1, 11), P(18, 11)], [P(9, 3), P(9, 23)], [P(10, 12), P(18, 12)], [P(15, 9), P(15, 11), P(11, 11)],
@@ -6484,7 +6528,7 @@ function twDraw(R, t) {
   l.fillStyle = 'rgba(255,255,255,.55)';
   for (let k = 0; k < 9; k++) { const wx = 40 + (k * 37 + t * 9) % 80, wy = 15 * 16 + 10 + (k * 23) % 60 - camY + Math.sin(t * 2 + k) * 2; l.fillRect(Math.round(wx), Math.round(wy), 5, 1); }
   for (const f of map.flowers) { const y = f.y - camY; if (y < -4 || y > 184) continue; const o = Math.sin(t * 3 + f.p) > 0 ? 1 : 0; l.fillStyle = '#2d6a4f'; l.fillRect(f.x + 1, y + 2, 1, 3); l.fillStyle = f.c; l.fillRect(f.x + o, y, 3, 3); l.fillStyle = '#ffd166'; l.fillRect(f.x + 1 + o, y + 1, 1, 1); }
-  { const d = map.h3, fy = d.dy - 30 - camY, wv = k => Math.sin(t * 4 + k) * .8;
+  if (T.flags && !T.img3) { const d = map.h3, fy = d.dy - 30 - camY, wv = k => Math.sin(t * 4 + k) * .8;
     if (fy > -60 && fy < 200) {
       const by = fy - 12, cols = ['#d52b1e', '#009b48', '#ffffff', '#f2c100', '#111111'];
       l.fillStyle = '#5c4033'; l.fillRect(12 * 16 + 2, by - 1, 7 * 16 - 4, 1);
@@ -6574,8 +6618,12 @@ function twStep(R, dt) {
     if (dx) h.flip = dx < 0;
     h.moving = true;
   } else h.moving = false;
-  const [c, r] = twTileAt(map, h.x, h.y - 2);
-  if (map.grid[r] && map.grid[r][c] === 'D') twEnterBar(R);
+  const [c, r] = twTileAt(map, h.x, h.y - 2), tk = map.grid[r] && map.grid[r][c];
+  if (tk === 'D') twEnterBar(R);
+  else if (tk === 'H1' || tk === 'H2') {
+    const i = tk[1], T = R.T; h.y = r * 16 + 16 + 10; R.path = null; TW.keys = {};
+    sfx('select'); twSay(R, [T['msg' + i] || 'Está cerrado.'], T['label' + i] || (i === '1' ? 'Casa roja' : 'Casa azul'));
+  }
 }
 async function twEnterBar(R) {
   if (R.leaving) return; R.leaving = true; R.path = null; sfx('appear');
@@ -6596,7 +6644,8 @@ async function showTown(done, preview) {
   el.innerHTML = `<canvas width="1280" height="720"></canvas><button class="in-skip" type="button">Saltar ⏭</button><button class="ts-snd" type="button" hidden>🔈 Toca para activar la música</button>
     <div class="bar-help">⬅️➡️⬆️⬇️ / toca el suelo para andar · entra en el bar</div>`;
   el.hidden = false; document.body.classList.add('ts-lock');
-  const cv = $('canvas', el), g = cv.getContext('2d');
+  const cv = $('canvas', el); cv.width = 1280 * CANVAS_K; cv.height = 720 * CANVAS_K;
+  const g = cv.getContext('2d'); g.setTransform(CANVAS_K, 0, 0, CANVAS_K, 0, 0);
   g.fillStyle = '#000'; g.fillRect(0, 0, 1280, 720);
   const R = await twLoad(T); R.g = g; TW.R = R;
   if (!TW.open) return;
@@ -6608,7 +6657,8 @@ async function showTown(done, preview) {
   let last = performance.now();
   const loop = now => {
     if (!TW.open) return;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (LOWPOWER && now - last < 30) { TW.raf = requestAnimationFrame(loop); return; }
+    const dt = Math.min(.06, (now - last) / 1000); last = now;
     if (R.fade > 0 && !R.leaving) R.fade = Math.max(0, R.fade - dt * 2);
     twStep(R, dt); twDraw(R, now / 1000);
     TW.raf = requestAnimationFrame(loop);
@@ -6694,11 +6744,12 @@ function barmanFighter() {
   return S.fighters.find(f => !inBar.has(f.id)) || S.fighters[S.fighters.length - 1] || null;
 }
 /* ---- elementos editables del bar ---- */
-const BAR_EL_TYPES = { ik: 'Ikurriña', ar: 'Arrano beltza', text: 'Cartel', img: 'Imagen', table: 'Mesa', person: 'Persona' };
+const BAR_EL_TYPES = { sign: 'Rótulo del bar', ik: 'Ikurriña', ar: 'Arrano beltza', text: 'Cartel', img: 'Imagen', table: 'Mesa', person: 'Persona' };
 function barDefaultEls() {
   const C = S.settings.bar, ids = (C.patrons || S.fighters.slice(0, 6).map(f => f.id)).slice(0, 8);
   const spots = [[42, 128], [80, 122], [108, 153], [143, 150], [183, 131], [218, 126], [238, 160], [272, 156]];
   const E = [
+    { t: 'sign', x: 160, y: 19, s: 1, text: S.settings.town.building, color: '#2b1a0c', bg: '#e9c46a' },
     { t: 'ik', x: 38, y: 38, s: 1 }, { t: 'ar', x: 282, y: 38, s: 1 },
     { t: 'ik', x: 77, y: 63, s: .55 }, { t: 'ar', x: 243, y: 63, s: .55 },
     { t: 'ik', x: 100, y: 82, s: .4 }, { t: 'ar', x: 220, y: 82, s: .4 },
@@ -6716,6 +6767,7 @@ function normBarEl(e) {
 }
 function barEls() {
   const C = S.settings.bar; if (!C.els) C.els = barDefaultEls();
+  if (!C.signAdded) { C.signAdded = true; if (!C.els.some(e => e.t === 'sign')) C.els.unshift(normBarEl({ t: 'sign', x: 160, y: 19, s: 1, text: S.settings.town.building, color: '#2b1a0c', bg: '#e9c46a' })); }
   /* personas cuyo personaje ya no existe (p. ej. tras importar): se les asigna uno de los tuyos */
   const lost = C.els.filter(e => e.t === 'person' && !getF(e.f));
   if (lost.length && S.fighters.length) {
@@ -6748,9 +6800,10 @@ function barElBox(e, R) {
   if (e.t === 'table') { w = 28 * e.s; h = 20 * e.s; }
   if (e.t === 'person' || e.t === 'img') { const im = R && R.ims[e.id]; h = (e.t === 'person' ? 24 : 30) * e.s; w = im ? h * im.width / im.height : h * .8; }
   if (e.t === 'text') { const tw = R && R.textW ? R.textW(e) : e.text.length * 6 * e.s; w = tw + 8 * e.s; h = 14 * e.s; }
+  if (e.t === 'sign') { const tw = R && R.signW ? R.signW(e) : e.text.length * 7 * e.s; w = Math.max(40 * e.s, tw + 18 * e.s); h = 14 * e.s; }
   return { x: e.x - w / 2, y: e.y - h, w, h };
 }
-const barLayer = e => e.t === 'table' || e.t === 'person' ? 'floor' : e.y <= 64 ? 'wall' : e.y <= 88 ? 'counter' : 'floor';
+const barLayer = e => e.t === 'sign' || e.t === 'text' ? 'top' : e.t === 'table' || e.t === 'person' ? 'floor' : e.y <= 64 ? 'wall' : e.y <= 88 ? 'counter' : 'floor';
 function barDrawEl(l, e, R, t) {
   const b = barElBox(e, R);
   if (e.t === 'ik') drawIkurrina(l, Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h));
@@ -6777,14 +6830,17 @@ function barDraw(R, t) {
   for (const x of [128, 136, 144]) { l.fillStyle = '#adb5bd'; l.fillRect(x, 56, 2, 8); l.fillStyle = '#dee2e6'; l.fillRect(x - 1, 55, 4, 2); }
   for (const x of [190, 200]) { l.fillStyle = 'rgba(255,214,102,.9)'; l.fillRect(x, 59, 5, 5); l.fillStyle = '#fff'; l.fillRect(x, 58, 5, 2); }
   els.filter(e => barLayer(e) === 'counter' && e.t !== 'text').forEach(e => barDrawEl(l, e, R, t));
-  const things = els.filter(e => barLayer(e) === 'floor' && e.t !== 'text').map(e => ({ y: e.y, draw: () => barDrawEl(l, e, R, t) }));
+  const things = els.filter(e => barLayer(e) === 'floor').map(e => ({ y: e.y, draw: () => barDrawEl(l, e, R, t) }));
   if (R.hero && R.h) things.push({ y: R.h.y, draw: () => { if (R.h.alpha <= 0) return; l.globalAlpha = R.h.alpha; twDrawSprite(l, R.hero, R.h.x, R.h.y - (R.h.moving ? Math.abs(Math.sin(t * 11)) * 2 : 0), 28, R.h.flip); l.globalAlpha = 1; } });
   things.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   g.imageSmoothingEnabled = false; g.drawImage(R.lb, 0, 0, 1280, 720);
   const font = n => `${n}px "Press Start 2P", monospace`;
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#2b1a0c'; g.fillRect(470, 20, 340, 56); g.fillStyle = '#e9c46a'; g.fillRect(476, 26, 328, 44);
-  g.fillStyle = '#2b1a0c'; g.font = font(26); g.fillText(S.settings.town.building.toUpperCase(), 640, 49, 310);
+  els.filter(e => e.t === 'sign').forEach(e => {
+    const b = barElBox(e, R), X = b.x * 4, Y = b.y * 4, W = b.w * 4, H = b.h * 4;
+    g.fillStyle = twShade(e.bg || '#e9c46a', -110); g.fillRect(X - 6, Y - 6, W + 12, H + 12); g.fillStyle = e.bg || '#e9c46a'; g.fillRect(X, Y, W, H);
+    g.fillStyle = e.color; g.font = font(Math.round(26 * e.s)); g.fillText(e.text.toUpperCase(), e.x * 4, Y + H / 2 + 1, W - 12);
+  });
   g.fillStyle = '#ffd166'; g.font = font(11); g.fillText('ZONA DE', 1196, 326); g.fillText('COMBATE', 1196, 343);
   /* carteles de texto, nítidos */
   els.filter(e => e.t === 'text').forEach(e => {
@@ -6801,13 +6857,15 @@ async function barPrepare(cv) {
   const T = S.settings.town, els = barEls();
   const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
   const bmRef = C.barmanImg || (barmanFighter() || {}).img || S.settings.intro.img;
-  const [hero, barman] = await Promise.all([ld(heroRef), ld(bmRef)]);
+  const [hero0, barman0] = await Promise.all([ld(heroRef), ld(bmRef)]);
+  const hero = shrinkImg(hero0, 64), barman = shrinkImg(barman0, 96);
   const ims = {};
-  await Promise.all(els.map(async e => { const ref = e.t === 'person' ? (getF(e.f) || {}).img : e.t === 'img' ? e.img : null; if (ref) ims[e.id] = await ld(ref); }));
+  await Promise.all(els.map(async e => { const ref = e.t === 'person' ? (getF(e.f) || {}).img : e.t === 'img' ? e.img : null; if (ref) ims[e.id] = shrinkImg(await ld(ref), e.t === 'person' ? Math.ceil(56 * e.s) : Math.ceil(80 * e.s)); }));
   const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
   const g = cv.getContext('2d'), mg = document.createElement('canvas').getContext('2d');
   const R = { lb, l: lb.getContext('2d'), g, base: barBuild(), hero, barman, ims, fade: 0,
-    textW: e => { mg.font = `${Math.round(40 * e.s)}px 'Anton', Impact, sans-serif`; return mg.measureText(e.text).width / 4; } };
+    textW: e => { mg.font = `${Math.round(40 * e.s)}px 'Anton', Impact, sans-serif`; return mg.measureText(e.text).width / 4; },
+    signW: e => { mg.font = `${Math.round(26 * e.s)}px "Press Start 2P", monospace`; return mg.measureText(e.text.toUpperCase()).width / 4; } };
   return R;
 }
 function barBlocked(x, y) {
@@ -6850,12 +6908,14 @@ async function showBar() {
     <div class="bar-help">⬅️➡️⬆️⬇️ / toca el suelo para andar · habla con el camarero</div>`;
   el.hidden = false; document.body.classList.add('bar-lock');
   barMusic();
+  { const cv = $('canvas', el); cv.width = 1280 * CANVAS_K; cv.height = 720 * CANVAS_K; cv.getContext('2d').setTransform(CANVAS_K, 0, 0, CANVAS_K, 0, 0); }
   const R = BAR.R = await barPrepare($('canvas', el));
   R.h = { x: 160, y: 174, flip: false, moving: false, alpha: 1 }; R.fade = 1;
   let last = performance.now();
   const loop = now => {
     if (!BAR.open) return;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (LOWPOWER && now - last < 30) { BAR.raf = requestAnimationFrame(loop); return; }
+    const dt = Math.min(.06, (now - last) / 1000); last = now;
     if (R.fade > 0 && !BAR.leaving) R.fade = Math.max(0, R.fade - dt * 2.5);
     barStep(R, dt);
     barDraw(R, now / 1000);
@@ -6981,7 +7041,6 @@ function townCard() {
       <label class="check full"><input type="checkbox" data-tw="enabled" ${T.enabled ? 'checked' : ''}> Mostrar el pueblo al abrir</label>
       <label>Nombre del pueblo<input type="text" maxlength="22" value="${esc(T.name)}" data-tw="name"></label>
       <label>Subtítulo<input type="text" maxlength="40" value="${esc(T.sub)}" data-tw="sub"></label>
-      <label>Nombre del bar (cartel)<input type="text" maxlength="14" value="${esc(T.building)}" data-tw="building"></label>
       ${T.lines.map((l, k) => `<label class="full">Frase ${k + 1} del protagonista al llegar<input type="text" maxlength="90" value="${esc(l)}" data-tw="l${k}"></label>`).join('')}
     </div>
     <div class="imgrow" style="margin:12px 0">
@@ -6989,12 +7048,22 @@ function townCard() {
       <div class="fields">
         <label class="full">O usa un personaje como protagonista<select data-tw="heroFighter">${fo(T.heroFighter)}</select></label>
         <p class="note full">Si no eliges nada sale la foto de la secuencia inicial.</p>
-        <label>Tejado casa 1<input type="color" value="${T.roof1}" data-tw="roof1"></label>
-        <label>Tejado casa 2<input type="color" value="${T.roof2}" data-tw="roof2"></label>
-        <label>Tejado del bar<input type="color" value="${T.roof3}" data-tw="roof3"></label>
         <label>Césped<input type="color" value="${T.grass}" data-tw="grass"></label>
       </div>
     </div>
+    <div class="sec-t">🏠 Edificios</div>
+    <div class="tw-blds">${[['1', 'Casa roja (la tuya)'], ['2', 'Casa azul'], ['3', 'El bar']].map(([i, nm]) => `<div class="tw-bld">
+      <b>${nm}</b>
+      <div class="fields">
+        ${i === '3' ? `<label class="full">Nombre del bar (cartel)<input type="text" maxlength="14" value="${esc(T.building)}" data-tw="building"></label>` : `<label class="full">Cartel encima de la puerta<input type="text" maxlength="14" value="${esc(T['label' + i])}" data-tw="label${i}" placeholder="(sin cartel)"></label>`}
+        <label>Tejado<input type="color" value="${T['roof' + i]}" data-tw="roof${i}"></label>
+        <label>Paredes<input type="color" value="${T['wall' + i]}" data-tw="wall${i}"></label>
+        <label>Puerta<input type="color" value="${T['door' + i]}" data-tw="door${i}"></label>
+        ${i === '3' ? `<label class="check"><input type="checkbox" data-tw="flags" ${T.flags ? 'checked' : ''}> Banderas y banderines en la fachada</label>` : `<label class="full">Qué pasa si intentas entrar<input type="text" maxlength="120" value="${esc(T['msg' + i])}" data-tw="msg${i}"></label>`}
+      </div>
+      ${imgSlot('tw:img' + i, T['img' + i], 'Imagen propia del edificio (opcional)', { optional: true })}
+      <p class="note">Si subes una imagen (por ejemplo una foto de la fachada) sustituye al dibujo y se ve pixelada.</p>
+    </div>`).join('')}</div>
     <div class="sec-t">Quién pasea por el pueblo (máx. 8)</div>
     <div class="on-team" style="margin-bottom:12px">${S.fighters.map(f => { const on = npcs.includes(f.id); return `<button type="button" class="btn sm ${on ? 'primary' : ''}" data-twnpc="${f.id}">${on ? '✔ ' : ''}${esc(f.name)}</button>`; }).join('')}</div>
     <div><span class="lbl">🎵 Música del pueblo</span>${musicList('twm', T.musics, 'Sin canciones: sonará la opción de abajo.')}</div>
@@ -7033,6 +7102,7 @@ function barElProps() {
   const fo = S.fighters.map(f => opt(f.id, e.f, esc(f.name))).join('');
   return `<div class="bar-props"><b>${BAR_EL_TYPES[e.t]}</b>
     <label class="bp-s">Tamaño<input type="range" min="20" max="400" value="${Math.round(e.s * 100)}" data-bae="s"></label>
+    ${e.t === 'sign' ? `<label>Texto<input type="text" maxlength="40" value="${esc(e.text)}" data-bae="text"></label><label>Color del texto<input type="color" value="${e.color}" data-bae="color"></label><label>Fondo<input type="color" value="${e.bg || '#e9c46a'}" data-bae="bg"></label>` : ''}
     ${e.t === 'text' ? `<label>Texto<input type="text" maxlength="40" value="${esc(e.text)}" data-bae="text"></label><label>Color<input type="color" value="${e.color}" data-bae="color"></label><label class="check"><input type="checkbox" data-bae="bgOn" ${e.bg ? 'checked' : ''}> Con fondo</label>${e.bg ? `<label>Fondo<input type="color" value="${e.bg}" data-bae="bg"></label>` : ''}` : ''}
     ${e.t === 'person' ? `<label>Quién<select data-bae="f">${fo}</select></label>` : ''}
     ${e.t === 'img' ? imgSlot(`bare:${e.id}:img`, e.img, 'Imagen', { optional: true }) : ''}
@@ -7050,7 +7120,7 @@ function barPrevXY(e) {
 }
 function barHit(p) {
   const R = BARED.R, els = barEls();
-  const order = [...els.filter(e => e.t === 'text'), ...els.filter(e => barLayer(e) === 'floor' && e.t !== 'text').sort((a, b) => b.y - a.y), ...els.filter(e => barLayer(e) === 'counter' && e.t !== 'text'), ...els.filter(e => barLayer(e) === 'wall' && e.t !== 'text')];
+  const order = [...els.filter(e => e.t === 'text' || e.t === 'sign'), ...els.filter(e => barLayer(e) === 'floor' && e.t !== 'text').sort((a, b) => b.y - a.y), ...els.filter(e => barLayer(e) === 'counter' && e.t !== 'text'), ...els.filter(e => barLayer(e) === 'wall' && e.t !== 'text')];
   return order.find(e => { const b = barElBox(e, R); return p.x >= b.x - 2 && p.x <= b.x + b.w + 2 && p.y >= b.y - 2 && p.y <= b.y + b.h + 2; });
 }
 function barEdSave() { save(); paintBarPrev(); }
@@ -7089,7 +7159,9 @@ async function paintTownPrev() {
 function onTownField(e) {
   const el = e.target; if (!el.dataset || !el.dataset.tw) return;
   const T = S.settings.town, k = el.dataset.tw;
-  if (k === 'enabled' || k === 'once') T[k] = el.checked;
+  if (k === 'enabled' || k === 'once' || k === 'flags') T[k] = el.checked;
+  else if (/^label\d$/.test(k)) T[k] = String(el.value).slice(0, 14);
+  else if (/^msg\d$/.test(k)) T[k] = String(el.value).slice(0, 120);
   else if (/^l\d$/.test(k)) T.lines[+k[1]] = String(el.value).slice(0, 90);
   else if (k === 'name') T.name = String(el.value).slice(0, 22) || 'PUEBLO';
   else if (k === 'sub') T.sub = String(el.value).slice(0, 40);
