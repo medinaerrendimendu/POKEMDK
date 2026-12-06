@@ -64,6 +64,22 @@ body.sel-on{background:transparent}
 .bal.over .bal-bar i{background:#ff4d4d}
 .bal .arow{flex-wrap:wrap}
 #introScr{position:fixed;inset:0;z-index:160;background:#000}
+#barScr{position:fixed;inset:0;z-index:130;background:#1a0f08;container-type:size}
+#barScr canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block;cursor:pointer}
+#barScr .in-skip{position:absolute;top:14px;right:14px;left:auto;z-index:2}
+.bar-hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:var(--pixel);font-size:clamp(11px,1.6vw,16px);background:linear-gradient(180deg,#ffd166,#f77f00);color:#1d1d1d;border:3px solid #fff;box-shadow:0 0 0 3px #000,0 0 18px rgba(255,190,11,.6);padding:12px 20px;border-radius:6px;cursor:pointer;animation:startPulse 1.2s ease-in-out infinite;white-space:nowrap;z-index:2}
+.bar-dlg{z-index:3;cursor:default}
+.bar-opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.bar-opts .btn{font-size:clamp(12px,2.2cqmin,18px)}
+.bar-help{position:absolute;left:12px;top:14px;color:#ffe8c2;font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:8px}
+body.bar-lock{overflow:hidden}
+@media (max-width:700px),(max-height:500px){.bar-help{display:none}}
+#townScr{position:fixed;inset:0;z-index:165;background:#000;display:flex;align-items:center;justify-content:center}
+#townScr canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#townScr .in-skip{position:absolute;top:14px;left:14px;z-index:2}
+#townScr .ts-snd{z-index:2}
+.tw-frame{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;margin:8px 0 12px}
+.tw-frame canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 .in{position:absolute;inset:0;overflow:hidden;container-type:size;background:radial-gradient(circle at 50% 40%,var(--c2) 0,var(--c1) 70cqmax);font-family:var(--pixel);user-select:none;-webkit-user-select:none;cursor:pointer}
 .in .ts-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
 .in-pic{position:absolute;left:50%;top:5cqh;height:58cqh;width:90cqw;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;animation:inAppear 1.1s ease both}
@@ -75,6 +91,16 @@ body.sel-on{background:transparent}
 .in-next{position:absolute;right:3cqmin;bottom:1.6cqmin;color:#e63946;animation:tsBlink .8s steps(1) infinite}
 .in-skip{position:absolute;top:12px;left:12px;z-index:5;background:rgba(0,0,0,.5);color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font-weight:800;font-family:var(--sans);font-size:13px}
 .in-choice{position:absolute;left:3cqw;right:3cqw;top:3cqh;bottom:31cqh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;cursor:default;font-family:var(--sans)}
+#bagScr{position:fixed;inset:0;z-index:140;background:radial-gradient(ellipse at top,#2b2f63,#0b0c1a 70%);overflow:auto;padding:18px}
+.bag-box{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px;animation:vsInL .35s cubic-bezier(.2,.9,.2,1) both}
+.bag-top{display:flex;align-items:center;gap:10px}
+.bag-tag{font-family:var(--pixel);font-size:12px;padding:8px 14px;color:#fff;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);background:#e63946}
+.bag-box.p2 .bag-tag{background:#3a86ff}
+.bag-cnt{margin-left:auto;font-family:var(--pixel);font-size:14px;color:var(--accent)}
+.bag-h{font-family:var(--pixel);font-size:clamp(16px,3vw,28px);color:#fff;text-shadow:3px 3px 0 #c1121f;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px}
+.bag-h img{height:1.6em;width:1.6em;object-fit:contain}
+.bag-box.p2 .bag-h{text-shadow:3px 3px 0 #1d4ed8}
+.bag-ok{align-self:center;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);border-radius:4px}
 .in-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .in-item{position:relative;background:#f8f8f8;color:#282828;border:3px solid #383848;border-left:10px solid var(--c);border-radius:12px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px;font-family:var(--sans)}
 .in-item img{height:48px;width:48px;object-fit:contain}
@@ -90,6 +116,124 @@ body.sel-on{background:transparent}
 .rnd-card img{height:80px;width:80px;object-fit:contain}
 .rnd-card b{font-size:12px;text-align:center}
 @keyframes rndIn{from{transform:rotateY(90deg) scale(.6);opacity:0}}
+/* ---- selección estilo lucha ---- */
+.sf{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:6px}
+.sf-side{position:relative;border-radius:14px;overflow:hidden;min-height:250px;cursor:pointer;border:3px solid transparent;transition:border-color .15s,transform .15s;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 55%,#000) 0%,color-mix(in srgb,var(--sc) 18%,#0b0c18) 70%);display:flex;flex-direction:column}
+.sf-side.p1{--sc:#e63946;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.sf-side.p2{--sc:#3a86ff;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
+.sf-side.act{border-color:#fff;box-shadow:inset 0 0 40px color-mix(in srgb,var(--sc) 60%,transparent)}
+.sf-side::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 6px,transparent 6px 18px);pointer-events:none}
+.sf-tag{position:absolute;top:8px;font-family:var(--pixel);font-size:12px;color:#fff;background:var(--sc);padding:5px 10px;border-radius:6px;z-index:2;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.p1 .sf-tag{left:10px}.p2 .sf-tag{right:10px}
+.sf-turn{position:absolute;top:36px;font-size:11px;font-weight:800;color:#fff;opacity:.9;z-index:2;animation:tsBlink 1s steps(1) infinite}
+.p1 .sf-turn{left:12px}.p2 .sf-turn{right:12px}
+.sf-por{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:34px 10px 0;min-height:150px;position:relative;z-index:1}
+.sf-por img{max-height:190px;max-width:90%;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35));animation:sfPop .35s cubic-bezier(.3,1.6,.5,1)}
+.sf-por .sf-q{font-family:var(--pixel);font-size:60px;color:rgba(255,255,255,.25)}
+@keyframes sfPop{from{transform:scale(.7) translateY(10%);opacity:.3}}
+.sf-info{position:relative;z-index:1;background:rgba(0,0,0,.55);padding:8px 12px 10px}
+.sf-name{font-family:var(--pixel);font-size:14px;color:#fff;text-shadow:2px 2px 0 var(--sc);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p2 .sf-info{text-align:right}
+.sf-stats{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;font-size:10px;font-weight:800;color:#dfe3ff}
+.sf-bar{height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.sf-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffbe0b,#fb5607)}
+.sf-slots{display:flex;gap:6px;margin-top:8px}
+.p2 .sf-slots{justify-content:flex-end}
+.sf-slot{width:38px;height:38px;border-radius:8px;border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.sf-slot img{width:100%;height:100%;object-fit:contain}
+.sf-slot i{position:absolute;left:2px;top:0;font-size:9px;font-style:normal;font-weight:900;color:#fff;text-shadow:0 1px 2px #000}
+.sf-slot.full{border-style:solid;border-color:var(--sc)}
+.sf-tools{display:flex;gap:6px;margin-top:8px}.p2 .sf-tools{justify-content:flex-end}
+.sf-vs{align-self:center;font-family:var(--pixel);font-size:34px;color:#ffbe0b;text-shadow:3px 3px 0 #c1121f,-1px -1px 0 #000;animation:sfVs 1.6s ease-in-out infinite}
+@keyframes sfVs{50%{transform:scale(1.15) rotate(-4deg)}}
+.sf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin:14px 0 6px;padding:8px;border-radius:12px;background:rgba(0,0,0,.35);border:2px solid var(--line)}
+.sf-tile{position:relative;aspect-ratio:1;border-radius:8px;border:3px solid #2b2f55;background:radial-gradient(circle at 50% 35%,#3a3f75,#14162b);padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;transition:transform .1s}
+.sf-tile:hover{transform:translateY(-3px);border-color:#fff}
+.sf-tile img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.sf-tile b{font-size:10px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 2px #000}
+.sf-tile.s0{border-color:#e63946}.sf-tile.s1{border-color:#3a86ff}.sf-tile.s0.s1{border-color:#c77dff}
+.sf-tile .t0,.sf-tile .t1{position:absolute;top:2px;font-family:var(--pixel);font-size:8px;color:#fff;padding:2px 4px;border-radius:4px}
+.sf-tile .t0{left:2px;background:#e63946}.sf-tile .t1{right:2px;background:#3a86ff}
+.sf-tile .mg{position:absolute;bottom:18px;right:3px;font-size:12px}
+.sf-stage-h{font-family:var(--pixel);font-size:11px;color:var(--accent);margin:14px 0 6px;letter-spacing:1px}
+.sf-stages{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.sf-stages .apick{flex:0 0 170px;scroll-snap-align:start;transition:transform .15s}
+.sf-stages .apick.on{transform:scale(1.06)}
+#vsScr{position:fixed;inset:0;z-index:145;overflow:hidden;background:#000;cursor:pointer;container-type:size}
+.vs-half{position:absolute;top:0;bottom:0;width:58%;display:flex;flex-direction:column;justify-content:flex-end;padding:4cqh 4cqw}
+.vs-l{left:0;background:linear-gradient(135deg,#7a0010,#e63946);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);animation:vsInL .45s cubic-bezier(.2,.9,.2,1) both}
+.vs-r{right:0;background:linear-gradient(225deg,#001a5e,#3a86ff);clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);align-items:flex-end;animation:vsInR .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes vsInL{from{transform:translateX(-100%)}}@keyframes vsInR{from{transform:translateX(100%)}}
+.vs-imgs{display:flex;align-items:flex-end;gap:1cqw;height:62cqh;width:68%}
+.vs-r .vs-imgs{flex-direction:row-reverse}
+.vs-imgs img{flex:1 1 0;min-width:0}
+.vs-imgs img{height:100%;max-width:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 1cqh 0 rgba(0,0,0,.4))}
+.vs-imgs img+img{height:78%;opacity:.9}
+.vs-name{overflow-wrap:anywhere}
+.vs-many .vs-name{font-size:clamp(11px,2.6cqmin,28px)}
+@media (orientation:portrait){
+  .vs-half{width:100%;height:56%;padding:3cqh 5cqw}
+  .vs-l{top:0;bottom:auto;clip-path:polygon(0 0,100% 0,100% 80%,0 100%);justify-content:flex-start;padding-top:6cqh}
+  .vs-r{top:auto;bottom:0;clip-path:polygon(0 20%,100% 0,100% 100%,0 100%)}
+  .vs-imgs{height:34cqh;width:92%}
+  .vs-imgs{height:30cqh}
+  .vs-name{max-width:92%;margin:1.5cqh 0 0}
+  .vs-big{top:56%}
+}
+.vs-name{font-family:var(--pixel);font-size:clamp(14px,3.6cqmin,40px);color:#fff;text-shadow:.4cqmin .4cqmin 0 #000;margin-top:2cqh;max-width:70%}
+.vs-r .vs-name{text-align:right}
+.vs-big{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-family:var(--pixel);font-size:clamp(50px,18cqmin,200px);color:#ffbe0b;text-shadow:1cqmin 1cqmin 0 #c1121f,-.3cqmin -.3cqmin 0 #000;animation:vsBig .5s .35s cubic-bezier(.3,1.8,.5,1) both;z-index:2}
+@keyframes vsBig{from{transform:translate(-50%,-50%) scale(4);opacity:0}}
+.vs-flash{position:absolute;inset:0;background:#fff;animation:vsFlash .5s .35s both;pointer-events:none;z-index:3}
+@keyframes vsFlash{0%{opacity:0}20%{opacity:.9}100%{opacity:0}}
+@media (max-width:820px){
+  .sf{grid-template-columns:1fr 1fr;gap:6px}.sf-vs{display:none}
+  .sf-side{min-height:200px}.sf-por img{max-height:120px}.sf-name{font-size:10px}
+  .sf-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .sf-stages .apick{flex-basis:140px}
+}
+/* ---- menús estilo arcade ---- */
+#setup .setup-h #selTitle{font-family:var(--pixel);font-size:clamp(14px,2.2vw,22px);color:var(--accent);text-shadow:3px 3px 0 #c1121f,0 0 18px rgba(255,190,11,.35);letter-spacing:1px;text-transform:uppercase}
+#setup .setup-h{border-bottom:3px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+#setup .setup-h .btn{background:#14162b;border-color:#3b3f63}
+.arc-modes{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px}
+.arc-modes button,.arc-fmts button{position:relative;border:3px solid #3b3f63!important;border-radius:6px!important;background:linear-gradient(180deg,#2d3160,#15172e)!important;color:#cfd3ff!important;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);padding:12px 18px!important;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .1s,filter .15s}
+.arc-modes button:hover,.arc-fmts button:hover{filter:brightness(1.25)}
+.arc-modes .mi{font-size:26px;line-height:1}
+.arc-modes b,.arc-fmts b{font-family:var(--pixel);font-size:12px;letter-spacing:1px}
+.arc-modes small,.arc-fmts small{font-size:11px;font-weight:700;opacity:.8}
+.arc-modes button.on,.arc-fmts button.on{background:linear-gradient(180deg,#ffd166,#f77f00)!important;color:#1d1d1d!important;border-color:#fff!important;box-shadow:0 0 0 2px #000,0 0 22px rgba(255,190,11,.55);animation:arcOn 1.4s ease-in-out infinite}
+.arc-modes button.on::before,.arc-fmts button.on::before{content:'▶';position:absolute;left:9%;top:50%;transform:translateY(-50%);font-size:12px;animation:tsBlink .8s steps(1) infinite}
+@keyframes arcOn{50%{filter:brightness(1.12)}}
+.arc-fmts{display:grid!important;grid-template-columns:repeat(5,1fr);gap:8px}
+.arc-fmts button{padding:9px 14px!important}
+.st-big{position:relative;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 3px #000,0 10px 30px rgba(0,0,0,.4);aspect-ratio:21/8;max-height:260px;width:100%}
+.st-big .athumb{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;height:100%}
+.st-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
+.st-info{position:absolute;left:16px;bottom:12px;right:60px}
+.st-num{font-family:var(--pixel);font-size:10px;color:var(--accent)}
+.st-name{font-family:var(--pixel);font-size:clamp(14px,2.6vw,26px);color:#fff;text-shadow:3px 3px 0 #000;margin:6px 0 4px}
+.st-mus{font-size:12px;color:#dfe3ff;font-weight:700}
+.st-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.55);color:#fff;font-size:18px;z-index:2}
+.st-nav.l{left:10px}.st-nav.r{right:10px}
+.st-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px}
+.st-th{flex:0 0 120px;border:3px solid #2b2f55;border-radius:8px;background:#14162b;padding:4px;color:#fff;text-align:left;cursor:pointer}
+.st-th .athumb{aspect-ratio:16/9}
+.st-th b{display:block;font-size:11px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-th.on{border-color:var(--accent);box-shadow:0 0 12px rgba(255,190,11,.5)}
+#startBtn{font-size:clamp(16px,2vw,22px);padding:20px 54px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);border-radius:4px;background:linear-gradient(180deg,#ffd166,#f77f00 55%,#d62828);color:#1d1d1d;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:none;animation:startPulse 1.2s ease-in-out infinite}
+@keyframes startPulse{50%{filter:brightness(1.2) drop-shadow(0 0 14px rgba(255,190,11,.8))}}
+@media (max-width:820px){
+  .arc-modes{grid-template-columns:1fr}
+  .arc-modes button{flex-direction:row;justify-content:center;gap:10px;padding:10px!important}
+  .arc-modes small{display:none}
+  .arc-fmts{grid-template-columns:repeat(3,1fr)}
+  .st-big{aspect-ratio:16/8}
+}
+#arenaPick.sf-stages{display:block!important;grid-template-columns:none!important}
+.arc-fmts b{white-space:nowrap}
+@media (max-width:820px){.arc-fmts b{font-size:10px}.arc-fmts button{padding:9px 6px!important;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}.st-big{aspect-ratio:16/9}.st-info{left:60px;right:60px;bottom:8px}.st-mus{display:none}}
 .mlist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .mlist .file-btn{align-self:flex-start}
 .setup-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -495,28 +639,27 @@ body.ts-lock{overflow:hidden}
   <section id="view-battle">
     <div id="setup" class="panel">
       <div id="selLogo" hidden></div>
-      <h2 class="setup-h"><span id="selTitle">Prepara el combate</span><span class="arow"><button class="btn sm" id="itemsBtn" type="button" title="Crear y editar los objetos de la mochila">🎒 Objetos</button><button class="btn sm" id="selSkinBtn" type="button" title="Cambiar colores, fondo y logo de esta pantalla">🎨 Personalizar</button><button class="btn sm" id="menuMusicBtn" type="button" title="Elegir la música de esta pantalla">🎵 Música</button></span></h2>
-      <div class="mode" id="modeRow">
-        <button data-mode="cpu" class="on">🤖 Contra la CPU</button>
-        <button data-mode="pvp">🎮 2 jugadores (mismo dispositivo)</button>
-        <button data-mode="online">🌐 Online</button>
+      <h2 class="setup-h"><span id="selTitle">Prepara el combate</span><span class="arow"><button class="btn sm" id="barBtn" type="button" title="Volver al bar">🍺 Bar</button><button class="btn sm" id="itemsBtn" type="button" title="Crear y editar los objetos de la mochila">🎒 Objetos</button><button class="btn sm" id="selSkinBtn" type="button" title="Cambiar colores, fondo y logo de esta pantalla">🎨 Personalizar</button><button class="btn sm" id="menuMusicBtn" type="button" title="Elegir la música de esta pantalla">🎵 Música</button></span></h2>
+      <div class="sf-stage-h">MODO DE JUEGO</div>
+      <div class="mode arc-modes" id="modeRow">
+        <button data-mode="cpu" class="on"><span class="mi">🤖</span><b>1 JUGADOR</b><small>Contra la CPU</small></button>
+        <button data-mode="pvp"><span class="mi">🎮</span><b>VERSUS</b><small>2 jugadores en este dispositivo</small></button>
+        <button data-mode="online"><span class="mi">🌐</span><b>ONLINE</b><small>Sala con tus amigos</small></button>
       </div>
-      <div class="mode" id="formatRow">
-        <button data-format="single" class="on">👤 Individual (1 vs 1)</button>
-        <button data-format="double">👥 Por parejas (2 vs 2)</button>
-        <button data-format="triple">🔁 3 vs 3 (relevos)</button>
-        <button data-format="rnd1">🎲 Aleatorio 1 vs 1</button>
-        <button data-format="rnd3">🎲 Aleatorio 3 vs 3</button>
+      <div class="sf-stage-h" id="fmtH">FORMATO</div>
+      <div class="mode arc-fmts" id="formatRow">
+        <button data-format="single" class="on"><b>1 VS 1</b><small>Individual</small></button>
+        <button data-format="double"><b>2 VS 2</b><small>Parejas</small></button>
+        <button data-format="triple"><b>3 VS 3</b><small>Relevos</small></button>
+        <button data-format="rnd1"><b>🎲 1 VS 1</b><small>Aleatorio</small></button>
+        <button data-format="rnd3"><b>🎲 3 VS 3</b><small>Aleatorio</small></button>
       </div>
       <div id="pickArea">
-        <h3 class="sub">Escenario</h3>
-        <div class="arena-picks" id="arenaPick"></div>
-        <p class="note rnd-note" hidden style="margin:14px 0">🎲 Los personajes de los dos bandos se sortean al pulsar «¡A combatir!».</p>
-        <div class="pickers">
-          <div><h3 class="sub"><span id="p0Title">Jugador 1</span><button class="link" data-clear="0" hidden>Vaciar</button></h3><div class="pick-grid" id="pick0"></div></div>
-          <div class="vs">VS</div>
-          <div><h3 class="sub"><span id="p1Title">Rival (CPU)</span><button class="link" data-clear="1" hidden>Vaciar</button></h3><div class="pick-grid" id="pick1"></div></div>
-        </div>
+        <div class="sf" id="sfTop"></div>
+        <p class="note rnd-note" hidden style="margin:14px 0;text-align:center">🎲 Los personajes de los dos bandos se sortean al pulsar «¡A combatir!».</p>
+        <div class="sf-grid" id="sfGrid"></div>
+        <div class="sf-stage-h">ELIGE ESCENARIO</div>
+        <div class="sf-stages" id="arenaPick"></div>
         <button class="big-btn" id="startBtn">¡A COMBATIR!</button>
       </div>
       <div id="onlineArea" hidden></div>
@@ -589,7 +732,8 @@ body.ts-lock{overflow:hidden}
 
 <div id="selBg" hidden></div>
 <div id="titleScr" hidden></div>
-<div id="introScr" hidden></div>
+<div id="vsScr" hidden></div><div id="bagScr" hidden></div>
+<div id="introScr" hidden></div><div id="townScr" hidden></div><div id="barScr" hidden></div>
 <div class="modal" id="modal" hidden><div class="card" id="modalCard"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -1307,13 +1451,66 @@ const VFX_WHEN = { start: 'Al empezar', impact: 'Al impactar', end: 'Al terminar
 const VANISH_LABEL = { fade: 'Desvanecerse', up: 'Subir volando', down: 'Hundirse en el suelo', teleport: 'Teletransporte (destello)' };
 const STAT_SHORT = { atk: 'ATQ', def: 'DEF', spd: 'VEL' };
 const STAT_PHRASE = { atk: 'El ataque', def: 'La defensa', spd: 'La velocidad' };
+const STAT_NAME = { atk: 'Ataque', def: 'Defensa', spd: 'Velocidad' };
+const FX_STATS = ['atk', 'def', 'spd'];
+/* cambios de estadística: fx.stat/fx.amount es el primero y fx.extra los demás */
+function normExtra(arr, main) {
+  return (Array.isArray(arr) ? arr : []).map(e => ({ stat: FX_STATS.includes(e && e.stat) ? e.stat : null, amount: Math.round(clamp(Number(e && e.amount) || 0, -3, 3)) }))
+    .filter((e, i, A) => e.stat && e.amount && e.stat !== main && A.findIndex(x => x.stat === e.stat) === i).slice(0, 2);
+}
+function fxList(fx) { if (!fx || !fx.stat || fx.stat === 'none') return []; return [{ stat: fx.stat, amount: fx.amount }, ...(fx.extra || []).filter(e => e.stat !== fx.stat && e.amount)]; }
+function fxAmounts(fx) { const o = { atk: 0, def: 0, spd: 0 }; fxList(fx).forEach(e => { o[e.stat] = e.amount; }); return o; }
+function setFxAmounts(fx, o) {
+  const L = FX_STATS.filter(k => o[k]).map(k => ({ stat: k, amount: o[k] }));
+  if (!L.length) { fx.stat = 'none'; fx.extra = []; return; }
+  fx.stat = L[0].stat; fx.amount = L[0].amount; fx.extra = L.slice(1);
+}
+const fxParts = fx => fxList(fx).map(e => `${STAT_SHORT[e.stat]} ${e.amount > 0 ? '+' : ''}${e.amount}`).join(', ');
+function fxStatSelects(o, attr, rerender) {
+  return FX_STATS.map(k => `<label>${STAT_NAME[k]}<select ${attr}="${k}"${rerender ? ' data-rerender' : ''}>${[3, 2, 1, 0, -1, -2, -3].map(n => `<option value="${n}" ${n === (o[k] || 0) ? 'selected' : ''}>${n === 0 ? 'No cambia' : (n > 0 ? '+' : '') + n + (n > 0 ? ' (sube)' : ' (baja)')}</option>`).join('')}</select></label>`).join('');
+}
 const ENTRY_LABEL = { throw: 'Lanzar un objeto (tipo ball)', slide: 'Entrar deslizándose', drop: 'Caer desde arriba', flash: 'Aparecer con un destello', fade: 'Aparecer poco a poco' };
 const TRANS_LABEL = { bars: 'Barras que se abren', flash: 'Destellos', circle: 'Círculo que se abre', none: 'Ninguna' };
 const IDLE_LABEL = { breathe: 'Respirar', float: 'Flotar', bounce: 'Botar', sway: 'Balancearse', none: 'Quieto' };
 
 function normTrim(t) {
   if (!t || typeof t !== 'object') return null;
-  return { start: Math.max(0, Number(t.start) || 0), end: Math.max(0, Number(t.end) || 0), vol: clamp(Number(t.vol ?? 1), 0, 1) };
+  return { start: Math.max(0, Number(t.start) || 0), end: Math.max(0, Number(t.end) || 0), vol: clamp(Number(t.vol ?? 1), 0, 1),
+    fadeIn: clamp(Number(t.fadeIn) || 0, 0, 10), fadeOut: t.fadeOut == null ? null : clamp(Number(t.fadeOut) || 0, 0, 10) };
+}
+/* fundido de salida por defecto para todos los audios subidos (música 1,5 s, efectos 0,3 s) */
+const FADE_MUSIC_KEYS = /^(music|winMusic|ref)Trim$/;
+function applyDefaultFades(root) {
+  let changed = false;
+  const walk = o => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) return o.forEach(walk);
+    for (const k of Object.keys(o)) {
+      if (k.endsWith('Trim') && k.length > 4 && typeof o[k.slice(0, -4)] === 'string' && o[k.slice(0, -4)]) {
+        if (!o[k] || typeof o[k] !== 'object') o[k] = { start: 0, end: 0, vol: 1, fadeIn: 0, fadeOut: null };
+        if (o[k].fadeOut == null) { o[k].fadeOut = FADE_MUSIC_KEYS.test(k) ? 1.5 : .3; if (o[k].fadeIn == null) o[k].fadeIn = 0; changed = true; }
+      } else if (o[k] && typeof o[k] === 'object') walk(o[k]);
+    }
+  };
+  walk(root);
+  return changed;
+}
+/* aplica fundidos de entrada/salida a un <audio> según su recorte; devuelve la función que lo para */
+function fadeEnvelope(a, base, st, en, fi, fo) {
+  if (!(fi > 0) && !(fo > 0)) return () => {};
+  const step = () => {
+    const end = en > st ? en : (isFinite(a.duration) ? a.duration : Infinity), len = end - st;
+    const fI = Math.min(fi || 0, len / 2), fO = Math.min(fo || 0, len / 2), t = a.currentTime;
+    let k = 1;
+    if (fI > 0) k = Math.min(k, (t - st) / fI);
+    if (fO > 0 && isFinite(end)) k = Math.min(k, (end - t) / fO);
+    a.volume = clamp(base() * clamp(k, 0, 1), 0, 1);
+  };
+  if (fi > 0) a.volume = 0;
+  const id = setInterval(step, 40);
+  const stop = () => clearInterval(id);
+  ['ended', 'error', 'emptied'].forEach(ev => a.addEventListener(ev, stop, { once: true }));
+  return stop;
 }
 function normAtk(a = {}) {
   const p = a.proj || {}, fx = a.fx || {};
@@ -1377,7 +1574,8 @@ function normAtk(a = {}) {
       stat: oneOf(fx.stat, ['none', 'atk', 'def', 'spd'], kind === 'stat' ? 'atk' : 'none'),
       target: fx.target === 'foe' ? 'foe' : 'self',
       amount: num(fx.amount, 1, -3, 3) || 1,
-      chance: num(fx.chance, 100, 1, 100)
+      chance: num(fx.chance, 100, 1, 100),
+      extra: normExtra(fx.extra, fx.stat)
     },
     sound: refOr(a.sound), soundTrim: normTrim(a.soundTrim),
     hitSound: refOr(a.hitSound), hitSoundTrim: normTrim(a.hitSoundTrim)
@@ -1450,7 +1648,7 @@ function normItem(o = {}) {
   if (!o || typeof o !== 'object') o = {};
   return { id: typeof o.id === 'string' && o.id ? o.id : uid(), name: str(o.name, 'Objeto', 20), img: refOr(o.img), qty: num(o.qty, 1, 1, 9),
     target: o.target === 'foe' ? 'foe' : 'self', heal: num(o.heal, 0, 0, 100), cure: !!o.cure,
-    stat: oneOf(o.stat, ['none', 'atk', 'def', 'spd'], 'none'), amount: num(o.amount, 1, -3, 3) || 1,
+    stat: oneOf(o.stat, ['none', 'atk', 'def', 'spd'], 'none'), amount: num(o.amount, 1, -3, 3) || 1, extra: normExtra(o.extra, o.stat),
     status: oneOf(o.status, ['none', ...ST_KEYS], 'none'), dmg: num(o.dmg, 0, 0, 100), color: hex(o.color, '#4cc9f0'),
     sound: refOr(o.sound), soundTrim: normTrim(o.soundTrim) };
 }
@@ -1472,6 +1670,24 @@ const INTRO_TEXTS = [
   '¡Buena elección! {objetos}… ya veremos si te sirven de algo.',
   '¡Tu aventura en POKEMDK está a punto de empezar! ¡Vamos allá!'
 ];
+function normTown(x) {
+  x = x && typeof x === 'object' ? x : {};
+  const L = Array.isArray(x.lines) ? x.lines : [], DL = ['¡Por fin ha llegado el día!', 'Hoy empieza tu aventura en POKEMDK.', '¡Tus amigos ya te están esperando!'];
+  return { enabled: x.enabled !== false, once: !!x.once, seen: !!x.seen,
+    name: str(x.name, 'PUEBLO MDK', 22), sub: typeof x.sub === 'string' ? x.sub.slice(0, 40) : 'Donde empieza la aventura',
+    building: (b => b === 'GIMNASIO' ? 'KIRRULI' : b)(str(x.building, 'KIRRULI', 14)),
+    lines: [0, 1, 2].map(i => typeof L[i] === 'string' ? L[i].slice(0, 90) : DL[i]),
+    hero: refOr(x.hero), heroFighter: typeof x.heroFighter === 'string' ? x.heroFighter : '',
+    npcs: Array.isArray(x.npcs) ? x.npcs.filter(i => typeof i === 'string').slice(0, 8) : null,
+    musicMode: oneOf(x.musicMode, ['title', 'own', 'synth', 'none'], 'title'), music: refOr(x.music), musicTrim: normTrim(x.musicTrim),
+    roof1: hex(x.roof1, '#d1495b'), roof2: hex(x.roof2, '#3a86ff'), roof3: hex(x.roof3, '#2a9d8f'), grass: hex(x.grass, '#7ccf5a') };
+}
+function normBar(x) {
+  x = x && typeof x === 'object' ? x : {};
+  return { enabled: x.enabled !== false, greet: typeof x.greet === 'string' ? x.greet.slice(0, 140) : 'Kaixo! Zer nahi duzu? ¿Qué te pongo?',
+    barmanName: str(x.barmanName, 'Camarero', 20), barman: typeof x.barman === 'string' ? x.barman : '', barmanImg: refOr(x.barmanImg),
+    patrons: Array.isArray(x.patrons) ? x.patrons.filter(i => typeof i === 'string').slice(0, 8) : null };
+}
 function normIntro(x) {
   if (!x || typeof x !== 'object') x = {};
   const col = (v, d) => /^#[0-9a-f]{6}$/i.test(v || '') ? v : d;
@@ -1529,7 +1745,10 @@ function normSettings(s = {}) {
     tts: (t => ({ intro: t.intro !== false, voice: typeof t.voice === 'string' ? t.voice : '', accent: oneOf(t.accent, Object.keys(ACCENTS), 'es'),
       rate: clamp(Number(t.rate ?? 1) || 1, .5, 2), pitch: clamp(Number(t.pitch ?? .8), 0, 2) }))(s.tts && typeof s.tts === 'object' ? s.tts : {}),
     intro: normIntro(s.intro),
+    town: normTown(s.town),
+    bar: normBar(s.bar),
     myBag: Array.isArray(s.myBag) ? s.myBag.filter(x => typeof x === 'string').slice(0, 12) : [],
+    myBag2: Array.isArray(s.myBag2) ? s.myBag2.filter(x => typeof x === 'string').slice(0, 12) : [],
     balance: { on: !s.balance || s.balance.on !== false, budget: num(s.balance && s.balance.budget, 11, 0, 60) },
     muted: !!s.muted
   };
@@ -1628,8 +1847,11 @@ function playClip(ref, vol, trim, force) {
     a._fin = fin;
   });
   if (AUDIO_COL) AUDIO_COL.push(a._done);
-  a.volume = clamp((vol ?? S.settings.sfxVol) * (t.vol ?? 1), 0, 1);
+  const baseVol = clamp((vol ?? S.settings.sfxVol) * (t.vol ?? 1), 0, 1);
+  a.volume = baseVol;
   const st = t.start || 0, en = t.end || 0;
+  const envStop = fadeEnvelope(a, () => baseVol, st, en, t.fadeIn, t.fadeOut);
+  a.addEventListener('pause', envStop, { once: true });
   const go = () => {
     try { if (st) a.currentTime = st; } catch (e) {}
     a.play().then(() => { if (en > st) a._stop = setTimeout(() => a.pause(), (en - st) * 1000); }).catch(() => a._fin());
@@ -1698,6 +1920,8 @@ const Music = {
       const a = this.el = new Audio(src(ref));
       this.mult = t.vol ?? 1;
       a.volume = clamp(S.settings.musicVol * this.mult, 0, 1);
+      a._envStop = fadeEnvelope(a, () => clamp(S.settings.musicVol * this.mult, 0, 1), st, en, t.fadeIn, t.fadeOut);
+      a._fading = (t.fadeIn > 0) || (t.fadeOut > 0);
       let done = false;
       const fin = () => { if (done) return; done = true; a.pause(); onEnd(); };
       a.addEventListener('timeupdate', () => { if (en > st && a.currentTime >= en) { if (onEnd) fin(); else a.currentTime = st; } });
@@ -1728,11 +1952,11 @@ const Music = {
   },
   stop() {
     this.kind = null; this.tok = null;
-    if (this.el) { this.el.pause(); this.el = null; }
+    if (this.el) { this.el.pause(); if (this.el._envStop) this.el._envStop(); this.el = null; }
     if (this.synth) { this.synth.stop(); this.synth = null; }
   },
   setVol() {
-    if (this.el) this.el.volume = clamp(S.settings.musicVol * this.mult, 0, 1);
+    if (this.el && !this.el._fading) this.el.volume = clamp(S.settings.musicVol * this.mult, 0, 1);
     if (this.synth) this.synth.gain.gain.value = S.settings.musicVol * .5;
     const v = B.active && $('#arena video.bgvid');
     if (v) v.volume = S.settings.musicVol;
@@ -1782,8 +2006,7 @@ function renderItemsEditor() {
           <label>Color<input type="color" value="${it.color}" data-itf="color" data-i="${i}"></label>
           ${statField(`data-i="${i}" data-itf`, 'heal', 'Cura', 0, 100, it.heal, '%')}
           ${statField(`data-i="${i}" data-itf`, 'dmg', 'Quita vida', 0, 100, it.dmg, '%')}
-          <label>Estadística<select data-itf="stat" data-i="${i}">${opt('none', it.stat, 'Ninguna')}${opt('atk', it.stat, 'Ataque')}${opt('def', it.stat, 'Defensa')}${opt('spd', it.stat, 'Velocidad')}</select></label>
-          <label>Cuánto<select data-itf="amount" data-i="${i}">${[-3, -2, -1, 1, 2, 3].map(n => opt(n, it.amount, (n > 0 ? '+' : '') + n)).join('')}</select></label>
+          ${fxStatSelects(fxAmounts(it), `data-i="${i}" data-itfs`)}
           <label>Provoca estado<select data-itf="status" data-i="${i}">${opt('none', it.status, 'Ninguno')}${ST_KEYS.map(k => opt(k, it.status, ST_ICON[k] + ' ' + esc(stc[k].name))).join('')}</select></label>
           <label class="check"><input type="checkbox" data-itf="cure" data-i="${i}" ${it.cure ? 'checked' : ''}> Cura los estados alterados</label>
           <div class="full">${audioSlot(`it:${i}:sound`, it.sound, 'Sonido al usarlo', 'Sonido por defecto')}</div>
@@ -1805,6 +2028,12 @@ function onItemField(e) {
   const el = e.target; if (!el.closest || !el.closest('#itBox') || el.type === 'file' || el.dataset.trim) return;
   const I = S.settings.items;
   if (el.dataset.itg) { if (el.dataset.itg === 'label') I.label = String(el.value).slice(0, 20) || 'Mochila'; else if (el.dataset.itg === 'pick') { I.pick = num(el.value, I.pick, 1, 12); if (e.type === 'change') renderItemsEditor(); } else I.on = el.checked; save(); return; }
+  if (el.dataset.itfs) {
+    const it = I.list[+el.dataset.i]; if (!it) return;
+    const o = fxAmounts(it); o[el.dataset.itfs] = Math.round(clamp(Number(el.value) || 0, -3, 3)); setFxAmounts(it, o);
+    const card = el.closest('.it-card'); if (card) card.querySelector(':scope > .note').textContent = itemInfo(it);
+    return save();
+  }
   if (!el.dataset.itf) return;
   const it = I.list[+el.dataset.i]; if (!it) return;
   const k = el.dataset.itf;
@@ -2614,11 +2843,11 @@ function arenaThumb(a) {
   const bg = src(a.bg);
   return `<div class="athumb ${bg ? '' : 'default-sky'}" ${bg ? `style="background-image:${cssUrl(bg)}"` : ''}>${a.bgVideo ? '<span class="vtag">🎬 vídeo</span>' : ''}</div>`;
 }
-function fixSelection() {
+function fixSelection(fill = true) {
   const fs = S.fighters, n = need();
   [0, 1].forEach(s => {
     let arr = B.sel[s].filter(id => getF(id)).slice(-n);
-    for (let k = 0; arr.length < n; k++) arr.push(fs[(s + arr.length) % fs.length].id);
+    for (let k = 0; fill && arr.length < n; k++) arr.push(fs[(s + arr.length) % fs.length].id);
     B.sel[s] = arr;
   });
 }
@@ -2626,61 +2855,102 @@ function renderSetup() {
   const fs = S.fighters;
   $$('#modeRow button').forEach(b => b.classList.toggle('on', b.dataset.mode === B.mode));
   const isOn = B.mode === 'online';
-  $('#onlineArea').hidden = !isOn; $('#formatRow').hidden = isOn;
+  $('#onlineArea').hidden = !isOn; $('#formatRow').hidden = isOn; $('#fmtH').hidden = isOn;
+  { const viaBar = B.fromBar && S.settings.bar.enabled && !isOn; $('#startBtn').textContent = viaBar ? '⚔️ ¡A LA ZONA DE COMBATE!' : '¡A COMBATIR!'; $('#barBtn').hidden = !S.settings.bar.enabled; }
   if (isOn) { $('#pickArea').hidden = true; $('#noFighters').hidden = true; renderOnline(); return; }
   $('#noFighters').hidden = fs.length > 0;
   $('#pickArea').hidden = fs.length === 0;
   if (!fs.length) return;
-  fixSelection();
+  fixSelection(!B.sfFresh);
   if (!getArena(B.arenaId)) B.arenaId = S.arenas[0].id;
   const n = need();
-  $('.pickers').hidden = isRnd(B.format); $('.rnd-note').hidden = !isRnd(B.format);
-  $('#p0Title').textContent = (B.mode === 'cpu' ? 'Tu equipo' : 'Jugador 1') + (n > 1 ? ' · elige ' + n + (n === 3 ? ' (salen en ese orden)' : '') : '');
-  $('#p1Title').textContent = (B.mode === 'cpu' ? 'Rival (CPU)' : 'Jugador 2') + (n > 1 ? ' · elige ' + n : '');
-  $$('[data-clear]').forEach(b => b.hidden = n < 2);
-  $('#arenaPick').innerHTML = S.arenas.map(a => `
-    <button class="apick ${a.id === B.arenaId ? 'on' : ''}" data-arena="${a.id}">
-      ${arenaThumb(a)}<b>${esc(a.name)}</b><small>${a.bgVideo && a.videoSound ? '🎬 Sonido del vídeo' : a.music ? '🎵 Música propia' : '🎵 Música por defecto'}</small>
-    </button>`).join('');
-  [0, 1].forEach(i => {
-    $('#pick' + i).innerHTML = fs.map(f => {
-      const order = B.sel[i].map((id, k) => id === f.id ? k + 1 : 0).filter(Boolean);
-      return `
-      <button class="pick ${order.length ? 'on' : ''}" data-side="${i}" data-id="${f.id}">
-        ${order.length ? `<span class="badge">${n > 1 ? order.map(o => o + 'º').join(' ') : '✔'}</span>` : ''}
-        ${f.transform.enabled ? '<span class="mega-dot" title="Puede transformarse">✨</span>' : ''}
-        <img src="${esc(src(f.img))}" alt="" style="transform:scaleX(${flipOf(f, i)})">
-        <b>${esc(f.name)}</b>
-        <small>PS ${f.hp} · ATQ ${f.atk} · DEF ${f.def} · VEL ${f.spd}</small>
-      </button>`;
-    }).join('');
-  });
+  const rnd = isRnd(B.format);
+  $('#sfGrid').hidden = rnd; $('.rnd-note').hidden = !rnd;
+  if (B.sfSide == null) B.sfSide = 0;
+  renderSfTop();
+  { const A = getArena(B.arenaId), k = S.arenas.indexOf(A);
+    const mus = a => a.bgVideo && a.videoSound ? '🎬 Sonido del vídeo' : a.music ? '🎵 Música propia' : '🎵 Música por defecto';
+    $('#arenaPick').innerHTML = `
+    <div class="st-big">${arenaThumb(A)}<div class="st-shade"></div>
+      ${S.arenas.length > 1 ? '<button class="st-nav l" data-stnav="-1" type="button">◀</button><button class="st-nav r" data-stnav="1" type="button">▶</button>' : ''}
+      <div class="st-info"><div class="st-num">ESCENARIO ${k + 1}/${S.arenas.length}</div><div class="st-name">${esc(A.name)}</div><div class="st-mus">${mus(A)}</div></div></div>
+    <div class="st-thumbs">${S.arenas.map(a => `<button class="st-th ${a.id === B.arenaId ? 'on' : ''}" data-arena="${a.id}" title="${esc(a.name)}" type="button">${arenaThumb(a)}<b>${esc(a.name)}</b></button>`).join('')}</div>`; }
+  if (!rnd) $('#sfGrid').innerHTML = fs.map(f => {
+    const o0 = B.sel[0].indexOf(f.id), o1 = B.sel[1].indexOf(f.id);
+    return `<button class="sf-tile ${o0 >= 0 ? 's0' : ''} ${o1 >= 0 ? 's1' : ''}" data-sfid="${f.id}" title="${esc(f.name)}">
+      ${o0 >= 0 ? `<span class="t0">1P${n > 1 ? ' ' + (o0 + 1) : ''}</span>` : ''}${o1 >= 0 ? `<span class="t1">${B.mode === 'cpu' ? 'CPU' : '2P'}${n > 1 ? ' ' + (o1 + 1) : ''}</span>` : ''}
+      ${f.transform.enabled ? '<span class="mg">✨</span>' : ''}<img src="${esc(src(f.img))}" alt=""><b>${esc(f.name)}</b></button>`;
+  }).join('');
+}
+/* paneles grandes de cada bando */
+function renderSfTop(hover) {
+  const n = need(), rnd = isRnd(B.format), mx = Math.max(150, ...S.fighters.map(f => Math.max(f.atk, f.def, f.spd)));
+  const side = s => {
+    const team = B.sel[s].map(getF).filter(Boolean);
+    const shown = (hover && hover.side === s && getF(hover.id)) || team[team.length - 1];
+    const bar = (lab, v, m) => `<span>${lab}</span><div class="sf-bar"><i style="width:${Math.min(100, v / m * 100)}%"></i></div>`;
+    const lab = s === 0 ? (B.mode === 'cpu' ? 'TÚ' : '1P') : (B.mode === 'cpu' ? 'CPU' : '2P');
+    return `<div class="sf-side p${s + 1} ${!rnd && B.sfSide === s ? 'act' : ''}" data-sfside="${s}">
+      <span class="sf-tag">${lab}</span>${!rnd && B.sfSide === s ? `<span class="sf-turn">▶ ELIGIENDO${n > 1 ? ' (' + Math.min(team.length, n) + '/' + n + ')' : ''}</span>` : ''}
+      <div class="sf-por">${rnd ? '<span class="sf-q">?</span>' : shown ? `<img src="${esc(src(shown.img))}" alt="" style="transform:scaleX(${flipOf(shown, s)})">` : '<span class="sf-q">?</span>'}</div>
+      <div class="sf-info">
+        <div class="sf-name">${rnd ? '¿¿ALEATORIO??' : shown ? esc(shown.name) : '—'}</div>
+        ${!rnd && shown ? `<div class="sf-stats">${bar('PS', shown.hp, Math.max(200, ...S.fighters.map(f => f.hp)))}${bar('ATQ', shown.atk, mx)}${bar('DEF', shown.def, mx)}${bar('VEL', shown.spd, mx)}</div>` : ''}
+        ${n > 1 && !rnd ? `<div class="sf-slots">${Array.from({ length: n }, (_, k) => team[k] ? `<span class="sf-slot full"><i>${k + 1}</i><img src="${esc(src(team[k].img))}" alt=""></span>` : `<span class="sf-slot"><i>${k + 1}</i></span>`).join('')}</div>` : ''}
+        ${!rnd ? `<div class="sf-tools">${n > 1 ? `<button class="btn sm" data-clear="${s}" type="button">Vaciar</button>` : ''}<button class="btn sm" data-sfrand="${s}" type="button">🎲 Al azar</button></div>` : ''}
+      </div></div>`;
+  };
+  $('#sfTop').innerHTML = side(0) + '<div class="sf-vs">VS</div>' + side(1);
 }
 $('#setup').addEventListener('click', e => {
-  const p = e.target.closest('.pick');
-  if (p) {
-    const s = +p.dataset.side, arr = B.sel[s];
-    if (need() === 1) B.sel[s] = [p.dataset.id];
-    else { arr.push(p.dataset.id); while (arr.length > need()) arr.shift(); }
-    sfx('select'); renderSetup(); return;
+  const tile = e.target.closest('[data-sfid]');
+  if (tile) {
+    const s = B.sfSide || 0, n = need();
+    if (n === 1) B.sel[s] = [tile.dataset.sfid];
+    else {
+      B.sfFresh = B.sfFresh || [true, true];
+      if (B.sfFresh[s]) { B.sel[s] = []; B.sfFresh[s] = false; }
+      B.sel[s].push(tile.dataset.sfid); while (B.sel[s].length > n) B.sel[s].shift();
+    }
+    sfx('select');
+    if (B.sel[s].length >= n && s === 0) { B.sfSide = 1; B.sfFresh = B.sfFresh || [true, true]; B.sfFresh[1] = true; }
+    renderSetup(); return;
   }
+  const sd = e.target.closest('[data-sfside]');
+  const rb = e.target.closest('[data-sfrand]');
+  if (rb) { const s = +rb.dataset.sfrand; B.sel[s] = drawTeams(S.fighters, need())[0].map(f => f.id); sfx('appear'); renderSetup(); return; }
   const cl = e.target.closest('[data-clear]');
-  if (cl) { B.sel[+cl.dataset.clear] = []; renderSetupKeepEmpty(+cl.dataset.clear); return; }
+  if (cl) { const s = +cl.dataset.clear; B.sfSide = s; B.sfFresh = B.sfFresh || [false, false]; B.sfFresh[s] = true; renderSetupKeepEmpty(s); return; }
+  if (sd && !e.target.closest('button')) { B.sfSide = +sd.dataset.sfside; B.sfFresh = B.sfFresh || [false, false]; B.sfFresh[B.sfSide] = need() > 1; sfx('select'); renderSetup(); return; }
   const ar = e.target.closest('[data-arena]');
   if (ar) { B.arenaId = ar.dataset.arena; sfx('select'); renderSetup(); return; }
+  const sn = e.target.closest('[data-stnav]');
+  if (sn) { const L = S.arenas, k = L.findIndex(a => a.id === B.arenaId); B.arenaId = L[(k + +sn.dataset.stnav + L.length) % L.length].id; sfx('select'); renderSetup(); return; }
   const m = e.target.closest('[data-mode]');
   if (m) { B.mode = m.dataset.mode; renderSetup(); return; }
   const fm = e.target.closest('[data-format]');
   if (fm) { B.format = fm.dataset.format; $$('#formatRow button').forEach(b => b.classList.toggle('on', b === fm)); renderSetup(); }
 });
+$('#setup').addEventListener('mouseover', e => {
+  const t = e.target.closest('[data-sfid]'); if (!t || B.sfHover === t.dataset.sfid) return;
+  B.sfHover = t.dataset.sfid; renderSfTop({ side: B.sfSide || 0, id: t.dataset.sfid });
+});
+$('#sfGrid').addEventListener('mouseleave', () => { if (B.sfHover) { B.sfHover = null; renderSfTop(); } });
 /* "Vaciar" deja el bando vacío para elegir desde cero */
 function renderSetupKeepEmpty(side) {
   const saved = B.sel[side];
   renderSetup();
   B.sel[side] = saved;
-  $$(`#pick${side} .pick`).forEach(p => { p.classList.remove('on'); p.querySelector('.badge')?.remove(); });
+  $$(`#sfGrid .sf-tile .t${side}`).forEach(t => t.remove());
+  $$('#sfGrid .sf-tile').forEach(t => t.classList.remove('s' + side));
+  $$(`#sfTop .p${side + 1} .sf-slot`).forEach(t => { t.classList.remove('full'); t.querySelector('img')?.remove(); });
 }
-$('#startBtn').onclick = () => { sfx('select'); if (isRnd(B.format)) return randomStart(); startBattle(); };
+$('#startBtn').onclick = () => {
+  sfx('select');
+  if (B.fromBar && S.settings.bar.enabled && B.mode !== 'online') { BAR.autoFight = true; B.ordered = true; return showBar(); }
+  if (isRnd(B.format)) return randomStart(); startBattle();
+};
+$('#barBtn').onclick = () => { sfx('select'); B.ordered = false; showBar(); };
 /* combate aleatorio: sorteo con pequeña presentación */
 function randomStart() {
   const n = need(), [t0, t1] = drawTeams(S.fighters, n);
@@ -2742,15 +3012,69 @@ function computeLabels() {
     U.nameEl.textContent = (U.transformed ? '✨' : '') + l;
   });
 }
+/* pantalla VS antes del combate */
+function vsSplash(teams) {
+  return new Promise(res => {
+    const el = $('#vsScr'), L = LOCAL ? LOCAL() : 0;
+    const t = [teams[L] || [], teams[1 - L] || []];
+    const half = (team, cls, side) => `<div class="vs-half ${cls}${team.length > 1 ? ' vs-many' : ''}"><div class="vs-imgs">${team.map(f => `<img src="${esc(src(f.img))}" alt="" style="transform:scaleX(${flipOf(f, side)})">`).join('')}</div>
+      <div class="vs-name">${esc(team.map(f => f.name).join(' · '))}</div></div>`;
+    el.innerHTML = half(t[0], 'vs-l', 0) + half(t[1], 'vs-r', 1) + '<div class="vs-big">VS</div><div class="vs-flash"></div>';
+    el.hidden = false;
+    sfx('dash'); setTimeout(() => sfx('hit'), 380);
+    let done = false;
+    const fin = () => { if (done) return; done = true; el.onclick = null; const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); a.onfinish = () => { el.hidden = true; el.innerHTML = ''; res(); }; };
+    el.onclick = fin;
+    setTimeout(fin, 2100);
+  });
+}
+/* mochila: se elige justo antes del combate */
+function bagSelect() {
+  return new Promise(res => {
+    const cfg = S.settings.items, L = cfg.list, n = Math.min(cfg.pick || 3, L.length), el = $('#bagScr');
+    const players = B.mode === 'pvp' ? [0, 1] : [0];
+    const out = [null, null]; let pi = 0, sel = [];
+    const start = side => { const st = (side === 0 ? S.settings.myBag : S.settings.myBag2) || []; sel = st.length ? validBag(st, L, n).slice() : []; };
+    const draw = () => {
+      const side = players[pi], who = B.mode === 'pvp' ? `JUGADOR ${side + 1}` : 'TU MOCHILA';
+      el.innerHTML = `<div class="bag-box p${side + 1}">
+        <div class="bag-top"><button type="button" class="btn sm" data-bag="back">◀ Volver</button><span class="bag-tag">${who}</span><span class="bag-cnt">${sel.length}/${n}</span></div>
+        <div class="bag-h">${cfg.icon ? `<img src="${esc(src(cfg.icon))}" alt="">` : '🎒'} ELIGE ${n} OBJETO${n === 1 ? '' : 'S'}</div>
+        <div class="in-grid bag-grid">${L.map(it => { const on = sel.includes(it.id); return `<button type="button" class="in-item ${on ? 'on' : ''}" data-bagit="${it.id}" style="--c:${it.color}">
+          ${it.img ? `<img src="${esc(src(it.img))}" alt="">` : '<span class="in-emo">🎒</span>'}<b>${esc(it.name)} ×${it.qty}</b><small>${esc(itemInfo(it))}</small>${on ? '<i>✔</i>' : ''}</button>`; }).join('')}</div>
+        <button type="button" class="big-btn bag-ok" data-bag="ok" ${sel.length === n ? '' : 'disabled'}>${pi < players.length - 1 ? '¡LISTO! → JUGADOR 2' : '¡LISTO! A COMBATIR'}</button></div>`;
+    };
+    const close = v => { el.onclick = null; el.hidden = true; el.innerHTML = ''; res(v); };
+    el.onclick = e => {
+      const it = e.target.closest('[data-bagit]');
+      if (it) { const id = it.dataset.bagit; if (sel.includes(id)) sel = sel.filter(x => x !== id); else { sel.push(id); while (sel.length > n) sel.shift(); } sfx('select'); return draw(); }
+      const b = e.target.closest('[data-bag]'); if (!b) return;
+      if (b.dataset.bag === 'back') { sfx('select'); if (pi > 0) { pi--; start(players[pi]); sel = out[players[pi]].slice(); return draw(); } return close(null); }
+      if (b.dataset.bag === 'ok' && sel.length === n) {
+        const side = players[pi]; out[side] = sel.slice();
+        if (side === 0) S.settings.myBag = sel.slice(); else S.settings.myBag2 = sel.slice();
+        save(true); sfx('appear');
+        if (pi < players.length - 1) { pi++; start(players[pi]); return draw(); }
+        if (!out[1]) out[1] = L.map(x => x.id).sort(() => Math.random() - .5).slice(0, n);
+        return close(out);
+      }
+    };
+    start(players[0]); el.hidden = false; draw();
+  });
+}
 async function startBattle(opts) {
   let teams, ar;
   const itemsCfg = (opts && opts.items) || S.settings.items;
   if (opts) { teams = opts.teams; ar = opts.arena; }
   else {
-    fixSelection();
+    fixSelection(false);
     teams = [0, 1].map(s => B.sel[s].map(getF).filter(Boolean));
     if (teams.some(t => t.length !== need())) return toast(need() > 1 ? `Elige ${need()} luchadores para cada bando` : 'Elige un luchador para cada bando');
     ar = getArena(B.arenaId) || S.arenas[0];
+  }
+  if (!(opts && (opts.bags || opts.items))) {
+    const cfg = S.settings.items;
+    if (cfg.on && cfg.list.length) { const bags = await bagSelect(); if (!bags) return; opts = { ...(opts || {}), teams, arena: ar, bags }; }
   }
   stopAllMusic();
   $('#setup').hidden = true; $('#battle').hidden = false; $('#result').hidden = true;
@@ -2780,6 +3104,7 @@ async function startBattle(opts) {
   teams.forEach((team, side) => team.forEach((srcF, slot) => B.units.push(makeUnit(c, clone(srcF), side, slot))));
   computeLabels(); paintDots();
   await Promise.all(B.units.map(U => U.img.decode().catch(() => {})));
+  await vsSplash(B.teamAll);
   intro();
 }
 
@@ -2882,7 +3207,7 @@ function nextChooser() {
 }
 function fxText(fx) {
   if (fx.stat === 'none') return '';
-  return `${STAT_SHORT[fx.stat]} ${fx.amount > 0 ? '+' : ''}${fx.amount} ${fx.target === 'self' ? 'propio' : 'rival'}`;
+  return `${fxParts(fx)} ${fx.target === 'self' ? 'propio' : 'rival'}`;
 }
 function moveInfo(a) {
   return moveInfo0(a) + (canCharge(a) ? ` · ⏳ carga ${a.charge.turns} turno${a.charge.turns > 1 ? 's' : ''}` : '');
@@ -3000,8 +3325,8 @@ function cpuPick(C, foes) {
       if (a.fx.stat === 'none') return 1;
       const T = a.fx.target === 'self' ? C : foes[0];
       if (!T) return 1;
-      const cur = T.st[a.fx.stat];
-      return (a.fx.amount > 0 ? cur < 4 : cur > -4) ? 30 - Math.abs(cur) * 6 : 1;
+      const L = fxList(a.fx);
+      return Math.max(1, ...L.map(e => { const cur = T.st[e.stat]; return (e.amount > 0 ? cur < 4 : cur > -4) ? 30 - Math.abs(cur) * 6 : 1; })) * (1 + .25 * (L.length - 1));
     }
     return (a.power * ((a.hits.min + a.hits.max) / 2) * a.acc / 100 + 10) * (a.drain && C.hp / C.max < .6 ? 1.3 : 1) * (B.doubles && a.range === 'all' && foes.length > 1 ? 1.4 : 1);
   };
@@ -3112,15 +3437,19 @@ function renderStages(C) {
     `<span class="chip ${C.st[k] < 0 ? 'down' : ''}">${STAT_SHORT[k]}${C.st[k] > 0 ? '+' : ''}${C.st[k]}</span>`).join('');
 }
 async function applyFx(A, T, m, animated) {
-  const fx = m.fx; if (fx.stat === 'none' || !fx.amount || !T || T.fainted || T.hp <= 0) return;
-  const c = $('#arena'), up = fx.amount > 0;
-  const cur = T.st[fx.stat], nv = clamp(cur + fx.amount, -6, 6);
-  const phrase = `${STAT_PHRASE[fx.stat]} de ${T.label}`;
-  if (nv === cur) { await say(`¡${phrase} no puede ${up ? 'subir' : 'bajar'} más!`); return; }
-  if (!animated) { sfx(up ? 'up' : 'down'); await statAnim(c, T, m, up, false); }
-  T.st[fx.stat] = nv; renderStages(T);
-  const d = Math.abs(nv - cur);
-  await say(`¡${phrase} ${up ? 'subió' : 'bajó'}${d >= 3 ? ' muchísimo' : d === 2 ? ' mucho' : ''}!`);
+  const L = fxList(m.fx); if (!L.length || !T || T.fainted || T.hp <= 0) return;
+  const c = $('#arena');
+  let dir = animated ? L[0].amount > 0 : null;
+  for (const e of L) {
+    if (!e.amount || T.hp <= 0) continue;
+    const up = e.amount > 0, cur = T.st[e.stat], nv = clamp(cur + e.amount, -6, 6);
+    const phrase = `${STAT_PHRASE[e.stat]} de ${T.label}`;
+    if (nv === cur) { await say(`¡${phrase} no puede ${up ? 'subir' : 'bajar'} más!`); continue; }
+    if (dir !== up) { sfx(up ? 'up' : 'down'); await statAnim(c, T, m, up, false); dir = up; }
+    T.st[e.stat] = nv; renderStages(T);
+    const d = Math.abs(nv - cur);
+    await say(`¡${phrase} ${up ? 'subió' : 'bajó'}${d >= 3 ? ' muchísimo' : d === 2 ? ' mucho' : ''}!`);
+  }
 }
 async function preAction(A) {
   const cfg = S.settings.status, c = $('#arena');
@@ -3494,7 +3823,7 @@ function itemInfo(it) {
   const p = [];
   if (it.heal) p.push(`Cura ${it.heal}%`);
   if (it.cure) p.push('cura estados');
-  if (it.stat !== 'none') p.push(`${STAT_SHORT[it.stat]} ${it.amount > 0 ? '+' : ''}${it.amount}`);
+  if (fxList(it).length) p.push(fxParts(it));
   if (it.status !== 'none') p.push(`${ST_ICON[it.status]} ${S.settings.status[it.status].name}`);
   if (it.dmg) p.push(`Daño ${it.dmg}%`);
   return (it.target === 'foe' ? '🎯 Al rival · ' : '') + (p.join(' · ') || 'Sin efecto');
@@ -3525,7 +3854,7 @@ async function useItem(C, k, target) {
     else await say(`¡${T.label} ya tiene toda la vida!`);
   }
   if (it.cure && T.hp > 0) await cureAll(T);
-  if (it.stat !== 'none' && T.hp > 0) await applyFx(C, T, { fx: { stat: it.stat, amount: it.amount, target: 'self', chance: 100 }, color: it.color }, false);
+  if (it.stat !== 'none' && T.hp > 0) await applyFx(C, T, { fx: { stat: it.stat, amount: it.amount, extra: it.extra, target: 'self', chance: 100 }, color: it.color }, false);
   if (it.status !== 'none' && T.hp > 0) await inflict(T, it.status, true);
 }
 async function replaceFainted() {
@@ -3595,6 +3924,8 @@ function target(key) {
   if (p[0] === 'itset') return [S.settings.items, p[1]];
   if (p[0] === 'it') { const it = S.settings.items.list[+p[1]]; return it ? [it, p[2]] : null; }
   if (p[0] === 'in') return [S.settings.intro, p[1]];
+  if (p[0] === 'tw') return [S.settings.town, p[1]];
+  if (p[0] === 'bar') return [S.settings.bar, p[1]];
   if (p[0] === 'tim' || p[0] === 'mm' || p[0] === 'inm') {
     const L = p[0] === 'tim' ? S.settings.title.musics : p[0] === 'inm' ? S.settings.intro.musics : S.settings.menuMusics;
     if (p[1] === 'new') { const o = { ref: null, refTrim: null }; L.push(o); return [o, 'ref']; }
@@ -3615,6 +3946,7 @@ function imgSlot(key, ref, label, opt = {}) {
     ${opt.optional && ref ? `<button class="link" data-act="clear" data-key="${key}">Quitar</button>` : ''}
   </div>`;
 }
+const fmtFade = v => (v > 0 ? (+v).toFixed(1).replace('.', ',') + ' s' : 'No');
 function audioSlot(key, ref, label, hint = 'Sonido por defecto') {
   const t = target(key), trim = t ? t[0][t[1] + 'Trim'] : null;
   return `<div class="aslot"><span class="lbl">${label}</span><div class="arow">
@@ -3628,6 +3960,8 @@ function audioSlot(key, ref, label, hint = 'Sonido por defecto') {
       <label><span class="stat-row">Empieza en<output data-o="start">${fmtSec(trim?.start || 0)}</output></span><input type="range" min="0" max="1" step="0.01" value="0" data-trim="start"></label>
       <label><span class="stat-row">Termina en<output data-o="end">…</output></span><input type="range" min="0" max="1" step="0.01" value="1" data-trim="end"></label>
       <label><span class="stat-row">Volumen<output data-o="vol">${Math.round((trim?.vol ?? 1) * 100)}%</output></span><input type="range" min="0" max="100" value="${Math.round((trim?.vol ?? 1) * 100)}" data-trim="vol"></label>
+      <label><span class="stat-row">Fade in<output data-o="fadeIn">${fmtFade(trim?.fadeIn)}</output></span><input type="range" min="0" max="5" step="0.1" value="${trim?.fadeIn || 0}" data-trim="fadeIn"></label>
+      <label><span class="stat-row">Fade out<output data-o="fadeOut">${fmtFade(trim?.fadeOut)}</output></span><input type="range" min="0" max="5" step="0.1" value="${trim?.fadeOut || 0}" data-trim="fadeOut"></label>
     </div>
     <small class="muted dur">Analizando audio…</small>
   </div>` : ''}</div>`;
@@ -3673,7 +4007,7 @@ async function hydrateTrims(root) {
 function onTrimInput(el) {
   const box = el.closest('.trim'), key = box.dataset.trimKey, t = target(key); if (!t) return;
   const info = WAVE[t[0][t[1]]], dur = info ? info.dur : 0;
-  const trim = t[0][t[1] + 'Trim'] || (t[0][t[1] + 'Trim'] = { start: 0, end: 0, vol: 1 });
+  const trim = t[0][t[1] + 'Trim'] || (t[0][t[1] + 'Trim'] = { start: 0, end: 0, vol: 1, fadeIn: 0, fadeOut: 0 });
   let v = Number(el.value);
   if (el.dataset.trim === 'start') {
     const end = trim.end || dur;
@@ -3684,6 +4018,9 @@ function onTrimInput(el) {
     if (v < trim.start + .05) { v = trim.start + .05; el.value = v; }
     trim.end = dur && v >= dur - .01 ? 0 : v;
     $('[data-o="end"]', box).textContent = fmtSec(v);
+  } else if (el.dataset.trim === 'fadeIn' || el.dataset.trim === 'fadeOut') {
+    trim[el.dataset.trim] = clamp(v, 0, 10);
+    $(`[data-o="${el.dataset.trim}"]`, box).textContent = fmtFade(v);
   } else {
     trim.vol = clamp(v / 100, 0, 1);
     $('[data-o="vol"]', box).textContent = v + '%';
@@ -3691,13 +4028,13 @@ function onTrimInput(el) {
   if (info) { drawWave($('canvas', box), info, trim); $('.dur', box).textContent = trimText(info, trim); }
   save();
 }
-const IMG_MAX = { 'in:img': 700, 'in:bg': 1400, 'itset:icon': 200, 'it:img': 200, 'sel:bg': 1400, 'sel:logo': 800, 'ti:bg': 1400, 'ti:logo': 800, 'f:img': 400, 'tf:img': 400, 'f:poseAtk': 400, 'f:poseHurt': 400, 'ar:bg': 1400, 'ar:platImg': 500 };
+const IMG_MAX = { 'tw:hero': 300, 'bar:barmanImg': 300, 'in:img': 700, 'in:bg': 1400, 'itset:icon': 200, 'it:img': 200, 'sel:bg': 1400, 'sel:logo': 800, 'ti:bg': 1400, 'ti:logo': 800, 'f:img': 400, 'tf:img': 400, 'f:poseAtk': 400, 'f:poseHurt': 400, 'ar:bg': 1400, 'ar:platImg': 500 };
 function rerenderFor(key) {
   if (/^(mm|tim|inm):/.test(key)) {
     [S.settings.menuMusics, S.settings.title.musics, S.settings.intro.musics].forEach(L => { for (let i = L.length - 1; i >= 0; i--) if (!L[i].ref) L.splice(i, 1); });
     save(true);
   }
-  if (key.startsWith('tim:') || key.startsWith('inm:') || key.startsWith('in:')) return renderTitleEditor();
+  if (key.startsWith('tim:') || key.startsWith('inm:') || key.startsWith('in:') || key.startsWith('tw:') || key.startsWith('bar:')) return renderTitleEditor();
   if (key.startsWith('itset:') || key.startsWith('it:')) { if ($('#itBox')) renderItemsEditor(); return; }
   if (key.startsWith('sel:')) { applySelSkin(); if ($('#selBox')) renderSelEditor(); return; }
   if (key.startsWith('mm:')) {
@@ -3726,7 +4063,7 @@ async function handleUpload(input, file) {
   try {
     const data = type === 'audio' ? await readAudio(file) : type === 'video' ? await readVideo(file) : await readImage(file, IMG_MAX[key] || 240);
     t[0][t[1]] = await putMedia(data);
-    if (type === 'audio') t[0][t[1] + 'Trim'] = null;
+    if (type === 'audio') t[0][t[1] + 'Trim'] = { start: 0, end: 0, vol: 1, fadeIn: 0, fadeOut: /^(music|winMusic|ref)$/.test(t[1]) ? 1.5 : .3 };
     save(true); rerenderFor(key);
     toast({ audio: 'Audio cargado ✔ Ahora puedes recortarlo', video: 'Vídeo cargado ✔' }[type] || 'Imagen cargada ✔');
   } catch (err) {
@@ -3957,12 +4294,9 @@ function atkCard(a, i) {
     <div class="sec">
       <div class="sec-t">${k === 'stat' ? 'Qué estadística cambia' : 'Efecto extra en estadísticas (opcional)'}</div>
       <div class="grid4">
-        <label>Estadística<select data-fx="stat" data-rerender>
-          ${k !== 'stat' ? opt('none', a.fx.stat, 'Ninguno') : ''}${opt('atk', a.fx.stat, 'Ataque')}${opt('def', a.fx.stat, 'Defensa')}${opt('spd', a.fx.stat, 'Velocidad')}
-        </select></label>
+        ${fxStatSelects(fxAmounts(a.fx), 'data-fxs', true)}
         ${a.fx.stat !== 'none' ? `
           <label>A quién<select data-fx="target" data-rerender>${opt('self', a.fx.target, 'A sí mismo')}${opt('foe', a.fx.target, 'Al rival')}</select></label>
-          <label>Cambio<select data-fx="amount">${amounts}</select></label>
           ${k !== 'stat' ? `<label>Probabilidad (%)<input type="number" min="1" max="100" value="${a.fx.chance}" data-fx="chance"></label>` : ''}` : ''}
       </div>
     </div>
@@ -4143,7 +4477,7 @@ function onFighterField(e) {
     else if (k === 'kind') {
       a.kind = val;
       if (val === 'projectile' && !a.img) a.img = 'art:orb';
-      if (val === 'stat' && a.fx.stat === 'none') a.fx = { stat: 'atk', target: 'self', amount: 1, chance: 100 };
+      if (val === 'stat' && a.fx.stat === 'none') a.fx = { stat: 'atk', target: 'self', amount: 1, chance: 100, extra: [] };
       if (val === 'vanish' && a.power < 50) a.power = 70;
       if (val === 'status' && a.status.type === 'none') a.status = { type: 'poison', target: 'foe', chance: 100 };
     }
@@ -4197,6 +4531,8 @@ function onFighterField(e) {
       else if (k === 'times') x.times = num(val, 1, 1, 3);
       else x[k] = val;
     }
+  } else if (a && el.dataset.fxs) {
+    const o = fxAmounts(a.fx); o[el.dataset.fxs] = Math.round(clamp(Number(val) || 0, -3, 3)); setFxAmounts(a.fx, o);
   } else if (a && el.dataset.fx) {
     const k = el.dataset.fx;
     if (k === 'stat' || k === 'target') a.fx[k] = val;
@@ -4296,7 +4632,7 @@ $('#fForm').addEventListener('click', async e => {
         }
         if (a.kind === 'protect' || a.kind === 'vanish' || a.kind === 'status' || a.kind === 'form') {}
         else if (a.kind === 'heal') floatText(pv, A.img, '+' + Math.round(f.hp * a.power / 100), 'heal');
-        else if (a.kind === 'stat') floatText(pv, tgts[0].img, `${STAT_SHORT[a.fx.stat]} ${a.fx.amount > 0 ? '+' : ''}${a.fx.amount}`, a.fx.amount > 0 ? 'heal' : 'miss');
+        else if (a.kind === 'stat') floatText(pv, tgts[0].img, fxParts(a.fx), a.fx.amount > 0 ? 'heal' : 'miss');
         else floatText(pv, D.img, '-' + Math.max(1, Math.round((22 * a.power * f.atk / 50) / 50 + 2)));
       }
     }); } finally {
@@ -4928,6 +5264,22 @@ function groupsHTML(T) {
     <div class="tg-m">${g.matches.map(x => `<div class="${x.live ? 'live' : ''}"><span class="${x.w === 'a' ? 'tw' : x.w ? 'tl' : ''}">${esc(x.a)}</span> <i>vs</i> <span class="${x.w === 'b' ? 'tw' : x.w ? 'tl' : ''}">${esc(x.b)}</span>${x.live ? ' <em>⚔️</em>' : ''}</div>`).join('')}</div></div>`).join('')}</div>
     ${T.stage === 'groups' ? `<p class="note">Pasan ${T.qualify === 1 ? 'el primero' : 'los ' + T.qualify + ' primeros'} de cada grupo a la eliminatoria.</p>` : ''}`;
 }
+function onlineSfTop(M, list, n, locked, oppTeam) {
+  const byId = id => list.find(f => f.id === id);
+  const mine = (M.rteams ? M.rteams[M.side] : O.myTeam).map(byId).filter(Boolean);
+  const opp = (M.rteams ? M.rteams[1 - M.side] : (oppTeam || [])).map(byId).filter(Boolean);
+  const mx = Math.max(150, ...list.map(f => Math.max(f.atk, f.def, f.spd))), mh = Math.max(200, ...list.map(f => f.hp));
+  const panel = (team, s, label, status) => {
+    const f = team[team.length - 1], bar = (l, v, m) => `<span>${l}</span><div class="sf-bar"><i style="width:${Math.min(100, v / m * 100)}%"></i></div>`;
+    return `<div class="sf-side p${s + 1} ${s === 0 && !locked ? 'act' : ''}"><span class="sf-tag">${esc(label)}</span><span class="sf-turn">${status}</span>
+      <div class="sf-por">${f ? `<img src="${esc(src(f.img))}" alt="" style="transform:scaleX(${flipOf(f, s)})">` : '<span class="sf-q">?</span>'}</div>
+      <div class="sf-info"><div class="sf-name">${f ? esc(f.name) : '—'}</div>
+        ${f ? `<div class="sf-stats">${bar('PS', f.hp, mh)}${bar('ATQ', f.atk, mx)}${bar('DEF', f.def, mx)}${bar('VEL', f.spd, mx)}</div>` : ''}
+        ${n > 1 ? `<div class="sf-slots">${Array.from({ length: n }, (_, k) => team[k] ? `<span class="sf-slot full"><i>${k + 1}</i><img src="${esc(src(team[k].img))}" alt=""></span>` : `<span class="sf-slot"><i>${k + 1}</i></span>`).join('')}</div>` : ''}
+      </div></div>`;
+  };
+  return `<div class="sf" style="margin-top:14px">${panel(mine, 0, O.name || 'TÚ', locked ? '✔ LISTO' : M.rteams ? '🎲 SORTEADO' : '▶ ELIGIENDO')}<div class="sf-vs">VS</div>${panel(opp, 1, M.opp, oppTeam ? '✔ LISTO' : M.rteams ? '🎲 SORTEADO' : '⏳ ELIGIENDO…')}</div>`;
+}
 function bracketHTML(T) {
   if (!T) return '';
   const nm = (x, k) => x[k] ? `<span class="${x.w === k ? 'tw' : x.w ? 'tl' : ''}">${esc(x[k])}</span>` : '<span class="muted">— pase directo —</span>';
@@ -4956,11 +5308,9 @@ function renderOnline() {
       el.innerHTML = head + `
         <div class="on-card" style="margin-top:14px;text-align:center"><h3>⚔️ ${esc(O.name || 'Tú')} vs ${esc(M.opp)}</h3>
           <p class="note">${FMT_LABEL[M.format]}${ar ? ' · ' + esc(ar.name) : ''}${M.tour ? ' · 🏆 Torneo' : ''}</p></div>
-        ${list.length ? `<div class="on-grid" style="margin-top:14px">
-          <div>${M.rteams ? `<h3 class="sub">🎲 Tu equipo (sorteado)</h3><div class="on-card"><div class="on-team">${teamThumbs(M.rteams[M.side], list)}</div></div>` : `<h3 class="sub">Tu equipo · elige ${n}${n === 3 ? ' (salen en ese orden)' : ''}</h3>${pickGrid(list, O.myTeam, n, locked)}`}${bagPicker(locked)}</div>
-          <div><h3 class="sub">Equipo de ${esc(M.opp)}${M.rteams ? ' (sorteado)' : ''}</h3><div class="on-card"><div class="on-team">${M.rteams ? teamThumbs(M.rteams[1 - M.side], list) : oppTeam ? teamThumbs(oppTeam, list) : '<span class="muted small">Eligiendo…</span>'}</div></div>
-            <p class="on-status ${oppTeam ? 'ok' : 'wait'}">${oppTeam ? '✔ Listo' : '⏳ Eligiendo equipo…'}</p></div>
-        </div>
+        ${list.length ? `${onlineSfTop(M, list, n, locked, oppTeam)}
+          ${M.rteams ? '' : `<div class="sf-grid">${list.map(f => { const o = O.myTeam.indexOf(f.id); return `<button class="sf-tile ${o >= 0 ? 's0' : ''}" data-oteam="${f.id}" ${locked ? 'disabled' : ''} title="${esc(f.name)}">${o >= 0 ? `<span class="t0">TÚ${n > 1 ? ' ' + (o + 1) : ''}</span>` : ''}${f.transform.enabled ? '<span class="mg">✨</span>' : ''}<img src="${esc(src(f.img))}" alt=""><b>${esc(f.name)}</b></button>`; }).join('')}</div>`}
+          ${bagPicker(locked)}
         <button class="big-btn" data-on="ready" ${locked || O.myTeam.length !== n ? 'disabled' : ''}>${locked ? 'ESPERANDO A ' + esc(M.opp.toUpperCase()) + '…' : '¡LISTO!'}</button>` : '<p class="note" style="text-align:center">Esperando los personajes del anfitrión…</p>'}
         ${O.msg ? `<p class="on-status wait" style="text-align:center">${esc(O.msg)}</p>` : ''}
         <p style="text-align:center;margin-top:12px"><button class="btn sm danger" data-on="mquit">Cancelar el combate</button></p>`;
@@ -5235,6 +5585,16 @@ function doImport() {
   const go = async replace => {
     let d;
     try { d = JSON.parse(fileText || $('#impTxt').value); } catch (e) { return toast('Ese texto no es una exportación válida'); }
+    if (d && d.app === 'pokemdk-equilibrado') {
+      let nf = 0, na = 0;
+      for (const x of d.fighters || []) {
+        const f = S.fighters.find(y => y.id === x.id) || S.fighters.find(y => y.name === x.name); if (!f) continue;
+        ['hp', 'atk', 'def', 'spd'].forEach(k => { if (typeof x[k] === 'number') f[k] = x[k]; }); nf++;
+        for (const a of x.attacks || []) { const m = f.attacks.find(z => z.id === a.id) || f.attacks.find(z => z.name === a.name); if (m && typeof a.power === 'number' && m.power !== a.power) { m.power = a.power; na++; } }
+      }
+      save(true); closeModal(); renderEditor(); renderSetup();
+      return toast(`⚖️ Equilibrado aplicado: ${nf} personaje(s) y ${na} ataque(s) ajustados ✔`);
+    }
     const fighters = (Array.isArray(d) ? d : d.fighters || []).map(x => normFighter({ ...x, id: null }));
     const arenas = (d.arenas || []).map(x => normArena({ ...x, id: null }));
     if (!fighters.length && !arenas.length && !(replace && d.settings)) return toast('No hay nada que importar en ese archivo');
@@ -5256,6 +5616,7 @@ function doImport() {
       }
     } else { S.fighters = S.fighters.concat(fighters); S.arenas = S.arenas.concat(arenas); }
     ed.sel = fighters[0]?.id || ed.sel; edA.sel = arenas[0]?.id || edA.sel;
+    applyDefaultFades(S);
     save(true); closeModal(); renderEditor(); renderArenaEditor(); renderSetup();
     if (!$('#view-title').hidden) renderTitleEditor();
     paintSound(); applySelSkin(); Music.stop(); playMenuMusic();
@@ -5290,7 +5651,7 @@ document.addEventListener('click', e => {
    ========================================================= */
 const IN = { open: false, steps: [], i: 0, typing: false, timer: 0, sel: [], done: null, preview: false };
 const inPick = () => Math.min(S.settings.items.pick || 3, S.settings.items.list.length);
-const inNeedsChoice = () => S.settings.items.on && S.settings.items.list.length > 0;
+const inNeedsChoice = () => false; // los objetos ya se eligen justo antes de cada combate
 function validBag(ids, list, n) {
   const out = (ids || []).filter(id => list.some(it => it.id === id)).slice(0, n);
   for (const it of list) { if (out.length >= n) break; if (!out.includes(it.id)) out.push(it.id); }
@@ -5532,6 +5893,7 @@ async function leaveTitle() {
   el.hidden = true; el.innerHTML = ''; TS.open = false; TS.leaving = false;
   document.body.classList.remove('ts-lock');
   showView(TS.prevView);
+  if (TS.prevView === 'battle') maybeBar();
 }
 $('#titleScr').addEventListener('click', e => {
   const b = e.target.closest('.ts-snd');
@@ -5551,8 +5913,8 @@ $('.brand').addEventListener('click', () => showTitle());
 async function portadaPack() {
   const st = S.settings, t = clone(st.title);
   const pack = { app: 'pokemdk-portada', stamp: Date.now(), title: t, f1name: getF(t.f1)?.name || '', f2name: getF(t.f2)?.name || '',
-    menuMusics: st.menuMusics, sel: clone(st.sel), intro: clone(st.intro), media: {} };
-  for (const id of usedMedia([t, st.menuMusics, st.sel, st.intro])) { const v = MEDIA[id]; if (v) pack.media[id] = v instanceof Blob ? await blobToDataURL(v) : v; }
+    menuMusics: st.menuMusics, sel: clone(st.sel), intro: clone(st.intro), town: { ...clone(st.town), heroName: getF(st.town.heroFighter)?.name || '', npcNames: (st.town.npcs || []).map(id => getF(id)?.name).filter(Boolean) }, media: {} };
+  for (const id of usedMedia([t, st.menuMusics, st.sel, st.intro, st.town])) { const v = MEDIA[id]; if (v) pack.media[id] = v instanceof Blob ? await blobToDataURL(v) : v; }
   return pack;
 }
 async function saveFile(name, blob) {
@@ -5598,23 +5960,585 @@ async function loadPortada() {
     S.settings.title = normTitle(t);
     if (p.sel) S.settings.sel = normSel(p.sel);
     if (p.intro) { const seen = S.settings.intro.seen; S.settings.intro = normIntro(p.intro); S.settings.intro.seen = seen; }
+    if (p.town) {
+      const seen = S.settings.town.seen, tw = { ...p.town }, byN = n => (S.fighters.find(f => f.name === n) || {}).id;
+      if (p.town.heroName) tw.heroFighter = byN(p.town.heroName) || '';
+      if (Array.isArray(p.town.npcNames) && p.town.npcs) tw.npcs = p.town.npcNames.map(byN).filter(Boolean);
+      S.settings.town = normTown(tw); S.settings.town.seen = seen;
+    }
     if ('menuMusics' in p) S.settings.menuMusics = normList(p.menuMusics);
     else if ('menuMusic' in p) S.settings.menuMusics = normList([{ ref: p.menuMusic, refTrim: p.menuMusicTrim }]);
     S.portadaStamp = p.stamp;
-    save(true);
+    applyDefaultFades(S); save(true);
     return true;
   } catch (e) { return false; }
 }
 
 /* ---- editor de la pantalla de inicio ---- */
 const edT = { tm: 0, phone: false };
+/* =========================================================
+   Vídeo de inicio: un pueblo pixelado hecho con tus cosas
+   ========================================================= */
+const TW = { open: false };
+const TW_LEN = 29.5, TW_END = 26.4;
+function twShade(hex, d) { const n = parseInt(hex.slice(1), 16); const c = s => clamp(((n >> s) & 255) + d, 0, 255); return `rgb(${c(16)},${c(8)},${c(0)})`; }
+function twRand(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+/* mapa de 20 x 26 casillas de 16 px */
+function twBuildMap(T) {
+  const W = 20, H = 26, m = document.createElement('canvas'); m.width = W * 16; m.height = H * 16;
+  const g = m.getContext('2d'), rnd = twRand(7);
+  const grid = Array.from({ length: H }, () => Array(W).fill('g'));
+  const set = (c0, r0, c1, r1, v) => { for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (grid[r] && grid[r][c] !== undefined) grid[r][c] = v; };
+  set(0, 0, 19, 1, 't'); set(0, 0, 0, 25, 't'); set(19, 0, 19, 25, 't'); set(0, 24, 19, 25, 't');
+  set(9, 2, 10, 25, 'p'); set(1, 11, 18, 12, 'p');
+  set(4, 8, 4, 10, 'p'); set(15, 8, 15, 10, 'p'); set(11, 21, 15, 22, 'p');
+  set(2, 15, 7, 19, 'w');
+  set(2, 13, 7, 13, 'f');
+  set(2, 3, 6, 7, 'h'); set(13, 3, 17, 7, 'h'); set(12, 15, 18, 20, 'h'); set(11, 23, 11, 23, 'x');
+  const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const x = c * 16, y = r * 16, k = grid[r][c];
+    px(x, y, 16, 16, T.grass);
+    for (let i = 0; i < 4; i++) px(x + Math.floor(rnd() * 14), y + Math.floor(rnd() * 14), 2, 1, twShade(T.grass, -30));
+    if (k === 'p') { px(x, y, 16, 16, '#e9d8a6'); for (let i = 0; i < 3; i++) px(x + Math.floor(rnd() * 14), y + Math.floor(rnd() * 14), 2, 2, '#d4bf86'); }
+    if (k === 'w') px(x, y, 16, 16, '#3a9bd9');
+    if (k === 'f') { px(x, y + 5, 16, 2, '#f1e3c8'); px(x, y + 10, 16, 2, '#f1e3c8'); px(x + 2, y + 3, 3, 11, '#fff8e8'); px(x + 10, y + 3, 3, 11, '#fff8e8'); px(x + 2, y + 13, 3, 1, '#b8a88a'); px(x + 10, y + 13, 3, 1, '#b8a88a'); }
+    if (k === 't') {
+      px(x + 6, y + 11, 4, 5, '#7f5539');
+      g.fillStyle = '#1b4332'; g.beginPath(); g.arc(x + 8, y + 7, 7.5, 0, 7); g.fill();
+      g.fillStyle = '#2d6a4f'; g.beginPath(); g.arc(x + 8, y + 7, 6, 0, 7); g.fill();
+      g.fillStyle = '#52b788'; g.beginPath(); g.arc(x + 6, y + 5, 3, 0, 7); g.fill();
+    }
+  }
+  /* bordes del agua */
+  g.strokeStyle = '#1d6fa5'; g.lineWidth = 2; g.strokeRect(2 * 16 + 1, 15 * 16 + 1, 6 * 16 - 2, 5 * 16 - 2);
+  const house = (c, r, w, h, roof, door, label) => {
+    const x = c * 16, y = r * 16, rh = 26, wh = h * 16 - rh;
+    px(x + 2, y + h * 16 - 2, w * 16, 4, 'rgba(0,0,0,.18)');
+    px(x, y + rh, w * 16, wh, '#f4eee0'); px(x, y + h * 16 - 4, w * 16, 4, '#c9bfa8');
+    px(x - 3, y, w * 16 + 6, rh, roof);
+    for (let k = 4; k < rh; k += 5) px(x - 3, y + k, w * 16 + 6, 1, twShade(roof, -35));
+    px(x - 3, y, w * 16 + 6, 3, twShade(roof, 40)); px(x - 3, y + rh - 3, w * 16 + 6, 3, twShade(roof, -60));
+    px(x + w * 16 - 20, y - 8, 8, 10, '#8d99ae'); px(x + w * 16 - 21, y - 9, 10, 3, '#6c7589');
+    for (let k = 0; k < w; k++) if (k !== door - c) { const wx = x + k * 16 + 3; px(wx, y + rh + 6, 10, 8, '#3d405b'); px(wx + 1, y + rh + 7, 8, 6, '#8ecae6'); px(wx + 1, y + rh + 7, 3, 2, '#e0fbfc'); }
+    const dx = (door - c) * 16 + x + 3; px(dx, y + h * 16 - 18, 10, 14, '#5e3a1e'); px(dx + 1, y + h * 16 - 17, 8, 13, '#7f5539'); px(dx + 7, y + h * 16 - 11, 1, 2, '#ffd166');
+    if (label) {
+      g.font = '6px "Press Start 2P", monospace'; const tw = Math.min(w * 16 - 8, g.measureText(label).width + 8);
+      const lx = x + w * 8 - tw / 2, ly = y + rh + 2;
+      px(lx, ly, tw, 11, '#fff'); px(lx, ly + 10, tw, 1, '#999'); g.fillStyle = '#1d1d1d'; g.textBaseline = 'middle'; g.textAlign = 'center';
+      g.fillText(label, x + w * 8, ly + 6, tw - 6);
+    }
+    return { dx: dx + 5, dy: y + h * 16 };
+  };
+  const h1 = house(2, 3, 5, 5, T.roof1, 4), h2 = house(13, 3, 5, 5, T.roof2, 15);
+  const h3 = house(12, 15, 7, 6, T.roof3, 15, T.building.toUpperCase());
+  /* cartel del pueblo */
+  px(11 * 16 + 7, 23 * 16 + 4, 2, 12, '#7f5539'); px(11 * 16, 23 * 16 - 2, 16, 9, '#a0703c'); px(11 * 16 + 1, 23 * 16 - 1, 14, 7, '#c98d4e');
+  const flowers = [];
+  for (let i = 0; i < 60; i++) { const c = 1 + Math.floor(rnd() * 18), r = 2 + Math.floor(rnd() * 22); if (grid[r][c] === 'g') flowers.push({ x: c * 16 + 4 + Math.floor(rnd() * 8), y: r * 16 + 4 + Math.floor(rnd() * 8), c: ['#ef476f', '#ffd166', '#ffffff', '#c77dff'][i % 4], p: rnd() * 6 }); }
+  return { cv: m, W: m.width, H: m.height, h1, h2, h3, flowers };
+}
+/* dónde está el protagonista en el segundo t: sale de casa, habla y entra en el bar */
+function twHero(R, t) {
+  const d0 = R.map.h1, d3 = R.map.h3, tw0 = t - 13.8;
+  let x = d0.dx, y = d0.dy + 2, a = clamp(tw0 / .5, 0, 1), walking = false, flip = false;
+  if (tw0 > .8) { const k = Math.min(1, (tw0 - .8) / 1.6); y = d0.dy + 2 + k * 56; walking = k < 1; }
+  if (tw0 > 2.4) { const k = Math.min(1, (tw0 - 2.4) / 2.2); x = d0.dx + k * 76; walking = walking || k < 1; }
+  const x1 = d0.dx + 76, y1 = d0.dy + 58, yRow = d3.dy + 14;
+  if (t > 21.1) { const k = Math.min(1, (t - 21.1) / 2.4); y = y1 + (yRow - y1) * k; x = x1; walking = k < 1; }
+  if (t > 23.5) { const k = Math.min(1, (t - 23.5) / 1.6); x = x1 + (d3.dx - x1) * k; walking = k < 1; }
+  if (t > 25.1) { const k = Math.min(1, (t - 25.1) / .7); y = yRow - 12 * k; a = 1 - k; walking = k < 1; }
+  return { x, y, a, walking, flip };
+}
+const twEase = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+function twDrawSprite(g, im, x, y, h, flip) {
+  if (!im) return;
+  const w = Math.max(4, Math.round(h * im.width / im.height));
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x, y, w * .35, 2.5, 0, 0, 7); g.fill();
+  g.save(); g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1);
+  g.drawImage(im, -Math.round(w / 2), -h, w, h); g.restore();
+}
+/* dibuja el fotograma del segundo t (lienzo final de 1280 x 720) */
+function twFrame(R, t) {
+  const { g, lb, l, map, T } = R, S4 = 4;
+  const camMax = map.H - 180;
+  let camY;
+  if (t < 4) camY = 0;
+  else if (t < 13) camY = twEase((t - 4) / 9) * camMax;
+  else if (t < 13.8) camY = camMax + (R.focusY - camMax) * twEase((t - 13) / .8);
+  else if (t < 21.1) camY = R.focusY;
+  else camY = R.focusY + (clamp(twHero(R, t).y - 110, 0, camMax) - R.focusY) * Math.min(1, (t - 21.1) / .6);
+  camY = Math.round(camY);
+  l.imageSmoothingEnabled = false;
+  l.drawImage(map.cv, 0, camY, 320, 180, 0, 0, 320, 180);
+  /* agua que brilla */
+  l.fillStyle = 'rgba(255,255,255,.55)';
+  for (let k = 0; k < 9; k++) { const wx = 40 + (k * 37 + t * 9) % 80, wy = 15 * 16 + 10 + (k * 23) % 60 - camY + Math.sin(t * 2 + k) * 2; l.fillRect(Math.round(wx), Math.round(wy), 5, 1); }
+  /* flores */
+  for (const f of map.flowers) { const y = f.y - camY; if (y < -4 || y > 184) continue; const o = Math.sin(t * 3 + f.p) > 0 ? 1 : 0; l.fillStyle = '#2d6a4f'; l.fillRect(f.x + 1, y + 2, 1, 3); l.fillStyle = f.c; l.fillRect(f.x + o, y, 3, 3); l.fillStyle = '#ffd166'; l.fillRect(f.x + 1 + o, y + 1, 1, 1); }
+  /* banderas en la fachada del bar */
+  { const d = map.h3, fy = d.dy - 30 - camY, wv = k => Math.sin(t * 4 + k) * .8;
+    if (fy > -60 && fy < 200) {
+      const by = fy - 12, cols = ['#d52b1e', '#009b48', '#ffffff', '#f2c100', '#111111'];
+      l.fillStyle = '#5c4033'; l.fillRect(12 * 16 + 2, by - 1, 7 * 16 - 4, 1);
+      for (let k = 0, x = 12 * 16 + 4; x < 19 * 16 - 8; k++, x += 7) { l.fillStyle = cols[k % 5]; l.beginPath(); l.moveTo(x, by); l.lineTo(x + 5, by); l.lineTo(x + 2.5, by + 5 + Math.sin(t * 3 + k) * .6); l.fill(); }
+      drawFlagPole(l, d.dx - 24, fy, 'ik', 14, 9, wv(0)); drawFlagPole(l, d.dx + 9, fy, 'ar', 14, 9, wv(2)); } }
+  /* personajes paseando */
+  R.npcs.forEach((n, i) => {
+    const r = n.route, len = r.len, d = ((t * n.v + n.ph) % (2 * len)), s = d < len ? d : 2 * len - d;
+    let acc = 0, x = r.pts[0][0], y = r.pts[0][1], dir = 1;
+    for (let k = 1; k < r.pts.length; k++) { const [x0, y0] = r.pts[k - 1], [x1, y1] = r.pts[k], L = Math.hypot(x1 - x0, y1 - y0); if (s <= acc + L) { const f = (s - acc) / L; x = x0 + (x1 - x0) * f; y = y0 + (y1 - y0) * f; dir = Math.sign((x1 - x0) || 1); break; } acc += L; }
+    if (d >= len) dir = -dir;
+    twDrawSprite(l, n.im, x, y - camY - Math.abs(Math.sin(t * 9 + i)) * 1.5, 22, dir < 0);
+  });
+  /* protagonista que sale de su casa */
+  if (t >= 13.8 && R.hero) {
+    const H = twHero(R, t);
+    if (H.a > 0) { l.globalAlpha = H.a; twDrawSprite(l, R.hero, H.x, H.y - camY - (H.walking ? Math.abs(Math.sin(t * 10)) * 2 : 0), 28, H.flip); l.globalAlpha = 1; }
+  }
+  /* sombras de nubes */
+  l.fillStyle = 'rgba(0,0,40,.10)';
+  for (let k = 0; k < 3; k++) { const cx = ((t * 12 + k * 140) % 460) - 70, cy = 30 + k * 55; l.beginPath(); l.ellipse(cx, cy, 34, 12, 0, 0, 7); l.ellipse(cx + 22, cy - 6, 22, 10, 0, 0, 7); l.fill(); }
+  /* escala x4 sin suavizar */
+  g.imageSmoothingEnabled = false;
+  g.drawImage(lb, 0, 0, 1280, 720);
+  const W = 1280, H = 720;
+  const font = n => `${n}px "Press Start 2P", monospace`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  /* entrada: cartel del nombre del pueblo */
+  if (t < 4.6) {
+    g.fillStyle = `rgba(0,0,0,${t < 3.4 ? .55 : .55 * (1 - (t - 3.4) / 1.2)})`; g.fillRect(0, 0, W, H);
+    if (t < 4) {
+      const k = Math.min(1, t / .6), y = H / 2 - 40;
+      g.save(); g.globalAlpha = k * (t > 3.5 ? (4 - t) / .5 : 1);
+      g.fillStyle = '#1d1d1d'; g.fillRect(W / 2 - 430, y - 70 + (1 - k) * 40, 860, 170);
+      g.fillStyle = '#fff'; g.fillRect(W / 2 - 422, y - 62 + (1 - k) * 40, 844, 154);
+      g.fillStyle = T.roof1; g.fillRect(W / 2 - 422, y - 62 + (1 - k) * 40, 844, 14);
+      g.fillStyle = '#1d1d1d'; g.font = font(44); g.fillText(T.name.toUpperCase(), W / 2, y + 2 + (1 - k) * 40, 800);
+      g.fillStyle = '#555'; g.font = font(18); g.fillText(T.sub, W / 2, y + 58 + (1 - k) * 40, 800);
+      g.restore();
+    }
+  }
+  /* cuadro de texto */
+  const t0 = 14.2;
+  if (t >= t0 && t < 21.1) {
+    const i = Math.min(T.lines.length - 1, Math.floor((t - t0) / 2.3)), line = T.lines[i] || '';
+    const shown = line.slice(0, Math.floor((t - t0 - i * 2.3) * 32));
+    const bx = 40, by = H - 190, bw = W - 80, bh = 150;
+    g.fillStyle = '#383848'; g.fillRect(bx - 6, by - 6, bw + 12, bh + 12);
+    g.fillStyle = '#f8f8f8'; g.fillRect(bx, by, bw, bh);
+    g.strokeStyle = '#70a0c8'; g.lineWidth = 6; g.strokeRect(bx + 8, by + 8, bw - 16, bh - 16);
+    g.fillStyle = '#282828'; g.font = font(24); g.textAlign = 'left';
+    const words = shown.split(' '), lines = [''];
+    for (const w of words) { const tst = (lines[lines.length - 1] + ' ' + w).trim(); if (g.measureText(tst).width > bw - 80 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tst; }
+    lines.slice(0, 3).forEach((s, k) => g.fillText(s, bx + 40, by + 45 + k * 38));
+    if (shown.length >= line.length && Math.floor(t * 3) % 2) { g.fillStyle = '#d1495b'; g.textAlign = 'center'; g.fillText('▼', bx + bw - 40, by + bh - 30); }
+    g.textAlign = 'center';
+  }
+  /* final: destello y rótulo */
+  if (t >= TW_END) {
+    const k = t - TW_END;
+    const a = k < .3 ? k / .3 : k < .7 ? 1 : Math.max(0, 1 - (k - .7) / .6);
+    g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(0, 0, W, H);
+    if (k > .9) {
+      g.fillStyle = `rgba(0,0,0,${Math.min(.7, (k - .9) * 2)})`; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#ffbe0b'; g.font = font(72); g.fillText('¡A JUGAR!', W / 2, H / 2, 1100);
+      g.fillStyle = '#c1121f'; g.globalAlpha = .9; g.fillText('¡A JUGAR!', W / 2 + 6, H / 2 + 6, 1100); g.globalAlpha = 1;
+      g.fillStyle = '#ffbe0b'; g.fillText('¡A JUGAR!', W / 2, H / 2, 1100);
+    }
+    if (k > 2.3) { g.fillStyle = `rgba(0,0,0,${Math.min(1, (k - 2.3) / .7)})`; g.fillRect(0, 0, W, H); }
+  }
+}
+async function twPrepare(T) {
+  try { await document.fonts.load('20px "Press Start 2P"'); } catch (e) {}
+  const ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
+  const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
+  const npcF = (T.npcs ? T.npcs.map(getF).filter(Boolean) : S.fighters.slice(0, 6)).slice(0, 8);
+  const [hero, ...ims] = await Promise.all([ld(heroRef), ...npcF.map(f => ld(f.img))]);
+  const map = twBuildMap(T);
+  const P = (c, r) => [c * 16 + 8, r * 16 + 12];
+  const routes = [
+    [P(1, 11), P(18, 11)], [P(9, 3), P(9, 23)], [P(10, 12), P(18, 12)], [P(15, 9), P(15, 11), P(11, 11)],
+    [P(1, 12), P(8, 12)], [P(10, 13), P(10, 21), P(14, 21)], [P(11, 22), P(15, 22)], [P(4, 9), P(4, 12), P(8, 12)]
+  ].map(pts => ({ pts, len: pts.slice(1).reduce((s, p, k) => s + Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]), 0) }));
+  const npcs = ims.map((im, i) => ({ im, route: routes[i % routes.length], v: 16 + (i * 7) % 12, ph: i * 37 })).filter(n => n.im);
+  const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
+  return { map, hero, npcs, lb, l: lb.getContext('2d'), T, focusY: clamp(map.h1.dy - 70, 0, map.H - 180) };
+}
+function townMusic() {
+  const T = S.settings.town;
+  if (S.settings.muted) return;
+  if (T.musicMode === 'own' && T.music) Music.play(T.music, T.musicTrim);
+  else if (T.musicMode === 'title') titleMusic();
+  else if (T.musicMode === 'synth') { Music.stop(); try { Music.synth = startSynth(); } catch (e) {} }
+}
+async function showTown(done, preview) {
+  const T = S.settings.town, el = $('#townScr');
+  TW.open = true; TW.done = done; TW.preview = !!preview;
+  stopAllMusic(); stopPreviewAudio();
+  el.innerHTML = `<canvas width="1280" height="720"></canvas><button class="in-skip" type="button">Saltar ⏭</button><button class="ts-snd" type="button" hidden>🔈 Toca para activar la música</button>`;
+  el.hidden = false; document.body.classList.add('ts-lock');
+  const cv = $('canvas', el), g = cv.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1280, 720);
+  const R = await twPrepare(T); R.g = g;
+  if (!TW.open) return;
+  let locked = false;
+  try { locked = !S.settings.muted && ac().state !== 'running'; } catch (e) {}
+  if (locked) $('.ts-snd', el).hidden = false; else townMusic();
+  const t0 = performance.now();
+  const loop = () => {
+    if (!TW.open) return;
+    const t = (performance.now() - t0) / 1000;
+    twFrame(R, Math.min(t, TW_LEN));
+    if (t >= TW_LEN) return closeTown();
+    TW.raf = requestAnimationFrame(loop);
+  };
+  loop();
+}
+async function closeTown() {
+  if (!TW.open) return;
+  TW.open = false; cancelAnimationFrame(TW.raf);
+  const el = $('#townScr');
+  if (!TW.preview) { S.settings.town.seen = true; save(); }
+  const an = el.firstElementChild && el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
+  if (an) await an.finished.catch(() => {});
+  el.hidden = true; el.innerHTML = '';
+  Music.stop();
+  document.body.classList.remove('ts-lock');
+  const d = TW.done; TW.done = null; if (d) d();
+}
+$('#townScr').addEventListener('click', e => {
+  if (!TW.open) return;
+  const snd = e.target.closest('.ts-snd');
+  if (snd) { snd.hidden = true; try { ac(); } catch (_) {} townMusic(); return; }
+  if (e.target.closest('.in-skip')) return closeTown();
+  const b = $('#townScr .ts-snd'); if (b && !b.hidden) { b.hidden = true; try { ac(); } catch (_) {} townMusic(); }
+});
+document.addEventListener('keydown', e => { if (TW.open && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) { e.preventDefault(); closeTown(); } });
+/* graba el vídeo del pueblo en un archivo .webm (sin abrir la pantalla completa) */
+async function recordTown(btn) {
+  if (typeof MediaRecorder === 'undefined') return toast('Este navegador no puede grabar vídeo');
+  const T = S.settings.town, cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720;
+  const R = await twPrepare(T); R.g = cv.getContext('2d');
+  const stream = cv.captureStream(30);
+  let audioEl = null;
+  if (T.musicMode === 'own' && T.music && src(T.music)) {
+    try { audioEl = new Audio(src(T.music)); const tr = T.musicTrim || {}; if (tr.start) audioEl.currentTime = tr.start; audioEl.volume = 1; const as = audioEl.captureStream ? audioEl.captureStream() : null; if (as) as.getAudioTracks().forEach(tk => stream.addTrack(tk)); } catch (e) { audioEl = null; }
+  }
+  const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  const rec = new MediaRecorder(stream, { mimeType: types.find(x => MediaRecorder.isTypeSupported(x)) || '', videoBitsPerSecond: 6e6 });
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const fin = new Promise(r => rec.onstop = r);
+  const old = btn.textContent; btn.disabled = true;
+  rec.start(500); if (audioEl) audioEl.play().catch(() => {});
+  const t0 = performance.now();
+  await new Promise(res => {
+    const step = () => { const t = (performance.now() - t0) / 1000; twFrame(R, Math.min(t, TW_LEN)); btn.textContent = `⏺ Grabando… ${Math.min(100, Math.round(t / TW_LEN * 100))}%`; if (t >= TW_LEN) return res(); requestAnimationFrame(step); };
+    step();
+  });
+  rec.stop(); if (audioEl) audioEl.pause(); await fin;
+  btn.disabled = false; btn.textContent = old;
+  await saveFile('pokemdk_pueblo.webm', new Blob(chunks, { type: 'video/webm' }));
+}
+/* =========================================================
+   El bar (Kirruli): se pide en la barra para elegir luchadores
+   ========================================================= */
+const BAR = { open: false };
+const EAGLE = ['....###....', '#..#####..#', '##.#####.##', '###########', '.#########.', '...#####...', '....###....', '...#.#.#...', '..#..#..#..'];
+/* ikurriña y arrano beltza en píxeles */
+function drawIkurrina(g, x, y, w, h) {
+  g.fillStyle = '#d52b1e'; g.fillRect(x, y, w, h);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.strokeStyle = '#009b48'; g.lineWidth = Math.max(2, h / 6);
+  g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h); g.moveTo(x + w, y); g.lineTo(x, y + h); g.stroke();
+  g.fillStyle = '#fff'; const t = Math.max(2, Math.round(h / 6));
+  g.fillRect(x + Math.round(w / 2 - t / 2), y, t, h); g.fillRect(x, y + Math.round(h / 2 - t / 2), w, t);
+  g.restore();
+}
+function drawArrano(g, x, y, w, h) {
+  g.fillStyle = '#f2c100'; g.fillRect(x, y, w, h);
+  const cs = Math.max(1, Math.floor(Math.min(w / 13, h / 11))), ew = 11 * cs, eh = 9 * cs, ox = x + Math.round((w - ew) / 2), oy = y + Math.round((h - eh) / 2);
+  g.fillStyle = '#111';
+  EAGLE.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '#') g.fillRect(ox + c * cs, oy + r * cs, cs, cs); });
+}
+function drawFlagPole(g, x, y, kind, w = 16, h = 10, wave = 0) {
+  g.fillStyle = '#6c757d'; g.fillRect(x, y, 1, h + 8);
+  (kind === 'ik' ? drawIkurrina : drawArrano)(g, x + 1, y + Math.round(wave), w, h);
+}
+function barConf() { return S.settings.bar; }
+function barBuild() {
+  const m = document.createElement('canvas'); m.width = 320; m.height = 180;
+  const g = m.getContext('2d'), rnd = twRand(11), px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  /* pared del fondo: madera */
+  px(0, 0, 320, 86, '#6b4226');
+  for (let x = 0; x < 320; x += 12) px(x, 0, 1, 86, '#583519');
+  px(0, 0, 320, 4, '#3d2410');
+  /* estantes con botellas */
+  for (const sy of [20, 38]) {
+    px(96, sy + 10, 128, 3, '#3d2410');
+    for (let x = 100; x < 220; x += 6) { const c = ['#2a9d8f', '#e9c46a', '#264653', '#9b2226', '#588157', '#f4a261'][Math.floor(rnd() * 6)]; const h = 6 + Math.floor(rnd() * 4); px(x, sy + 10 - h, 4, h, c); px(x + 1, sy + 10 - h - 2, 2, 2, c); px(x + 1, sy + 10 - h + 1, 1, h - 2, 'rgba(255,255,255,.35)'); }
+  }
+  /* banderas en la pared */
+  drawIkurrina(g, 18, 14, 40, 24); px(17, 13, 42, 1, '#2b1a0c'); px(17, 38, 42, 1, '#2b1a0c');
+  drawArrano(g, 262, 14, 40, 24); px(261, 13, 42, 1, '#2b1a0c'); px(261, 38, 42, 1, '#2b1a0c');
+  drawIkurrina(g, 66, 50, 22, 13); drawArrano(g, 232, 50, 22, 13);
+  /* puerta de la zona de combate (derecha) */
+  /* suelo */
+  for (let y = 86; y < 180; y += 8) for (let x = (y / 8) % 2 ? -8 : 0; x < 320; x += 16) { px(x, y, 16, 8, ((x + y) / 8) % 2 ? '#c08552' : '#b5774a'); px(x, y, 16, 1, '#9c6239'); }
+  /* puerta de la zona de combate (derecha) */
+  px(284, 90, 34, 54, '#2b1a0c'); px(287, 93, 28, 51, '#9b2226'); px(290, 96, 22, 21, '#ae2012'); px(290, 121, 22, 21, '#ae2012'); px(309, 118, 2, 4, '#ffd166');
+  px(278, 78, 42, 11, '#111'); px(279, 79, 40, 9, '#2b1a0c');
+  /* felpudo de la entrada */
+  px(140, 172, 40, 8, '#7f1d1d'); px(142, 174, 36, 4, '#991b1b');
+  return m;
+}
+const BAR_TABLES = [{ x: 60, y: 125 }, { x: 125, y: 150 }, { x: 200, y: 128 }, { x: 255, y: 158 }];
+function barDraw(R, t) {
+  const { l, g, base } = R; l.imageSmoothingEnabled = false;
+  l.drawImage(base, 0, 0);
+  /* camarero detrás de la barra */
+  if (R.barman) twDrawSprite(l, R.barman, 160, 70 + Math.sin(t * 2) * .6, 42, false);
+  /* barra */
+  l.fillStyle = '#4a2a14'; l.fillRect(36, 62, 248, 4);
+  l.fillStyle = '#a0522d'; l.fillRect(38, 64, 244, 6); l.fillStyle = '#c46a3a'; l.fillRect(38, 64, 244, 1);
+  l.fillStyle = '#6b3a1f'; l.fillRect(40, 70, 240, 16);
+  for (let x = 44; x < 276; x += 24) { l.fillStyle = '#5a2f17'; l.fillRect(x, 72, 20, 12); }
+  drawIkurrina(l, 92, 73, 16, 9); drawArrano(l, 212, 73, 16, 9);
+  /* grifos y vasos */
+  for (const x of [128, 136, 144]) { l.fillStyle = '#adb5bd'; l.fillRect(x, 56, 2, 8); l.fillStyle = '#dee2e6'; l.fillRect(x - 1, 55, 4, 2); }
+  for (const x of [190, 200]) { l.fillStyle = 'rgba(255,214,102,.9)'; l.fillRect(x, 59, 5, 5); l.fillStyle = '#fff'; l.fillRect(x, 58, 5, 2); }
+  /* mesas y clientes */
+  const things = BAR_TABLES.map((tb, i) => ({ y: tb.y, draw: () => {
+    l.fillStyle = 'rgba(0,0,0,.25)'; l.beginPath(); l.ellipse(tb.x, tb.y + 4, 14, 4, 0, 0, 7); l.fill();
+    l.fillStyle = '#5a2f17'; l.fillRect(tb.x - 2, tb.y - 6, 4, 10);
+    l.fillStyle = '#8b5a2b'; l.beginPath(); l.ellipse(tb.x, tb.y - 7, 13, 5, 0, 0, 7); l.fill();
+    l.fillStyle = '#a9713c'; l.beginPath(); l.ellipse(tb.x, tb.y - 8, 11, 3.5, 0, 0, 7); l.fill();
+    l.fillStyle = 'rgba(255,214,102,.95)'; l.fillRect(tb.x - 4, tb.y - 13, 3, 4); l.fillStyle = '#fff'; l.fillRect(tb.x - 4, tb.y - 14, 3, 1);
+  } }));
+  R.patrons.forEach((p, i) => things.push({ y: p.y, draw: () => twDrawSprite(l, p.im, p.x, p.y - Math.abs(Math.sin(t * 2.5 + i * 1.7)) * 1.2, 24, p.flip) }));
+  if (R.hero) things.push({ y: R.h.y, draw: () => { if (R.h.alpha <= 0) return; l.globalAlpha = R.h.alpha; twDrawSprite(l, R.hero, R.h.x, R.h.y - (R.h.moving ? Math.abs(Math.sin(t * 11)) * 2 : 0), 28, R.h.flip); l.globalAlpha = 1; } });
+  things.sort((a, b) => a.y - b.y).forEach(o => o.draw());
+  g.imageSmoothingEnabled = false; g.drawImage(R.lb, 0, 0, 1280, 720);
+  /* rótulos nítidos */
+  const font = n => `${n}px "Press Start 2P", monospace`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#2b1a0c'; g.fillRect(470, 4 * 4 + 4, 340, 56); g.fillStyle = '#e9c46a'; g.fillRect(476, 26, 328, 44);
+  g.fillStyle = '#2b1a0c'; g.font = font(26); g.fillText(S.settings.town.building.toUpperCase(), 640, 49, 310);
+  g.fillStyle = '#ffd166'; g.font = font(11); g.fillText('ZONA DE', 1196, 326); g.fillText('COMBATE', 1196, 343);
+  if (R.fade) { g.fillStyle = `rgba(0,0,0,${R.fade})`; g.fillRect(0, 0, 1280, 720); }
+}
+function barBlocked(x, y) {
+  if (x < 10 || x > 312 || y < 92 || y > 176) return true;
+  return BAR_TABLES.some(tb => Math.hypot((x - tb.x) / 1.6, y - tb.y) < 11);
+}
+function barZone(R) {
+  const h = R.h;
+  if (h.y < 104 && h.x > 40 && h.x < 280) return 'bar';
+  if (h.x > 270 && h.y > 100 && h.y < 150) return 'door';
+  return null;
+}
+async function showBar() {
+  if (BAR.open) return;
+  const C = barConf(), el = $('#barScr');
+  BAR.open = true; BAR.busy = false; BAR.keys = {}; BAR.target = null;
+  el.innerHTML = `<canvas width="1280" height="720"></canvas>
+    <button class="in-skip" type="button" data-bar="skip">Ir al menú ⏭</button>
+    <div class="bar-hint" hidden></div>
+    <div class="in-box bar-dlg" hidden><span class="in-name"></span><p class="in-txt"></p><div class="bar-opts"></div></div>
+    <div class="bar-help">⬅️➡️⬆️⬇️ / toca el suelo para andar · Enter para hablar</div>`;
+  el.hidden = false; document.body.classList.add('bar-lock');
+  try { await document.fonts.load('20px "Press Start 2P"'); } catch (e) {}
+  const ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
+  const T = S.settings.town;
+  const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
+  const bmRef = C.barmanImg || (getF(C.barman) || {}).img || S.settings.intro.img || (S.fighters[1] || S.fighters[0] || {}).img;
+  const pF = (C.patrons ? C.patrons.map(getF).filter(Boolean) : S.fighters.slice(0, 6)).slice(0, 8);
+  const [hero, barman, ...pims] = await Promise.all([ld(heroRef), ld(bmRef), ...pF.map(f => ld(f.img))]);
+  const spots = [[42, 128], [80, 122], [108, 153], [143, 150], [183, 131], [218, 126], [238, 160], [272, 156]];
+  const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
+  const R = BAR.R = { lb, l: lb.getContext('2d'), g: $('canvas', el).getContext('2d'), base: barBuild(), hero, barman,
+    patrons: pims.map((im, i) => im && { im, x: spots[i][0], y: spots[i][1], flip: spots[i][0] > BAR_TABLES[Math.min(3, Math.floor(i / 2))].x }).filter(Boolean),
+    h: { x: 160, y: 174, flip: false, moving: false, alpha: 1 }, fade: 1 };
+  let last = performance.now();
+  const loop = now => {
+    if (!BAR.open) return;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (R.fade > 0 && !BAR.leaving) R.fade = Math.max(0, R.fade - dt * 2.5);
+    barStep(R, dt);
+    barDraw(R, now / 1000);
+    BAR.raf = requestAnimationFrame(loop);
+  };
+  BAR.raf = requestAnimationFrame(loop);
+  if (BAR.autoFight) { BAR.autoFight = false; barWalkToFight(); }
+}
+function barStep(R, dt) {
+  const h = R.h, sp = 75 * dt; let dx = 0, dy = 0;
+  if (!BAR.busy) {
+    const k = BAR.keys;
+    if (k.ArrowLeft || k.a) dx -= 1; if (k.ArrowRight || k.d) dx += 1; if (k.ArrowUp || k.w) dy -= 1; if (k.ArrowDown || k.s) dy += 1;
+    if (dx || dy) BAR.target = null;
+  }
+  if (BAR.target) {
+    const tx = BAR.target.x - h.x, ty = BAR.target.y - h.y, d = Math.hypot(tx, ty);
+    if (d < 2) { const cb = BAR.target.cb; BAR.target = null; if (cb) cb(); }
+    else { dx = tx / d; dy = ty / d; }
+  }
+  if (dx || dy) {
+    const n = Math.hypot(dx, dy); dx = dx / n * sp; dy = dy / n * sp;
+    if (BAR.target) { h.x += dx; h.y += dy; if (!BAR.target.free) { h.x = clamp(h.x, 10, 312); h.y = clamp(h.y, 92, 176); } }
+    else { if (!barBlocked(h.x + dx, h.y)) h.x += dx; if (!barBlocked(h.x, h.y + dy)) h.y += dy; }
+    if (dx) h.flip = dx < 0;
+    h.moving = true;
+  } else h.moving = false;
+  const z = BAR.busy ? null : barZone(R), hint = $('#barScr .bar-hint');
+  if (hint) {
+    const txt = z === 'bar' ? '🍺 PEDIR EN LA BARRA' : z === 'door' ? '⚔️ ENTRAR A LA ZONA DE COMBATE' : '';
+    if (hint.dataset.z !== (z || '')) { hint.dataset.z = z || ''; hint.textContent = txt; hint.hidden = !txt; }
+  }
+}
+function barSay(name, text, opts) {
+  const d = $('#barScr .bar-dlg'); if (!d) return;
+  BAR.busy = true; d.hidden = false;
+  $('.in-name', d).textContent = name; $('.in-txt', d).textContent = '';
+  $('.bar-opts', d).innerHTML = (opts || []).map((o, i) => `<button type="button" class="btn ${i === 0 ? 'primary' : ''}" data-bopt="${i}">${o.label}</button>`).join('');
+  BAR.opts = opts || [];
+  let k = 0; clearInterval(BAR.typer);
+  BAR.typer = setInterval(() => { k++; $('.in-txt', d).textContent = text.slice(0, k); if (k % 2) textBlip(); if (k >= text.length) clearInterval(BAR.typer); }, 28);
+}
+function barCloseDlg() { const d = $('#barScr .bar-dlg'); if (d) d.hidden = true; clearInterval(BAR.typer); BAR.busy = false; }
+function barInteract() {
+  const R = BAR.R; if (!R || BAR.busy) return;
+  const z = barZone(R), C = barConf(), bm = C.barmanName || 'Camarero';
+  if (z === 'bar') {
+    sfx('select');
+    barSay(bm, C.greet, [
+      { label: '🥊 Elegir luchadores', go: () => { barCloseDlg(); B.ordered = true; hideBar(true); } },
+      { label: '👋 Nada, gracias', go: () => barCloseDlg() }
+    ]);
+  } else if (z === 'door') {
+    sfx('select');
+    if (!B.ordered) barSay(bm, '¡Ep! Primero pide algo en la barra y elige a tus luchadores.', [{ label: 'Vale', go: () => barCloseDlg() }]);
+    else barWalkToFight();
+  }
+}
+/* el protagonista cruza la puerta de la zona de combate y empieza el combate */
+function barWalkToFight() {
+  const R = BAR.R; if (!R) return;
+  BAR.busy = true;
+  const go = () => { BAR.target = { x: 300, y: 128, free: true, cb: async () => {
+    BAR.leaving = true; sfx('appear');
+    for (let k = 0; k < 14; k++) { R.h.alpha = 1 - k / 13; R.fade = k / 13; await wait(30); }
+    hideBar(false);
+    if (isRnd(B.format)) randomStart(); else startBattle();
+  } }; };
+  if (R.h.y < 108) BAR.target = { x: R.h.x, y: 118, cb: () => { BAR.target = { x: 270, y: 128, cb: go }; } };
+  else BAR.target = { x: 270, y: 128, cb: go };
+}
+function hideBar(toSetup) {
+  if (!BAR.open) return;
+  BAR.open = false; BAR.leaving = false; cancelAnimationFrame(BAR.raf); clearInterval(BAR.typer);
+  const el = $('#barScr'); el.hidden = true; el.innerHTML = ''; document.body.classList.remove('bar-lock');
+  if (toSetup) { B.fromBar = true; showView('battle'); renderSetup(); window.scrollTo(0, 0); }
+}
+function maybeBar() { if (S.settings.bar.enabled && $('#battle').hidden && !B.online) showBar(); }
+$('#barScr').addEventListener('click', e => {
+  if (!BAR.open) return;
+  const o = e.target.closest('[data-bopt]'); if (o) { const f = BAR.opts[+o.dataset.bopt]; if (f && f.go) f.go(); return; }
+  if (e.target.closest('[data-bar="skip"]')) { B.ordered = true; return hideBar(true); }
+  if (e.target.closest('.bar-hint')) return barInteract();
+  if (BAR.busy) return;
+  const cv = $('#barScr canvas'); if (e.target !== cv) return;
+  const r = cv.getBoundingClientRect(), sc = Math.min(r.width / 1280, r.height / 720), ox = r.left + (r.width - 1280 * sc) / 2, oy = r.top + (r.height - 720 * sc) / 2;
+  const x = (e.clientX - ox) / sc / 4, y = (e.clientY - oy) / sc / 4;
+  if (y < 90 && x > 24 && x < 296) BAR.target = { x: clamp(x, 50, 270), y: 96, cb: barInteract };
+  else if (x > 284 && y > 88 && y < 145) BAR.target = { x: 290, y: 125, cb: barInteract };
+  else BAR.target = { x: clamp(x, 12, 310), y: clamp(y, 94, 175) };
+});
+document.addEventListener('keydown', e => {
+  if (!BAR.open) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd'].includes(k)) { BAR.keys[k] = true; e.preventDefault(); }
+  if (k === 'Enter' || k === ' ') { e.preventDefault(); if (BAR.busy && BAR.opts && BAR.opts[0]) BAR.opts[0].go(); else barInteract(); }
+  if (k === 'Escape' && BAR.busy) barCloseDlg();
+});
+document.addEventListener('keyup', e => { if (!BAR.open) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; BAR.keys[k] = false; });
+function townCard() {
+  const T = S.settings.town, fo = cur => `<option value="">— Automático —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
+  const npcs = T.npcs || S.fighters.slice(0, 6).map(f => f.id);
+  return `<div class="card">
+    <h3>🎬 Vídeo del pueblo <span class="arow"><button class="btn primary sm" data-act="twPlay">▶ Ver vídeo</button><button class="btn sm" data-act="twRec">⬇️ Descargar vídeo</button></span></h3>
+    <p class="tip">Un pequeño vídeo pixelado de ${Math.round(TW_LEN)} segundos antes de todo: el cartel del pueblo, la cámara recorre las calles con tus personajes paseando, el protagonista sale de casa y entra en el bar. Se salta tocando «Saltar» o con Enter.</p>
+    <div class="tw-frame"><canvas id="twPrev" width="1280" height="720"></canvas></div>
+    <div class="fields">
+      <label class="check"><input type="checkbox" data-tw="enabled" ${T.enabled ? 'checked' : ''}> Mostrar el vídeo al abrir</label>
+      <label class="check"><input type="checkbox" data-tw="once" ${T.once ? 'checked' : ''}> Solo la primera vez</label>
+      <label>Nombre del pueblo<input type="text" maxlength="22" value="${esc(T.name)}" data-tw="name"></label>
+      <label>Subtítulo<input type="text" maxlength="40" value="${esc(T.sub)}" data-tw="sub"></label>
+      <label>Nombre del bar (cartel)<input type="text" maxlength="14" value="${esc(T.building)}" data-tw="building"></label>
+      ${T.lines.map((l, k) => `<label class="full">Texto ${k + 1} del protagonista<input type="text" maxlength="90" value="${esc(l)}" data-tw="l${k}"></label>`).join('')}
+    </div>
+    <div class="imgrow" style="margin:12px 0">
+      ${imgSlot('tw:hero', T.hero, 'Protagonista (opcional)', { optional: true })}
+      <div class="fields">
+        <label class="full">O usa un personaje como protagonista<select data-tw="heroFighter">${fo(T.heroFighter)}</select></label>
+        <p class="note full">Si no eliges nada sale la foto de la secuencia inicial.</p>
+        <label>Tejado casa 1<input type="color" value="${T.roof1}" data-tw="roof1"></label>
+        <label>Tejado casa 2<input type="color" value="${T.roof2}" data-tw="roof2"></label>
+        <label>Tejado edificio<input type="color" value="${T.roof3}" data-tw="roof3"></label>
+        <label>Césped<input type="color" value="${T.grass}" data-tw="grass"></label>
+      </div>
+    </div>
+    <div class="sec-t">Quién pasea por el pueblo (máx. 8)</div>
+    <div class="on-team" style="margin-bottom:12px">${S.fighters.map(f => { const on = npcs.includes(f.id); return `<button type="button" class="btn sm ${on ? 'primary' : ''}" data-twnpc="${f.id}">${on ? '✔ ' : ''}${esc(f.name)}</button>`; }).join('')}</div>
+    <div class="fields">
+      <label class="full">Música del vídeo<select data-tw="musicMode">${opt('title', T.musicMode, 'La de la portada')}${opt('own', T.musicMode, 'Una canción propia')}${opt('synth', T.musicMode, 'Melodía retro del juego')}${opt('none', T.musicMode, 'Sin música')}</select></label>
+      ${T.musicMode === 'own' ? `<div class="full">${audioSlot('tw:music', T.music, 'Canción del vídeo', 'Sube una canción')}</div>` : ''}
+    </div>
+  </div>`;
+}
+function barCard() {
+  const C = S.settings.bar, fo = cur => `<option value="">— Automático —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
+  const pat = C.patrons || S.fighters.slice(0, 6).map(f => f.id);
+  return `<div class="card">
+    <h3>🍺 El bar (${esc(S.settings.town.building)}) <span class="arow"><button class="btn primary sm" data-act="barPlay">▶ Entrar al bar</button></span></h3>
+    <p class="tip">Después de la portada entras en el bar: hay ikurriñas y arranos en la pared y en la barra. Para elegir luchadores tienes que pedir en la barra, y luego cruzar la puerta de la zona de combate. Se mueve con las flechas o tocando el suelo.</p>
+    <div class="fields">
+      <label class="check full"><input type="checkbox" data-bar="enabled" ${C.enabled ? 'checked' : ''}> Entrar al bar antes de elegir luchadores</label>
+      <label>Nombre del camarero<input type="text" maxlength="20" value="${esc(C.barmanName)}" data-bar="barmanName"></label>
+      <label>El camarero es…<select data-bar="barman">${fo(C.barman)}</select></label>
+      <label class="full">Qué dice al pedir<input type="text" maxlength="140" value="${esc(C.greet)}" data-bar="greet"></label>
+    </div>
+    <div class="imgrow" style="margin:12px 0">${imgSlot('bar:barmanImg', C.barmanImg, 'Foto del camarero (opcional)', { optional: true })}
+      <p class="note">Si no subes foto ni eliges personaje, el camarero es quien habla en la secuencia inicial.</p></div>
+    <div class="sec-t">Quién está tomando algo en el bar (máx. 8)</div>
+    <div class="on-team">${S.fighters.map(f => { const on = pat.includes(f.id); return `<button type="button" class="btn sm ${on ? 'primary' : ''}" data-barp="${f.id}">${on ? '✔ ' : ''}${esc(f.name)}</button>`; }).join('')}</div>
+  </div>`;
+}
+let twPrevR = null;
+async function paintTownPrev(t = 9) {
+  const cv = $('#twPrev'); if (!cv) return;
+  const R = await twPrepare(S.settings.town); R.g = cv.getContext('2d'); twFrame(R, t);
+}
+function onTownField(e) {
+  const el = e.target; if (!el.dataset || !el.dataset.tw) return;
+  const T = S.settings.town, k = el.dataset.tw;
+  if (k === 'enabled' || k === 'once') T[k] = el.checked;
+  else if (/^l\d$/.test(k)) T.lines[+k[1]] = String(el.value).slice(0, 90);
+  else if (k === 'name') T.name = String(el.value).slice(0, 22) || 'PUEBLO';
+  else if (k === 'sub') T.sub = String(el.value).slice(0, 40);
+  else if (k === 'building') T.building = String(el.value).slice(0, 14) || 'GIMNASIO';
+  else T[k] = el.value;
+  save();
+  if (k === 'musicMode' && e.type === 'change') return renderTitleEditor();
+  clearTimeout(onTownField.tm); onTownField.tm = setTimeout(() => paintTownPrev(/^l\d$/.test(k) ? 15.5 + 2.3 * +k[1] : k === 'name' || k === 'sub' ? 1.5 : 9), 120);
+}
 function renderTitleEditor() {
   const t = S.settings.title;
   const fopts = cur => `<option value="">— Ninguno —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
   const txt = (k, label, max, cls = '') => `<label class="${cls}">${label}<input type="text" maxlength="${max}" value="${esc(t[k])}" data-ti="${k}"></label>`;
   const colr = (k, label) => `<label>${label}<input type="color" value="${t[k]}" data-ti="${k}"></label>`;
   const I = S.settings.intro;
-  $('#tForm').innerHTML = `
+  $('#tForm').innerHTML = townCard() + barCard() + `
   <div class="card">
     <h3>🎙️ Secuencia inicial <button class="btn primary sm" data-act="inPlay">▶ Ver secuencia</button></h3>
     <p class="tip">Antes de la portada, alguien te habla (como el profesor al empezar los juegos clásicos) y eliges los objetos de tu mochila. Se pasa tocando la pantalla.</p>
@@ -5653,7 +6577,7 @@ function renderTitleEditor() {
           <div class="full arow"><button class="btn sm primary" data-act="ttsTest" type="button">▶ Probar voz</button><span class="note">Usa las voces de tu dispositivo; las de hombre salen primero en la lista.</span></div>
         </div>` : '<p class="note">Este navegador no tiene voz automática.</p>'}
       </div>
-      <label class="full">Cuándo se eligen los objetos de la mochila<select data-in="choiceAfter">${[0, 1, 2, 3, 4, 5, 6].map(n => opt(n, I.choiceAfter, n === 0 ? 'Al principio' : n === 6 ? 'Al final' : 'Después del texto ' + n)).join('')}</select></label>
+      <p class="tip full" style="margin:0">🎒 Los objetos de la mochila se eligen justo antes de cada combate.</p>
     </div>
     <div class="imgrow" style="margin-top:12px">
       ${imgSlot('in:bg', I.bg, 'Fondo (opcional)', { optional: true })}
@@ -5738,7 +6662,7 @@ function renderTitleEditor() {
     </div>
     <p class="note" style="margin-top:8px">Los navegadores no dejan sonar música hasta que tocas la pantalla: si no se oye, aparecerá un botón para activarla.</p>
   </div>`;
-  paintTitlePrev(); paintIntroPrev();
+  paintTitlePrev(); paintIntroPrev(); paintTownPrev();
   hydrateTrims($('#tForm'));
 }
 async function paintIntroPrev() {
@@ -5782,9 +6706,32 @@ function onTitleField(e) {
 }
 $('#tForm').addEventListener('input', e => { if (e.target.tagName !== 'SELECT' && e.target.type !== 'checkbox') onTitleField(e); });
 $('#tForm').addEventListener('change', onTitleField);
+$('#tForm').addEventListener('input', e => { if (e.target.dataset.tw && e.target.tagName !== 'SELECT') onTownField(e); });
+$('#tForm').addEventListener('change', e => { if (e.target.dataset.tw) onTownField(e); });
+$('#tForm').addEventListener('input', e => {
+  const el = e.target, k = el.dataset && el.dataset.bar; if (!k) return;
+  const C = S.settings.bar;
+  if (k === 'enabled') C.enabled = el.checked; else C[k] = String(el.value).slice(0, k === 'greet' ? 140 : 20);
+  save(); if (k === 'enabled') renderSetup();
+});
 editorCommon($('#tForm'));
 $('#tForm').addEventListener('click', e => {
+  const bp = e.target.closest('[data-barp]');
+  if (bp) {
+    const C = S.settings.bar, id = bp.dataset.barp; let L = C.patrons || S.fighters.slice(0, 6).map(f => f.id);
+    L = L.includes(id) ? L.filter(x => x !== id) : L.concat(id).slice(-8);
+    C.patrons = L; save(); renderTitleEditor(); return;
+  }
+  const np = e.target.closest('[data-twnpc]');
+  if (np) {
+    const T = S.settings.town, id = np.dataset.twnpc; let L = T.npcs || S.fighters.slice(0, 6).map(f => f.id);
+    L = L.includes(id) ? L.filter(x => x !== id) : L.concat(id).slice(-8);
+    T.npcs = L; save(); renderTitleEditor(); return;
+  }
   const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'twPlay') return showTown(() => showView('title'), true);
+  if (b.dataset.act === 'barPlay') { B.ordered = false; return showBar(); }
+  if (b.dataset.act === 'twRec') return recordTown(b);
   if (b.dataset.act === 'tsFull') showTitle();
   else if (b.dataset.act === 'inPlay') showIntro(() => showView('title'), true);
   else if (b.dataset.act === 'ttsTest') speak(inText(S.settings.intro.texts.find(t => t.trim()) || '¡Hola! Bienvenido a POKEMDK.'));
@@ -5806,6 +6753,7 @@ $('#tForm').addEventListener('click', e => {
       if (st && Array.isArray(st.fighters)) {
         S = { v: 7, fighters: st.fighters.map(normFighter), arenas: (st.arenas || []).map(normArena), settings: normSettings(st.settings), portadaStamp: st.portadaStamp || 0 };
         if (!S.arenas.length) S.arenas = defaultArenas();
+        if (applyDefaultFades(S)) save(true);
         if ((st.v || 2) < 3 && !S.fighters.some(f => f.name === 'Gotarín')) {
           const extra = defaultFighters();
           const bra = S.fighters.find(f => f.img === 'art:brasilo');
@@ -5847,9 +6795,10 @@ $('#tForm').addEventListener('click', e => {
   paintSound();
   renderSetup();
   applySelSkin();
-  const afterIntro = () => { if (S.settings.title.enabled) showTitle(); else playMenuMusic(); };
-  const I = S.settings.intro;
-  if (I.enabled && !(I.once && I.seen)) showIntro(afterIntro); else afterIntro();
+  const afterIntro = () => { if (S.settings.title.enabled) showTitle(); else { playMenuMusic(); maybeBar(); } };
+  const I = S.settings.intro, TWN = S.settings.town;
+  const goIntro = () => { if (I.enabled && !(I.once && I.seen)) showIntro(afterIntro); else afterIntro(); };
+  if (TWN.enabled && !(TWN.once && TWN.seen)) showTown(goIntro); else goIntro();
 })();
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   /* busca versión nueva en cada apertura; si la hay, recarga una vez para usarla */
