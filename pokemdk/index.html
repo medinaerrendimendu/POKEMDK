@@ -1737,7 +1737,8 @@ function normTown(x) {
     name: str(x.name, 'PUEBLO MDK', 22), sub: typeof x.sub === 'string' ? x.sub.slice(0, 40) : 'Donde empieza la aventura',
     building: (b => b === 'GIMNASIO' ? 'KIRRULI' : b)(str(x.building, 'KIRRULI', 14)),
     lines: [0, 1, 2].map(i => typeof L[i] === 'string' ? L[i].slice(0, 90) : DL[i]),
-    hero: refOr(x.hero), heroFighter: typeof x.heroFighter === 'string' ? x.heroFighter : '',
+    hero: refOr(x.hero), heroFighter: typeof x.heroFighter === 'string' ? x.heroFighter : '', heroName: typeof x.heroName === 'string' ? x.heroName.slice(0, 40) : '',
+    npcNames: Array.isArray(x.npcNames) ? x.npcNames.filter(n => typeof n === 'string').slice(0, 8) : null,
     npcs: Array.isArray(x.npcs) ? x.npcs.filter(i => typeof i === 'string').slice(0, 8) : null,
     musics: normList(Array.isArray(x.musics) ? x.musics : x.music ? [{ ref: x.music, refTrim: x.musicTrim }] : []), musicMode: oneOf(x.musicMode === 'own' ? 'title' : x.musicMode, ['title', 'synth', 'none'], 'title'),
     roof1: hex(x.roof1, '#d1495b'), roof2: hex(x.roof2, '#3a86ff'), roof3: hex(x.roof3, '#2a9d8f'), grass: hex(x.grass, '#7ccf5a') };
@@ -1746,7 +1747,7 @@ function normBar(x) {
   x = x && typeof x === 'object' ? x : {};
   return { enabled: x.enabled !== false, greet: typeof x.greet === 'string' ? x.greet.slice(0, 140) : 'Kaixo! Zer nahi duzu? ¿Qué te pongo?',
     barmanName: str(x.barmanName, 'Camarero', 20), barman: typeof x.barman === 'string' ? x.barman : '', barmanImg: refOr(x.barmanImg),
-    patrons: Array.isArray(x.patrons) ? x.patrons.filter(i => typeof i === 'string').slice(0, 8) : null,
+    patrons: Array.isArray(x.patrons) ? x.patrons.filter(i => typeof i === 'string').slice(0, 8) : null, barmanF: typeof x.barmanF === 'string' ? x.barmanF.slice(0, 40) : '',
     wall: hex(x.wall, '#6b4226'), floor: hex(x.floor, '#c08552'), counter: hex(x.counter, '#a0522d'), musics: normList(x.musics),
     els: Array.isArray(x.els) ? x.els.map(e => normBarEl(e)).filter(Boolean).slice(0, 60) : null };
 }
@@ -5697,7 +5698,7 @@ function doImport() {
       }
     } else { S.fighters = S.fighters.concat(fighters); S.arenas = S.arenas.concat(arenas); }
     ed.sel = fighters[0]?.id || ed.sel; edA.sel = arenas[0]?.id || edA.sel;
-    applyDefaultFades(S);
+    repairSceneRefs(); applyDefaultFades(S);
     save(true); closeModal(); renderEditor(); renderArenaEditor(); renderSetup();
     if (!$('#view-title').hidden) renderTitleEditor();
     paintSound(); applySelSkin(); Music.stop(); playMenuMusic();
@@ -6370,6 +6371,26 @@ function drawFlagPole(g, x, y, kind, w = 16, h = 10, wave = 0) {
   (kind === 'ik' ? drawIkurrina : drawArrano)(g, x + 1, y + Math.round(wave), w, h);
 }
 function barConf() { return S.settings.bar; }
+/* los personajes del pueblo y del bar se guardan con su código y su nombre: si el código cambia (al importar) se recuperan por el nombre */
+function repairSceneRefs() {
+  const byN = n => n && (S.fighters.find(f => f.name === n) || {}).id, T = S.settings.town, C = S.settings.bar;
+  if (!getF(T.heroFighter) && byN(T.heroName)) T.heroFighter = byN(T.heroName);
+  if (T.npcNames && T.npcNames.length && (!T.npcs || T.npcs.some(id => !getF(id)))) { const L = T.npcNames.map(byN).filter(Boolean); if (L.length) T.npcs = L; }
+  if (C.barman && !getF(C.barman) && byN(C.barmanF)) C.barman = byN(C.barmanF);
+  (C.els || []).forEach(e => { if (e.t === 'person' && !getF(e.f) && byN(e.fname)) e.f = byN(e.fname); });
+  /* y guardamos los nombres actuales */
+  T.heroName = (getF(T.heroFighter) || {}).name || T.heroName || '';
+  if (T.npcs) T.npcNames = T.npcs.map(id => (getF(id) || {}).name).filter(Boolean);
+  if (getF(C.barman)) C.barmanF = getF(C.barman).name;
+  (C.els || []).forEach(e => { if (e.t === 'person' && getF(e.f)) e.fname = getF(e.f).name; });
+}
+function barmanFighter() {
+  const C = S.settings.bar;
+  if (getF(C.barman)) return getF(C.barman);
+  /* automático: uno de tus personajes que no esté ya en el bar */
+  const inBar = new Set((C.els || []).filter(e => e.t === 'person').map(e => e.f));
+  return S.fighters.find(f => !inBar.has(f.id)) || S.fighters[S.fighters.length - 1] || null;
+}
 /* ---- elementos editables del bar ---- */
 const BAR_EL_TYPES = { ik: 'Ikurriña', ar: 'Arrano beltza', text: 'Cartel', img: 'Imagen', table: 'Mesa', person: 'Persona' };
 function barDefaultEls() {
@@ -6389,7 +6410,7 @@ function normBarEl(e) {
   const fl = (v, d, a, b) => Number.isFinite(+v) && v !== null && v !== '' ? clamp(+v, a, b) : d;
   return { id: typeof e.id === 'string' ? e.id : uid(), t: e.t, x: fl(e.x, 160, 0, 320), y: fl(e.y, 120, 0, 180), s: fl(e.s, 1, .2, 5),
     flip: !!e.flip, text: typeof e.text === 'string' ? e.text.slice(0, 40) : 'GORA!', color: hex(e.color, '#ffffff'), bg: e.bg === '' ? '' : hex(e.bg, '#d52b1e'),
-    img: refOr(e.img), f: typeof e.f === 'string' ? e.f : '' };
+    img: refOr(e.img), f: typeof e.f === 'string' ? e.f : '', fname: typeof e.fname === 'string' ? e.fname.slice(0, 40) : '' };
 }
 function barEls() {
   const C = S.settings.bar; if (!C.els) C.els = barDefaultEls();
@@ -6477,7 +6498,7 @@ async function barPrepare(cv) {
   const C = barConf(), ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
   const T = S.settings.town, els = barEls();
   const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
-  const bmRef = C.barmanImg || (getF(C.barman) || {}).img || S.settings.intro.img || (S.fighters[1] || S.fighters[0] || {}).img;
+  const bmRef = C.barmanImg || (barmanFighter() || {}).img || S.settings.intro.img;
   const [hero, barman] = await Promise.all([ld(heroRef), ld(bmRef)]);
   const ims = {};
   await Promise.all(els.map(async e => { const ref = e.t === 'person' ? (getF(e.f) || {}).img : e.t === 'img' ? e.img : null; if (ref) ims[e.id] = await ld(ref); }));
@@ -6565,7 +6586,7 @@ function barSay(name, text, opts) {
 function barCloseDlg() { const d = $('#barScr .bar-dlg'); if (d) d.hidden = true; clearInterval(BAR.typer); BAR.busy = false; }
 function barInteract() {
   const R = BAR.R; if (!R || BAR.busy) return;
-  const z = barZone(R), C = barConf(), bm = C.barmanName || 'Camarero';
+  const z = barZone(R), C = barConf(), bm = (C.barmanName && C.barmanName !== 'Camarero') || C.barmanImg ? (C.barmanName || 'Camarero') : ((barmanFighter() || {}).name || 'Camarero');
   if (z === 'bar') {
     sfx('select');
     barSay(bm, C.greet, [
@@ -6673,7 +6694,7 @@ function barCard() {
       <label>Barra<input type="color" value="${C.counter}" data-bar="counter"></label>
     </div>
     <div class="imgrow" style="margin:12px 0">${imgSlot('bar:barmanImg', C.barmanImg, 'Foto del camarero (opcional)', { optional: true })}
-      <p class="note">Si no subes foto ni eliges personaje, el camarero es quien habla en la secuencia inicial.</p></div>
+      <p class="note">Si no subes foto ni eliges personaje, el camarero es uno de tus personajes que no esté ya en el bar.</p></div>
     <div><span class="lbl">🎵 Música del bar</span>${musicList('barm', C.musics, 'Sin canciones: sonará la música de la pantalla de selección.')}</div>
   </div>`;
 }
@@ -6726,7 +6747,7 @@ function onBarElField(e) {
   if (k === 's') el.s = clamp(+v.value / 100, .2, 5);
   else if (k === 'flip') el.flip = v.checked;
   else if (k === 'bgOn') { el.bg = v.checked ? '#d52b1e' : ''; $('#barElProps').innerHTML = barElProps(); }
-  else if (k === 'f') { el.f = v.value; save(); return paintBarPrev(true); }
+  else if (k === 'f') { el.f = v.value; el.fname = (getF(el.f) || {}).name || ''; save(); return paintBarPrev(true); }
   else el[k] = String(v.value).slice(0, 40);
   barEdSave();
 }
@@ -6745,6 +6766,7 @@ function onTownField(e) {
   else if (k === 'sub') T.sub = String(el.value).slice(0, 40);
   else if (k === 'building') T.building = String(el.value).slice(0, 14) || 'KIRRULI';
   else T[k] = el.value;
+  if (k === 'heroFighter') T.heroName = (getF(T.heroFighter) || {}).name || '';
   save();
   clearTimeout(onTownField.tm); onTownField.tm = setTimeout(() => { paintTownPrev(); if (k === 'building') paintBarPrev(); }, 150);
 }
@@ -6929,6 +6951,7 @@ $('#tForm').addEventListener('input', e => {
   const el = e.target, k = el.dataset && el.dataset.bar; if (!k) return;
   const C = S.settings.bar;
   if (k === 'enabled') C.enabled = el.checked; else C[k] = String(el.value).slice(0, k === 'greet' ? 140 : 20);
+  if (k === 'barman') C.barmanF = (getF(C.barman) || {}).name || '';
   save(); if (k === 'enabled') renderSetup();
   if (['wall', 'floor', 'counter', 'barman'].includes(k)) paintBarPrev(true);
 });
@@ -6960,7 +6983,7 @@ $('#tForm').addEventListener('click', e => {
   if (np) {
     const T = S.settings.town, id = np.dataset.twnpc; let L = (T.npcs || []).filter(x => getF(x)); if (!L.length) L = S.fighters.slice(0, 6).map(f => f.id);
     L = L.includes(id) ? L.filter(x => x !== id) : L.concat(id).slice(-8);
-    T.npcs = L; save(); renderTitleEditor(); return;
+    T.npcs = L; T.npcNames = L.map(x => (getF(x) || {}).name).filter(Boolean); save(); renderTitleEditor(); return;
   }
   const b = e.target.closest('[data-act]'); if (!b) return;
   if (b.dataset.act === 'twPlay') return showTown(() => { Music.stop(); showView('title'); }, true);
@@ -6986,6 +7009,7 @@ $('#tForm').addEventListener('click', e => {
       if (st && Array.isArray(st.fighters)) {
         S = { v: 7, fighters: st.fighters.map(normFighter), arenas: (st.arenas || []).map(normArena), settings: normSettings(st.settings), portadaStamp: st.portadaStamp || 0 };
         if (!S.arenas.length) S.arenas = defaultArenas();
+        repairSceneRefs();
         if (applyDefaultFades(S)) save(true);
         if ((st.v || 2) < 3 && !S.fighters.some(f => f.name === 'Gotarín')) {
           const extra = defaultFighters();
