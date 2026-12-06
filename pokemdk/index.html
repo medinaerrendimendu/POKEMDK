@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="peerjs.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Anton&family=Saira+Stencil+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#2b2d42; --paper:#fffdf5; --bg:#1d1f33; --panel:#272a45; --line:#3b3f63;
@@ -74,6 +74,13 @@ body.sel-on{background:transparent}
 .bar-help{position:absolute;left:12px;top:14px;color:#ffe8c2;font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:8px}
 body.bar-lock{overflow:hidden}
 @media (max-width:700px),(max-height:500px){.bar-help{display:none}}
+.bar-props{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:rgba(0,0,0,.25);border:2px solid #ffd166;border-radius:10px;padding:10px}
+.bar-props > b{flex-basis:100%}
+.bar-props .bp-s{min-width:180px}
+.bar-ed canvas{cursor:grab;touch-action:none}
+#townScr .bar-help{z-index:2;left:auto;right:14px;top:auto;bottom:14px}
+@media (orientation:portrait){#townScr::after,#barScr::after{content:'📱↻ Gira el móvil para jugar en grande';position:absolute;left:50%;top:20%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:15px;background:rgba(255,255,255,.12);padding:10px 16px;border-radius:999px;white-space:nowrap;pointer-events:none}}
+#townScr canvas{cursor:pointer}
 #townScr{position:fixed;inset:0;z-index:165;background:#000;display:flex;align-items:center;justify-content:center}
 #townScr canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 #townScr .in-skip{position:absolute;top:14px;left:14px;z-index:2}
@@ -234,6 +241,59 @@ body.bar-lock{overflow:hidden}
 #arenaPick.sf-stages{display:block!important;grid-template-columns:none!important}
 .arc-fmts b{white-space:nowrap}
 @media (max-width:820px){.arc-fmts b{font-size:10px}.arc-fmts button{padding:9px 6px!important;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}.st-big{aspect-ratio:16/9}.st-info{left:60px;right:60px;bottom:8px}.st-mus{display:none}}
+/* ---- estilo ezker abertzale ---- */
+body.th-ab{--ab-r:#d52b1e;--ab-g:#009b48;--ab-font:'Anton',Impact,'Arial Narrow',sans-serif;--ab-sten:'Saira Stencil One','Anton',Impact,sans-serif}
+body.th-ab.sel-on #selBg{background:radial-gradient(ellipse at 50% 0%,#3a0d0a,#0c0c0c 70%)!important}
+body.th-ab #setup{--accent:#d52b1e;background:repeating-linear-gradient(45deg,transparent 0 26px,rgba(0,155,72,.10) 26px 34px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(0,155,72,.10) 26px 34px),#141414!important;border:4px solid #f4f1ea!important;box-shadow:0 0 0 5px #d52b1e,0 16px 40px rgba(0,0,0,.55)!important;border-radius:4px!important;color:#f4f1ea}
+body.th-ab #setup .setup-h{border-bottom:3px dashed rgba(244,241,234,.35)}
+body.th-ab #setup .setup-h #selTitle{font-family:var(--ab-font);font-size:clamp(24px,3.6vw,42px);letter-spacing:1.5px;color:#fff;background:var(--ab-r);padding:6px 20px 4px;transform:rotate(-1.5deg);display:inline-flex;align-items:center;gap:12px;text-shadow:none;box-shadow:6px 6px 0 #000;clip-path:polygon(1% 6%,99% 0,100% 90%,0 100%);text-transform:uppercase}
+body.th-ab #setup .setup-h #selTitle::before{content:'';width:1.5em;height:.85em;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2050%2028%27%3E%3Crect%20width%3D%2750%27%20height%3D%2728%27%20fill%3D%27%23d52b1e%27/%3E%3Cpath%20d%3D%27M0%200L50%2028M50%200L0%2028%27%20stroke%3D%27%23009b48%27%20stroke-width%3D%274.5%27/%3E%3Cpath%20d%3D%27M25%200V28M0%2014H50%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274.5%27/%3E%3C/svg%3E") center/cover;outline:2px solid #fff}
+body.th-ab .sf-stage-h{font-family:var(--ab-font);font-size:12px;color:#c9c4b8;letter-spacing:1px;margin:18px 0 8px;display:block}
+body.th-ab .sf-stage-h[data-eu]::before{content:attr(data-eu);display:inline-block;margin-right:10px;font-family:var(--ab-sten);font-size:22px;color:#111;background:#f4f1ea;padding:2px 12px 0;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--ab-r)}
+body.th-ab .arc-modes button,body.th-ab .arc-fmts button{background:#f4f1ea!important;color:#111!important;border:3px solid #111!important;border-radius:2px!important;clip-path:polygon(0 4%,100% 0,98% 100%,2% 95%);box-shadow:none;animation:none}
+body.th-ab .arc-modes button:nth-child(odd),body.th-ab .arc-fmts button:nth-child(odd){transform:rotate(-1deg)}
+body.th-ab .arc-modes button:nth-child(even),body.th-ab .arc-fmts button:nth-child(even){transform:rotate(1deg)}
+body.th-ab .arc-modes b,body.th-ab .arc-fmts b{font-family:var(--ab-font);font-size:18px;letter-spacing:1px;font-weight:400}
+body.th-ab .arc-modes button[data-eu]::after,body.th-ab .arc-fmts button[data-eu]::after{content:attr(data-eu);font-family:var(--ab-sten);font-size:13px;color:var(--ab-g);letter-spacing:1px}
+body.th-ab .arc-modes button.on,body.th-ab .arc-fmts button.on{background:var(--ab-r)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 3px #000,6px 6px 0 #000;animation:none}
+body.th-ab .arc-modes button.on[data-eu]::after,body.th-ab .arc-fmts button.on[data-eu]::after{color:#fff}
+body.th-ab .arc-modes button.on::before,body.th-ab .arc-fmts button.on::before{content:'★';color:#fff;animation:none}
+body.th-ab .sf-side.p1{--sc:#d52b1e}
+body.th-ab .sf-side.p2{--sc:#009b48}
+body.th-ab .sf-side{border:3px solid #f4f1ea}
+body.th-ab .sf-side::before{background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) center/10% 100% no-repeat,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) center/100% 14% no-repeat}
+body.th-ab .sf-tag{font-family:var(--ab-font);font-size:16px;letter-spacing:1px;border-radius:2px;background:#111;border:2px solid #fff}
+body.th-ab .sf-name{font-family:var(--ab-font);font-size:24px;letter-spacing:1px;text-transform:uppercase;text-shadow:3px 3px 0 #000}
+body.th-ab .sf-vs{font-family:var(--ab-sten);font-size:46px;color:#fff;text-shadow:4px 4px 0 var(--ab-r),-2px -2px 0 #000}
+body.th-ab .sf-grid{background:rgba(244,241,234,.05);border:3px dashed rgba(244,241,234,.35);border-radius:4px}
+body.th-ab .sf-tile{background:radial-gradient(circle at 50% 35%,#ffffff,#d9d3c4);border:3px solid #111;border-radius:2px}
+body.th-ab .sf-tile b{font-family:var(--ab-font);font-size:13px;letter-spacing:.5px;color:#111;text-shadow:none;font-weight:400;text-transform:uppercase}
+body.th-ab .sf-tile.s0{border-color:var(--ab-r);box-shadow:0 0 0 3px var(--ab-r)}
+body.th-ab .sf-tile.s1{border-color:var(--ab-g);box-shadow:0 0 0 3px var(--ab-g)}
+body.th-ab .sf-tile .t0,body.th-ab .sf-tile .t1{font-family:var(--ab-font);font-size:11px;border-radius:2px}
+body.th-ab .sf-tile .t0{background:var(--ab-r)}
+body.th-ab .sf-tile .t1{background:var(--ab-g)}
+body.th-ab .st-big{border-color:#f4f1ea;box-shadow:0 0 0 4px var(--ab-r),8px 8px 0 4px #000;border-radius:2px}
+body.th-ab .st-num{font-family:var(--ab-font);font-size:14px;color:#fff;background:var(--ab-r);display:inline-block;padding:2px 8px}
+body.th-ab .st-name{font-family:var(--ab-sten);font-size:clamp(20px,3.4vw,38px);text-transform:uppercase}
+body.th-ab .st-th{border-color:#444;border-radius:2px;background:#1c1c1c}
+body.th-ab .st-th.on{border-color:var(--ab-r);box-shadow:0 0 0 2px #fff}
+body.th-ab .st-nav{border-radius:2px;background:var(--ab-r)}
+body.th-ab .st-info{left:66px}
+body.th-ab .sf-bar i{background:linear-gradient(90deg,#f4f1ea,#fff)}
+body.th-ab #startBtn{font-family:var(--ab-font);font-size:clamp(24px,3vw,36px);letter-spacing:2px;font-weight:400;background:var(--ab-r);color:#fff;text-shadow:3px 3px 0 #000;border:4px solid #fff;box-shadow:0 0 0 4px #000,10px 10px 0 4px #000;clip-path:none;border-radius:2px;transform:rotate(-1deg);display:flex;flex-direction:column;align-items:center;line-height:1.05;margin-left:auto;margin-right:auto;width:fit-content}
+body.th-ab #startBtn small{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;letter-spacing:.5px;text-shadow:none;opacity:.9}
+body.th-ab #bagScr{background:repeating-linear-gradient(45deg,transparent 0 26px,rgba(0,155,72,.10) 26px 34px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(0,155,72,.10) 26px 34px),#141414}
+body.th-ab .bag-tag{font-family:var(--ab-font);font-size:16px;letter-spacing:1px;background:var(--ab-r)}
+body.th-ab .bag-box.p2 .bag-tag{background:var(--ab-g)}
+body.th-ab .bag-h{font-family:var(--ab-font);font-weight:400;letter-spacing:1px;text-shadow:4px 4px 0 var(--ab-r);flex-wrap:wrap}
+body.th-ab .bag-h[data-eu]::before{content:attr(data-eu);flex-basis:100%;font-family:var(--ab-sten);font-size:.7em;color:#f4f1ea;text-shadow:none}
+body.th-ab .bag-box.p2 .bag-h{text-shadow:4px 4px 0 var(--ab-g)}
+body.th-ab .bag-ok{font-family:var(--ab-font);font-weight:400;letter-spacing:1px;background:var(--ab-r);color:#fff;border:3px solid #fff}
+body.th-ab .vs-l{background:linear-gradient(135deg,#5e0f09,#d52b1e)}
+body.th-ab .vs-r{background:linear-gradient(225deg,#00361a,#009b48)}
+body.th-ab .vs-big{font-family:var(--ab-sten);color:#fff;text-shadow:1cqmin 1cqmin 0 #000,-.4cqmin -.4cqmin 0 #d52b1e}
+body.th-ab .vs-name{font-family:var(--ab-font);letter-spacing:2px}
 .mlist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .mlist .file-btn{align-self:flex-start}
 .setup-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -640,25 +700,25 @@ body.ts-lock{overflow:hidden}
     <div id="setup" class="panel">
       <div id="selLogo" hidden></div>
       <h2 class="setup-h"><span id="selTitle">Prepara el combate</span><span class="arow"><button class="btn sm" id="barBtn" type="button" title="Volver al bar">🍺 Bar</button><button class="btn sm" id="itemsBtn" type="button" title="Crear y editar los objetos de la mochila">🎒 Objetos</button><button class="btn sm" id="selSkinBtn" type="button" title="Cambiar colores, fondo y logo de esta pantalla">🎨 Personalizar</button><button class="btn sm" id="menuMusicBtn" type="button" title="Elegir la música de esta pantalla">🎵 Música</button></span></h2>
-      <div class="sf-stage-h">MODO DE JUEGO</div>
+      <div class="sf-stage-h" data-eu="JOKO MODUA">MODO DE JUEGO</div>
       <div class="mode arc-modes" id="modeRow">
-        <button data-mode="cpu" class="on"><span class="mi">🤖</span><b>1 JUGADOR</b><small>Contra la CPU</small></button>
-        <button data-mode="pvp"><span class="mi">🎮</span><b>VERSUS</b><small>2 jugadores en este dispositivo</small></button>
-        <button data-mode="online"><span class="mi">🌐</span><b>ONLINE</b><small>Sala con tus amigos</small></button>
+        <button data-mode="cpu" class="on" data-eu="JOKALARI BAT"><span class="mi">🤖</span><b>1 JUGADOR</b><small>Contra la CPU</small></button>
+        <button data-mode="pvp" data-eu="BI JOKALARI"><span class="mi">🎮</span><b>VERSUS</b><small>2 jugadores en este dispositivo</small></button>
+        <button data-mode="online" data-eu="SAREAN"><span class="mi">🌐</span><b>ONLINE</b><small>Sala con tus amigos</small></button>
       </div>
-      <div class="sf-stage-h" id="fmtH">FORMATO</div>
+      <div class="sf-stage-h" id="fmtH" data-eu="FORMATUA">FORMATO</div>
       <div class="mode arc-fmts" id="formatRow">
-        <button data-format="single" class="on"><b>1 VS 1</b><small>Individual</small></button>
-        <button data-format="double"><b>2 VS 2</b><small>Parejas</small></button>
-        <button data-format="triple"><b>3 VS 3</b><small>Relevos</small></button>
-        <button data-format="rnd1"><b>🎲 1 VS 1</b><small>Aleatorio</small></button>
-        <button data-format="rnd3"><b>🎲 3 VS 3</b><small>Aleatorio</small></button>
+        <button data-format="single" class="on" data-eu="BAKARKA"><b>1 VS 1</b><small>Individual</small></button>
+        <button data-format="double" data-eu="BIKOTEKA"><b>2 VS 2</b><small>Parejas</small></button>
+        <button data-format="triple" data-eu="TXANDAKA"><b>3 VS 3</b><small>Relevos</small></button>
+        <button data-format="rnd1" data-eu="ZORIZ"><b>🎲 1 VS 1</b><small>Aleatorio</small></button>
+        <button data-format="rnd3" data-eu="ZORIZ"><b>🎲 3 VS 3</b><small>Aleatorio</small></button>
       </div>
       <div id="pickArea">
         <div class="sf" id="sfTop"></div>
         <p class="note rnd-note" hidden style="margin:14px 0;text-align:center">🎲 Los personajes de los dos bandos se sortean al pulsar «¡A combatir!».</p>
         <div class="sf-grid" id="sfGrid"></div>
-        <div class="sf-stage-h">ELIGE ESCENARIO</div>
+        <div class="sf-stage-h" data-eu="AUKERATU AGERTOKIA">ELIGE ESCENARIO</div>
         <div class="sf-stages" id="arenaPick"></div>
         <button class="big-btn" id="startBtn">¡A COMBATIR!</button>
       </div>
@@ -1679,14 +1739,16 @@ function normTown(x) {
     lines: [0, 1, 2].map(i => typeof L[i] === 'string' ? L[i].slice(0, 90) : DL[i]),
     hero: refOr(x.hero), heroFighter: typeof x.heroFighter === 'string' ? x.heroFighter : '',
     npcs: Array.isArray(x.npcs) ? x.npcs.filter(i => typeof i === 'string').slice(0, 8) : null,
-    musicMode: oneOf(x.musicMode, ['title', 'own', 'synth', 'none'], 'title'), music: refOr(x.music), musicTrim: normTrim(x.musicTrim),
+    musics: normList(Array.isArray(x.musics) ? x.musics : x.music ? [{ ref: x.music, refTrim: x.musicTrim }] : []), musicMode: oneOf(x.musicMode === 'own' ? 'title' : x.musicMode, ['title', 'synth', 'none'], 'title'),
     roof1: hex(x.roof1, '#d1495b'), roof2: hex(x.roof2, '#3a86ff'), roof3: hex(x.roof3, '#2a9d8f'), grass: hex(x.grass, '#7ccf5a') };
 }
 function normBar(x) {
   x = x && typeof x === 'object' ? x : {};
   return { enabled: x.enabled !== false, greet: typeof x.greet === 'string' ? x.greet.slice(0, 140) : 'Kaixo! Zer nahi duzu? ¿Qué te pongo?',
     barmanName: str(x.barmanName, 'Camarero', 20), barman: typeof x.barman === 'string' ? x.barman : '', barmanImg: refOr(x.barmanImg),
-    patrons: Array.isArray(x.patrons) ? x.patrons.filter(i => typeof i === 'string').slice(0, 8) : null };
+    patrons: Array.isArray(x.patrons) ? x.patrons.filter(i => typeof i === 'string').slice(0, 8) : null,
+    wall: hex(x.wall, '#6b4226'), floor: hex(x.floor, '#c08552'), counter: hex(x.counter, '#a0522d'), musics: normList(x.musics),
+    els: Array.isArray(x.els) ? x.els.map(e => normBarEl(e)).filter(Boolean).slice(0, 60) : null };
 }
 function normIntro(x) {
   if (!x || typeof x !== 'object') x = {};
@@ -1707,6 +1769,7 @@ function normSel(s = {}) {
     c1: col(s.c1, '#33386a'), c2: col(s.c2, '#1d1f33'), fx: oneOf(s.fx, ['none', 'rays', 'stars'], 'none'),
     panel: col(s.panel, '#272a45'), panelAlpha: num(s.panelAlpha, 100, 0, 100), line: col(s.line, '#3b3f63'),
     accent: col(s.accent, '#ffbe0b'), text: col(s.text, '#eef0ff'),
+    theme: oneOf(s.theme, ['abertzale', 'arcade'], 'abertzale'),
     title: typeof s.title === 'string' ? s.title.slice(0, 40) : 'Prepara el combate', showTitle: s.showTitle !== false,
     logo: refOr(s.logo), logoSize: num(s.logoSize, 45, 10, 100), logoPos: oneOf(s.logoPos, ['left', 'center', 'right'], 'center')
   };
@@ -1746,6 +1809,7 @@ function normSettings(s = {}) {
       rate: clamp(Number(t.rate ?? 1) || 1, .5, 2), pitch: clamp(Number(t.pitch ?? .8), 0, 2) }))(s.tts && typeof s.tts === 'object' ? s.tts : {}),
     intro: normIntro(s.intro),
     town: normTown(s.town),
+    bootV: num(s.bootV, 0, 0, 99),
     bar: normBar(s.bar),
     myBag: Array.isArray(s.myBag) ? s.myBag.filter(x => typeof x === 'string').slice(0, 12) : [],
     myBag2: Array.isArray(s.myBag2) ? s.myBag2.filter(x => typeof x === 'string').slice(0, 12) : [],
@@ -2077,6 +2141,8 @@ function applySelSkin() {
   bgEl.style.cssText = `--c1:${c.c1};--c2:${c.c2};--dim:${c.dim / 100}`;
   if (bgEl.hidden !== !show) bgEl.hidden = !show;
   document.body.classList.toggle('sel-on', show);
+  document.body.classList.toggle('th-ab', c.theme === 'abertzale');
+  if (typeof renderSetupLabels === 'function') renderSetupLabels();
   const v = $('video', bgEl); if (v) { if (show) v.play().catch(() => {}); else v.pause(); }
   /* panel */
   setup.style.setProperty('--accent', c.accent);
@@ -2099,6 +2165,9 @@ function renderSelEditor() {
   const c = S.settings.sel;
   const colr = (k, label) => `<label>${label}<input type="color" value="${c[k]}" data-sel="${k}"></label>`;
   $('#selBox').innerHTML = `
+    <div class="sec-t">Estilo</div>
+    <div class="fields"><label class="full">Estilo de los menús<select data-sel="theme">${opt('abertzale', c.theme, '✊ Ezker abertzale (pancartas, ikurriña, euskera)')}${opt('arcade', c.theme, '🕹️ Arcade (Street Fighter)')}</select></label>
+      <p class="note full">Con el estilo ezker abertzale los colores del panel de abajo no se usan.</p></div>
     <div class="sec-t">Título y logo</div>
     <div class="fields">
       <label class="full">Título<input type="text" maxlength="40" value="${esc(c.title)}" data-sel="title"></label>
@@ -2170,7 +2239,7 @@ function openMenuMusic() {
   hydrateTrims($('#mmBox'));
 }
 $('#menuMusicBtn').onclick = openMenuMusic;
-function onSetupScreen() { return !$('#view-battle').hidden && $('#battle').hidden && $('#titleScr').hidden; }
+function onSetupScreen() { return !$('#view-battle').hidden && $('#battle').hidden && $('#titleScr').hidden && $('#barScr').hidden && $('#townScr').hidden && $('#introScr').hidden; }
 function playMenuMusic() {
   const st = S.settings;
   if (!st.menuMusics.length || st.muted || !onSetupScreen()) return;
@@ -2856,7 +2925,7 @@ function renderSetup() {
   $$('#modeRow button').forEach(b => b.classList.toggle('on', b.dataset.mode === B.mode));
   const isOn = B.mode === 'online';
   $('#onlineArea').hidden = !isOn; $('#formatRow').hidden = isOn; $('#fmtH').hidden = isOn;
-  { const viaBar = B.fromBar && S.settings.bar.enabled && !isOn; $('#startBtn').textContent = viaBar ? '⚔️ ¡A LA ZONA DE COMBATE!' : '¡A COMBATIR!'; $('#barBtn').hidden = !S.settings.bar.enabled; }
+  renderSetupLabels();
   if (isOn) { $('#pickArea').hidden = true; $('#noFighters').hidden = true; renderOnline(); return; }
   $('#noFighters').hidden = fs.length > 0;
   $('#pickArea').hidden = fs.length === 0;
@@ -3029,6 +3098,13 @@ function vsSplash(teams) {
   });
 }
 /* mochila: se elige justo antes del combate */
+function renderSetupLabels() {
+  const btn = $('#startBtn'); if (!btn) return;
+  const isOn = B.mode === 'online', viaBar = B.fromBar && S.settings.bar.enabled && !isOn, ab = S.settings.sel.theme === 'abertzale';
+  const t = ab ? (viaBar ? '⚔️ BORROKA GUNERA! <small>¡A la zona de combate!</small>' : 'BORROKARA! <small>¡A combatir!</small>') : (viaBar ? '⚔️ ¡A LA ZONA DE COMBATE!' : '¡A COMBATIR!');
+  if (btn.innerHTML !== t) btn.innerHTML = t;
+  const bb = $('#barBtn'); if (bb && bb.hidden !== !S.settings.bar.enabled) bb.hidden = !S.settings.bar.enabled;
+}
 function bagSelect() {
   return new Promise(res => {
     const cfg = S.settings.items, L = cfg.list, n = Math.min(cfg.pick || 3, L.length), el = $('#bagScr');
@@ -3039,7 +3115,7 @@ function bagSelect() {
       const side = players[pi], who = B.mode === 'pvp' ? `JUGADOR ${side + 1}` : 'TU MOCHILA';
       el.innerHTML = `<div class="bag-box p${side + 1}">
         <div class="bag-top"><button type="button" class="btn sm" data-bag="back">◀ Volver</button><span class="bag-tag">${who}</span><span class="bag-cnt">${sel.length}/${n}</span></div>
-        <div class="bag-h">${cfg.icon ? `<img src="${esc(src(cfg.icon))}" alt="">` : '🎒'} ELIGE ${n} OBJETO${n === 1 ? '' : 'S'}</div>
+        <div class="bag-h" data-eu="AUKERATU OBJEKTUAK">${cfg.icon ? `<img src="${esc(src(cfg.icon))}" alt="">` : '🎒'} ELIGE ${n} OBJETO${n === 1 ? '' : 'S'}</div>
         <div class="in-grid bag-grid">${L.map(it => { const on = sel.includes(it.id); return `<button type="button" class="in-item ${on ? 'on' : ''}" data-bagit="${it.id}" style="--c:${it.color}">
           ${it.img ? `<img src="${esc(src(it.img))}" alt="">` : '<span class="in-emo">🎒</span>'}<b>${esc(it.name)} ×${it.qty}</b><small>${esc(itemInfo(it))}</small>${on ? '<i>✔</i>' : ''}</button>`; }).join('')}</div>
         <button type="button" class="big-btn bag-ok" data-bag="ok" ${sel.length === n ? '' : 'disabled'}>${pi < players.length - 1 ? '¡LISTO! → JUGADOR 2' : '¡LISTO! A COMBATIR'}</button></div>`;
@@ -3926,8 +4002,9 @@ function target(key) {
   if (p[0] === 'in') return [S.settings.intro, p[1]];
   if (p[0] === 'tw') return [S.settings.town, p[1]];
   if (p[0] === 'bar') return [S.settings.bar, p[1]];
-  if (p[0] === 'tim' || p[0] === 'mm' || p[0] === 'inm') {
-    const L = p[0] === 'tim' ? S.settings.title.musics : p[0] === 'inm' ? S.settings.intro.musics : S.settings.menuMusics;
+  if (p[0] === 'bare') { const e = barEls().find(x => x.id === p[1]); return e ? [e, p[2]] : null; }
+  if (p[0] === 'tim' || p[0] === 'mm' || p[0] === 'inm' || p[0] === 'twm' || p[0] === 'barm') {
+    const L = p[0] === 'tim' ? S.settings.title.musics : p[0] === 'inm' ? S.settings.intro.musics : p[0] === 'twm' ? S.settings.town.musics : p[0] === 'barm' ? S.settings.bar.musics : S.settings.menuMusics;
     if (p[1] === 'new') { const o = { ref: null, refTrim: null }; L.push(o); return [o, 'ref']; }
     return L[+p[1]] ? [L[+p[1]], 'ref'] : null;
   }
@@ -4034,7 +4111,7 @@ function rerenderFor(key) {
     [S.settings.menuMusics, S.settings.title.musics, S.settings.intro.musics].forEach(L => { for (let i = L.length - 1; i >= 0; i--) if (!L[i].ref) L.splice(i, 1); });
     save(true);
   }
-  if (key.startsWith('tim:') || key.startsWith('inm:') || key.startsWith('in:') || key.startsWith('tw:') || key.startsWith('bar:')) return renderTitleEditor();
+  if (key.startsWith('tim:') || key.startsWith('inm:') || key.startsWith('in:') || key.startsWith('tw:') || key.startsWith('bar:') || key.startsWith('twm:') || key.startsWith('barm:') || key.startsWith('bare:')) return renderTitleEditor();
   if (key.startsWith('itset:') || key.startsWith('it:')) { if ($('#itBox')) renderItemsEditor(); return; }
   if (key.startsWith('sel:')) { applySelSkin(); if ($('#selBox')) renderSelEditor(); return; }
   if (key.startsWith('mm:')) {
@@ -5893,7 +5970,8 @@ async function leaveTitle() {
   el.hidden = true; el.innerHTML = ''; TS.open = false; TS.leaving = false;
   document.body.classList.remove('ts-lock');
   showView(TS.prevView);
-  if (TS.prevView === 'battle') maybeBar();
+  const af = TS.after; TS.after = null;
+  if (af) af(); else if (TS.prevView === 'battle') maybeBar();
 }
 $('#titleScr').addEventListener('click', e => {
   const b = e.target.closest('.ts-snd');
@@ -5913,8 +5991,8 @@ $('.brand').addEventListener('click', () => showTitle());
 async function portadaPack() {
   const st = S.settings, t = clone(st.title);
   const pack = { app: 'pokemdk-portada', stamp: Date.now(), title: t, f1name: getF(t.f1)?.name || '', f2name: getF(t.f2)?.name || '',
-    menuMusics: st.menuMusics, sel: clone(st.sel), intro: clone(st.intro), town: { ...clone(st.town), heroName: getF(st.town.heroFighter)?.name || '', npcNames: (st.town.npcs || []).map(id => getF(id)?.name).filter(Boolean) }, media: {} };
-  for (const id of usedMedia([t, st.menuMusics, st.sel, st.intro, st.town])) { const v = MEDIA[id]; if (v) pack.media[id] = v instanceof Blob ? await blobToDataURL(v) : v; }
+    menuMusics: st.menuMusics, sel: clone(st.sel), intro: clone(st.intro), town: { ...clone(st.town), heroName: getF(st.town.heroFighter)?.name || '', npcNames: (st.town.npcs || []).map(id => getF(id)?.name).filter(Boolean) }, bar: { ...clone(st.bar), barmanFName: getF(st.bar.barman)?.name || '', els: barEls().map(e => ({ ...e, fname: getF(e.f)?.name || '' })) }, media: {} };
+  for (const id of usedMedia([t, st.menuMusics, st.sel, st.intro, st.town, st.bar])) { const v = MEDIA[id]; if (v) pack.media[id] = v instanceof Blob ? await blobToDataURL(v) : v; }
   return pack;
 }
 async function saveFile(name, blob) {
@@ -5960,6 +6038,12 @@ async function loadPortada() {
     S.settings.title = normTitle(t);
     if (p.sel) S.settings.sel = normSel(p.sel);
     if (p.intro) { const seen = S.settings.intro.seen; S.settings.intro = normIntro(p.intro); S.settings.intro.seen = seen; }
+    if (p.bar) {
+      const byN = n => (S.fighters.find(f => f.name === n) || {}).id || '', b = { ...p.bar };
+      if (p.bar.barmanFName) b.barman = byN(p.bar.barmanFName);
+      if (Array.isArray(p.bar.els)) b.els = p.bar.els.map(e => e.t === 'person' && e.fname ? { ...e, f: byN(e.fname) } : e);
+      S.settings.bar = normBar(b);
+    }
     if (p.town) {
       const seen = S.settings.town.seen, tw = { ...p.town }, byN = n => (S.fighters.find(f => f.name === n) || {}).id;
       if (p.town.heroName) tw.heroFighter = byN(p.town.heroName) || '';
@@ -5977,10 +6061,9 @@ async function loadPortada() {
 /* ---- editor de la pantalla de inicio ---- */
 const edT = { tm: 0, phone: false };
 /* =========================================================
-   Vídeo de inicio: un pueblo pixelado hecho con tus cosas
+   El pueblo: se recorre con los controles hasta entrar en el bar
    ========================================================= */
 const TW = { open: false };
-const TW_LEN = 29.5, TW_END = 26.4;
 function twShade(hex, d) { const n = parseInt(hex.slice(1), 16); const c = s => clamp(((n >> s) & 255) + d, 0, 255); return `rgb(${c(16)},${c(8)},${c(0)})`; }
 function twRand(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 /* mapa de 20 x 26 casillas de 16 px */
@@ -6036,20 +6119,10 @@ function twBuildMap(T) {
   px(11 * 16 + 7, 23 * 16 + 4, 2, 12, '#7f5539'); px(11 * 16, 23 * 16 - 2, 16, 9, '#a0703c'); px(11 * 16 + 1, 23 * 16 - 1, 14, 7, '#c98d4e');
   const flowers = [];
   for (let i = 0; i < 60; i++) { const c = 1 + Math.floor(rnd() * 18), r = 2 + Math.floor(rnd() * 22); if (grid[r][c] === 'g') flowers.push({ x: c * 16 + 4 + Math.floor(rnd() * 8), y: r * 16 + 4 + Math.floor(rnd() * 8), c: ['#ef476f', '#ffd166', '#ffffff', '#c77dff'][i % 4], p: rnd() * 6 }); }
-  return { cv: m, W: m.width, H: m.height, h1, h2, h3, flowers };
+  grid[20][15] = 'D';
+  return { cv: m, W: m.width, H: m.height, h1, h2, h3, flowers, grid };
 }
 /* dónde está el protagonista en el segundo t: sale de casa, habla y entra en el bar */
-function twHero(R, t) {
-  const d0 = R.map.h1, d3 = R.map.h3, tw0 = t - 13.8;
-  let x = d0.dx, y = d0.dy + 2, a = clamp(tw0 / .5, 0, 1), walking = false, flip = false;
-  if (tw0 > .8) { const k = Math.min(1, (tw0 - .8) / 1.6); y = d0.dy + 2 + k * 56; walking = k < 1; }
-  if (tw0 > 2.4) { const k = Math.min(1, (tw0 - 2.4) / 2.2); x = d0.dx + k * 76; walking = walking || k < 1; }
-  const x1 = d0.dx + 76, y1 = d0.dy + 58, yRow = d3.dy + 14;
-  if (t > 21.1) { const k = Math.min(1, (t - 21.1) / 2.4); y = y1 + (yRow - y1) * k; x = x1; walking = k < 1; }
-  if (t > 23.5) { const k = Math.min(1, (t - 23.5) / 1.6); x = x1 + (d3.dx - x1) * k; walking = k < 1; }
-  if (t > 25.1) { const k = Math.min(1, (t - 25.1) / .7); y = yRow - 12 * k; a = 1 - k; walking = k < 1; }
-  return { x, y, a, walking, flip };
-}
 const twEase = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
 function twDrawSprite(g, im, x, y, h, flip) {
   if (!im) return;
@@ -6059,97 +6132,33 @@ function twDrawSprite(g, im, x, y, h, flip) {
   g.drawImage(im, -Math.round(w / 2), -h, w, h); g.restore();
 }
 /* dibuja el fotograma del segundo t (lienzo final de 1280 x 720) */
-function twFrame(R, t) {
-  const { g, lb, l, map, T } = R, S4 = 4;
-  const camMax = map.H - 180;
-  let camY;
-  if (t < 4) camY = 0;
-  else if (t < 13) camY = twEase((t - 4) / 9) * camMax;
-  else if (t < 13.8) camY = camMax + (R.focusY - camMax) * twEase((t - 13) / .8);
-  else if (t < 21.1) camY = R.focusY;
-  else camY = R.focusY + (clamp(twHero(R, t).y - 110, 0, camMax) - R.focusY) * Math.min(1, (t - 21.1) / .6);
-  camY = Math.round(camY);
-  l.imageSmoothingEnabled = false;
-  l.drawImage(map.cv, 0, camY, 320, 180, 0, 0, 320, 180);
-  /* agua que brilla */
-  l.fillStyle = 'rgba(255,255,255,.55)';
-  for (let k = 0; k < 9; k++) { const wx = 40 + (k * 37 + t * 9) % 80, wy = 15 * 16 + 10 + (k * 23) % 60 - camY + Math.sin(t * 2 + k) * 2; l.fillRect(Math.round(wx), Math.round(wy), 5, 1); }
-  /* flores */
-  for (const f of map.flowers) { const y = f.y - camY; if (y < -4 || y > 184) continue; const o = Math.sin(t * 3 + f.p) > 0 ? 1 : 0; l.fillStyle = '#2d6a4f'; l.fillRect(f.x + 1, y + 2, 1, 3); l.fillStyle = f.c; l.fillRect(f.x + o, y, 3, 3); l.fillStyle = '#ffd166'; l.fillRect(f.x + 1 + o, y + 1, 1, 1); }
-  /* banderas en la fachada del bar */
-  { const d = map.h3, fy = d.dy - 30 - camY, wv = k => Math.sin(t * 4 + k) * .8;
-    if (fy > -60 && fy < 200) {
-      const by = fy - 12, cols = ['#d52b1e', '#009b48', '#ffffff', '#f2c100', '#111111'];
-      l.fillStyle = '#5c4033'; l.fillRect(12 * 16 + 2, by - 1, 7 * 16 - 4, 1);
-      for (let k = 0, x = 12 * 16 + 4; x < 19 * 16 - 8; k++, x += 7) { l.fillStyle = cols[k % 5]; l.beginPath(); l.moveTo(x, by); l.lineTo(x + 5, by); l.lineTo(x + 2.5, by + 5 + Math.sin(t * 3 + k) * .6); l.fill(); }
-      drawFlagPole(l, d.dx - 24, fy, 'ik', 14, 9, wv(0)); drawFlagPole(l, d.dx + 9, fy, 'ar', 14, 9, wv(2)); } }
-  /* personajes paseando */
-  R.npcs.forEach((n, i) => {
-    const r = n.route, len = r.len, d = ((t * n.v + n.ph) % (2 * len)), s = d < len ? d : 2 * len - d;
-    let acc = 0, x = r.pts[0][0], y = r.pts[0][1], dir = 1;
-    for (let k = 1; k < r.pts.length; k++) { const [x0, y0] = r.pts[k - 1], [x1, y1] = r.pts[k], L = Math.hypot(x1 - x0, y1 - y0); if (s <= acc + L) { const f = (s - acc) / L; x = x0 + (x1 - x0) * f; y = y0 + (y1 - y0) * f; dir = Math.sign((x1 - x0) || 1); break; } acc += L; }
-    if (d >= len) dir = -dir;
-    twDrawSprite(l, n.im, x, y - camY - Math.abs(Math.sin(t * 9 + i)) * 1.5, 22, dir < 0);
-  });
-  /* protagonista que sale de su casa */
-  if (t >= 13.8 && R.hero) {
-    const H = twHero(R, t);
-    if (H.a > 0) { l.globalAlpha = H.a; twDrawSprite(l, R.hero, H.x, H.y - camY - (H.walking ? Math.abs(Math.sin(t * 10)) * 2 : 0), 28, H.flip); l.globalAlpha = 1; }
+/* ---- pueblo jugable ---- */
+function twWalkable(map, c, r) { const k = map.grid[r] && map.grid[r][c]; return k === 'g' || k === 'p' || k === 'D' || k === 'f2'; }
+function twTileAt(map, x, y) { return [Math.floor(x / 16), Math.floor(y / 16)]; }
+function twPath(map, sx, sy, tx, ty) {
+  const W = 20, H = 26, [sc, sr] = twTileAt(map, sx, sy);
+  let [tc, tr] = twTileAt(map, tx, ty);
+  tc = clamp(tc, 0, W - 1); tr = clamp(tr, 0, H - 1);
+  if (!twWalkable(map, tc, tr)) {
+    let best = null, bd = 1e9;
+    for (let r = tr - 3; r <= tr + 3; r++) for (let c = tc - 3; c <= tc + 3; c++) if (twWalkable(map, c, r)) { const d = (c - tc) ** 2 + (r - tr) ** 2; if (d < bd) { bd = d; best = [c, r]; } }
+    if (!best) return null; [tc, tr] = best;
   }
-  /* sombras de nubes */
-  l.fillStyle = 'rgba(0,0,40,.10)';
-  for (let k = 0; k < 3; k++) { const cx = ((t * 12 + k * 140) % 460) - 70, cy = 30 + k * 55; l.beginPath(); l.ellipse(cx, cy, 34, 12, 0, 0, 7); l.ellipse(cx + 22, cy - 6, 22, 10, 0, 0, 7); l.fill(); }
-  /* escala x4 sin suavizar */
-  g.imageSmoothingEnabled = false;
-  g.drawImage(lb, 0, 0, 1280, 720);
-  const W = 1280, H = 720;
-  const font = n => `${n}px "Press Start 2P", monospace`;
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  /* entrada: cartel del nombre del pueblo */
-  if (t < 4.6) {
-    g.fillStyle = `rgba(0,0,0,${t < 3.4 ? .55 : .55 * (1 - (t - 3.4) / 1.2)})`; g.fillRect(0, 0, W, H);
-    if (t < 4) {
-      const k = Math.min(1, t / .6), y = H / 2 - 40;
-      g.save(); g.globalAlpha = k * (t > 3.5 ? (4 - t) / .5 : 1);
-      g.fillStyle = '#1d1d1d'; g.fillRect(W / 2 - 430, y - 70 + (1 - k) * 40, 860, 170);
-      g.fillStyle = '#fff'; g.fillRect(W / 2 - 422, y - 62 + (1 - k) * 40, 844, 154);
-      g.fillStyle = T.roof1; g.fillRect(W / 2 - 422, y - 62 + (1 - k) * 40, 844, 14);
-      g.fillStyle = '#1d1d1d'; g.font = font(44); g.fillText(T.name.toUpperCase(), W / 2, y + 2 + (1 - k) * 40, 800);
-      g.fillStyle = '#555'; g.font = font(18); g.fillText(T.sub, W / 2, y + 58 + (1 - k) * 40, 800);
-      g.restore();
+  const key = (c, r) => r * W + c, prev = new Map([[key(sc, sr), null]]), q = [[sc, sr]];
+  while (q.length) {
+    const [c, r] = q.shift(); if (c === tc && r === tr) break;
+    for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nc = c + dc, nr = r + dr, k = key(nc, nr);
+      if (nc < 0 || nr < 0 || nc >= W || nr >= H || prev.has(k) || !twWalkable(map, nc, nr)) continue;
+      prev.set(k, [c, r]); q.push([nc, nr]);
     }
   }
-  /* cuadro de texto */
-  const t0 = 14.2;
-  if (t >= t0 && t < 21.1) {
-    const i = Math.min(T.lines.length - 1, Math.floor((t - t0) / 2.3)), line = T.lines[i] || '';
-    const shown = line.slice(0, Math.floor((t - t0 - i * 2.3) * 32));
-    const bx = 40, by = H - 190, bw = W - 80, bh = 150;
-    g.fillStyle = '#383848'; g.fillRect(bx - 6, by - 6, bw + 12, bh + 12);
-    g.fillStyle = '#f8f8f8'; g.fillRect(bx, by, bw, bh);
-    g.strokeStyle = '#70a0c8'; g.lineWidth = 6; g.strokeRect(bx + 8, by + 8, bw - 16, bh - 16);
-    g.fillStyle = '#282828'; g.font = font(24); g.textAlign = 'left';
-    const words = shown.split(' '), lines = [''];
-    for (const w of words) { const tst = (lines[lines.length - 1] + ' ' + w).trim(); if (g.measureText(tst).width > bw - 80 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tst; }
-    lines.slice(0, 3).forEach((s, k) => g.fillText(s, bx + 40, by + 45 + k * 38));
-    if (shown.length >= line.length && Math.floor(t * 3) % 2) { g.fillStyle = '#d1495b'; g.textAlign = 'center'; g.fillText('▼', bx + bw - 40, by + bh - 30); }
-    g.textAlign = 'center';
-  }
-  /* final: destello y rótulo */
-  if (t >= TW_END) {
-    const k = t - TW_END;
-    const a = k < .3 ? k / .3 : k < .7 ? 1 : Math.max(0, 1 - (k - .7) / .6);
-    g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(0, 0, W, H);
-    if (k > .9) {
-      g.fillStyle = `rgba(0,0,0,${Math.min(.7, (k - .9) * 2)})`; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#ffbe0b'; g.font = font(72); g.fillText('¡A JUGAR!', W / 2, H / 2, 1100);
-      g.fillStyle = '#c1121f'; g.globalAlpha = .9; g.fillText('¡A JUGAR!', W / 2 + 6, H / 2 + 6, 1100); g.globalAlpha = 1;
-      g.fillStyle = '#ffbe0b'; g.fillText('¡A JUGAR!', W / 2, H / 2, 1100);
-    }
-    if (k > 2.3) { g.fillStyle = `rgba(0,0,0,${Math.min(1, (k - 2.3) / .7)})`; g.fillRect(0, 0, W, H); }
-  }
+  if (!prev.has(key(tc, tr))) return null;
+  const path = []; let cur = [tc, tr];
+  while (cur && !(cur[0] === sc && cur[1] === sr)) { path.unshift({ x: cur[0] * 16 + 8, y: cur[1] * 16 + 13 }); cur = prev.get(key(cur[0], cur[1])); }
+  return path;
 }
-async function twPrepare(T) {
+async function twLoad(T) {
   try { await document.fonts.load('20px "Press Start 2P"'); } catch (e) {}
   const ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
   const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
@@ -6161,88 +6170,177 @@ async function twPrepare(T) {
     [P(1, 11), P(18, 11)], [P(9, 3), P(9, 23)], [P(10, 12), P(18, 12)], [P(15, 9), P(15, 11), P(11, 11)],
     [P(1, 12), P(8, 12)], [P(10, 13), P(10, 21), P(14, 21)], [P(11, 22), P(15, 22)], [P(4, 9), P(4, 12), P(8, 12)]
   ].map(pts => ({ pts, len: pts.slice(1).reduce((s, p, k) => s + Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]), 0) }));
-  const npcs = ims.map((im, i) => ({ im, route: routes[i % routes.length], v: 16 + (i * 7) % 12, ph: i * 37 })).filter(n => n.im);
+  const npcs = ims.map((im, i) => ({ im, name: npcF[i].name, route: routes[i % routes.length], v: 14 + (i * 7) % 10, ph: i * 37 })).filter(n => n.im);
   const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
-  return { map, hero, npcs, lb, l: lb.getContext('2d'), T, focusY: clamp(map.h1.dy - 70, 0, map.H - 180) };
+  return { map, hero, npcs, lb, l: lb.getContext('2d'), T, h: { x: map.h1.dx, y: map.h1.dy + 8, flip: false, moving: false, alpha: 1 }, camY: 0, path: null, fade: 1, t0: performance.now() };
+}
+function twNpcPos(n, t) {
+  const r = n.route, len = r.len, d = ((t * n.v + n.ph) % (2 * len)), s = d < len ? d : 2 * len - d;
+  let acc = 0, x = r.pts[0][0], y = r.pts[0][1], dir = 1;
+  for (let k = 1; k < r.pts.length; k++) { const [x0, y0] = r.pts[k - 1], [x1, y1] = r.pts[k], L = Math.hypot(x1 - x0, y1 - y0); if (s <= acc + L) { const f = (s - acc) / L; x = x0 + (x1 - x0) * f; y = y0 + (y1 - y0) * f; dir = Math.sign((x1 - x0) || 1); break; } acc += L; }
+  if (d >= len) dir = -dir;
+  return { x, y, flip: dir < 0 };
+}
+function twDraw(R, t) {
+  const { g, lb, l, map, T, h } = R;
+  const camMax = map.H - 180, want = clamp(h.y - 100, 0, camMax);
+  R.camY += (want - R.camY) * .15; const camY = Math.round(R.camY);
+  l.imageSmoothingEnabled = false;
+  l.drawImage(map.cv, 0, camY, 320, 180, 0, 0, 320, 180);
+  l.fillStyle = 'rgba(255,255,255,.55)';
+  for (let k = 0; k < 9; k++) { const wx = 40 + (k * 37 + t * 9) % 80, wy = 15 * 16 + 10 + (k * 23) % 60 - camY + Math.sin(t * 2 + k) * 2; l.fillRect(Math.round(wx), Math.round(wy), 5, 1); }
+  for (const f of map.flowers) { const y = f.y - camY; if (y < -4 || y > 184) continue; const o = Math.sin(t * 3 + f.p) > 0 ? 1 : 0; l.fillStyle = '#2d6a4f'; l.fillRect(f.x + 1, y + 2, 1, 3); l.fillStyle = f.c; l.fillRect(f.x + o, y, 3, 3); l.fillStyle = '#ffd166'; l.fillRect(f.x + 1 + o, y + 1, 1, 1); }
+  { const d = map.h3, fy = d.dy - 30 - camY, wv = k => Math.sin(t * 4 + k) * .8;
+    if (fy > -60 && fy < 200) {
+      const by = fy - 12, cols = ['#d52b1e', '#009b48', '#ffffff', '#f2c100', '#111111'];
+      l.fillStyle = '#5c4033'; l.fillRect(12 * 16 + 2, by - 1, 7 * 16 - 4, 1);
+      for (let k = 0, x = 12 * 16 + 4; x < 19 * 16 - 8; k++, x += 7) { l.fillStyle = cols[k % 5]; l.beginPath(); l.moveTo(x, by); l.lineTo(x + 5, by); l.lineTo(x + 2.5, by + 5 + Math.sin(t * 3 + k) * .6); l.fill(); }
+      drawFlagPole(l, d.dx - 24, fy, 'ik', 14, 9, wv(0)); drawFlagPole(l, d.dx + 9, fy, 'ar', 14, 9, wv(2)); } }
+  const things = R.npcs.map((n, i) => { const p = twNpcPos(n, t); return { y: p.y, draw: () => twDrawSprite(l, n.im, p.x, p.y - camY - Math.abs(Math.sin(t * 9 + i)) * 1.5, 22, p.flip) }; });
+  if (R.hero) things.push({ y: h.y, draw: () => { l.globalAlpha = h.alpha; twDrawSprite(l, R.hero, h.x, h.y - camY - (h.moving ? Math.abs(Math.sin(t * 11)) * 2 : 0), 26, h.flip); l.globalAlpha = 1; } });
+  things.sort((a, b) => a.y - b.y).forEach(o => o.draw());
+  l.fillStyle = 'rgba(0,0,40,.10)';
+  for (let k = 0; k < 3; k++) { const cx = ((t * 12 + k * 140) % 460) - 70, cy = 30 + k * 55; l.beginPath(); l.ellipse(cx, cy, 34, 12, 0, 0, 7); l.ellipse(cx + 22, cy - 6, 22, 10, 0, 0, 7); l.fill(); }
+  g.imageSmoothingEnabled = false; g.drawImage(lb, 0, 0, 1280, 720);
+  const W = 1280, H = 720, font = n => `${n}px "Press Start 2P", monospace`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  /* cartel del pueblo al llegar */
+  const tt = (performance.now() - R.t0) / 1000;
+  if (tt < 3.2) {
+    const k = Math.min(1, tt / .5) * (tt > 2.7 ? (3.2 - tt) / .5 : 1), y = 120;
+    g.save(); g.globalAlpha = k;
+    g.fillStyle = '#1d1d1d'; g.fillRect(W / 2 - 400, y - 60, 800, 130); g.fillStyle = '#fff'; g.fillRect(W / 2 - 393, y - 53, 786, 116);
+    g.fillStyle = T.roof1; g.fillRect(W / 2 - 393, y - 53, 786, 12);
+    g.fillStyle = '#1d1d1d'; g.font = font(36); g.fillText(T.name.toUpperCase(), W / 2, y + 2, 760);
+    g.fillStyle = '#555'; g.font = font(15); g.fillText(T.sub, W / 2, y + 42, 760); g.restore();
+  }
+  /* indicador de la puerta del bar */
+  const d3 = map.h3, near = Math.hypot(h.x - d3.dx, h.y - (d3.dy + 10)) < 46;
+  if (near && !R.dlg) {
+    const by = (d3.dy - 26 - camY) * 4 + Math.sin(t * 5) * 6;
+    g.fillStyle = '#1d1d1d'; g.fillRect(d3.dx * 4 - 150, by - 28, 300, 50); g.fillStyle = '#ffd166'; g.fillRect(d3.dx * 4 - 145, by - 23, 290, 40);
+    g.fillStyle = '#1d1d1d'; g.font = font(14); g.fillText('▲ ENTRAR AL BAR', d3.dx * 4, by - 2);
+  }
+  /* cuadro de texto */
+  if (R.dlg) {
+    const D = R.dlg, line = D.lines[D.i] || '', shown = line.slice(0, Math.floor(D.k));
+    const bx = 40, by = H - 190, bw = W - 80, bh = 150;
+    g.fillStyle = '#383848'; g.fillRect(bx - 6, by - 6, bw + 12, bh + 12);
+    g.fillStyle = '#f8f8f8'; g.fillRect(bx, by, bw, bh);
+    g.strokeStyle = '#70a0c8'; g.lineWidth = 6; g.strokeRect(bx + 8, by + 8, bw - 16, bh - 16);
+    if (D.name) { g.fillStyle = '#383848'; g.font = font(14); const nw = g.measureText(D.name).width + 30; g.fillRect(bx + 20, by - 26, nw, 34); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(D.name, bx + 35, by - 9); }
+    g.fillStyle = '#282828'; g.font = font(22); g.textAlign = 'left';
+    const words = shown.split(' '), lines = [''];
+    for (const w of words) { const tst = (lines[lines.length - 1] + ' ' + w).trim(); if (g.measureText(tst).width > bw - 80 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tst; }
+    lines.slice(0, 3).forEach((s, k) => g.fillText(s, bx + 40, by + 45 + k * 36));
+    if (D.k >= line.length && Math.floor(t * 3) % 2) { g.fillStyle = '#d1495b'; g.textAlign = 'center'; g.fillText('▼', bx + bw - 40, by + bh - 30); }
+    g.textAlign = 'center';
+  }
+  if (R.fade > 0) { g.fillStyle = `rgba(0,0,0,${R.fade})`; g.fillRect(0, 0, W, H); }
+}
+function twSay(R, lines, name) { const L = lines.filter(s => s && s.trim()); if (!L.length) return; R.dlg = { lines: L, i: 0, k: 0, name }; }
+function twAdvance(R) {
+  const D = R.dlg; if (!D) return false;
+  const line = D.lines[D.i] || '';
+  if (D.k < line.length) D.k = line.length;
+  else if (D.i < D.lines.length - 1) { D.i++; D.k = 0; sfx('select'); }
+  else R.dlg = null;
+  return true;
+}
+function twStep(R, dt) {
+  const h = R.h, map = R.map;
+  if (R.dlg) { const D = R.dlg; const pk = Math.floor(D.k); D.k = Math.min((D.lines[D.i] || '').length, D.k + dt * 32); if (Math.floor(D.k) !== pk && pk % 2) textBlip(); h.moving = false; return; }
+  if (R.leaving) return;
+  let dx = 0, dy = 0; const k = TW.keys || {};
+  if (k.ArrowLeft || k.a) dx -= 1; if (k.ArrowRight || k.d) dx += 1; if (k.ArrowUp || k.w) dy -= 1; if (k.ArrowDown || k.s) dy += 1;
+  if (dx || dy) R.path = null;
+  else if (R.path && R.path.length) {
+    const p = R.path[0], tx = p.x - h.x, ty = p.y - h.y, d = Math.hypot(tx, ty);
+    if (d < 1.5) { R.path.shift(); if (!R.path.length) { R.path = null; const cb = R.onArrive; R.onArrive = null; if (cb) cb(); } }
+    else { dx = tx / d; dy = ty / d; }
+  }
+  if (dx || dy) {
+    const n = Math.hypot(dx, dy), sp = 64 * dt; dx = dx / n * sp; dy = dy / n * sp;
+    const ok = (x, y) => [[-4, 0], [4, 0], [-4, -3], [4, -3]].every(([ox, oy]) => { const [c, r] = twTileAt(map, x + ox, y + oy); return twWalkable(map, c, r); });
+    if (R.path || ok(h.x + dx, h.y)) h.x += dx;
+    if (R.path || ok(h.x, h.y + dy)) h.y += dy;
+    if (dx) h.flip = dx < 0;
+    h.moving = true;
+  } else h.moving = false;
+  const [c, r] = twTileAt(map, h.x, h.y - 2);
+  if (map.grid[r] && map.grid[r][c] === 'D') twEnterBar(R);
+}
+async function twEnterBar(R) {
+  if (R.leaving) return; R.leaving = true; R.path = null; sfx('appear');
+  for (let k = 0; k <= 14; k++) { R.h.alpha = 1 - k / 14; R.fade = k / 14; R.h.y -= .6; await wait(30); }
+  closeTown(true);
 }
 function townMusic() {
   const T = S.settings.town;
   if (S.settings.muted) return;
-  if (T.musicMode === 'own' && T.music) Music.play(T.music, T.musicTrim);
+  if (T.musics.length) Music.playList(T.musics, 'town');
   else if (T.musicMode === 'title') titleMusic();
   else if (T.musicMode === 'synth') { Music.stop(); try { Music.synth = startSynth(); } catch (e) {} }
 }
 async function showTown(done, preview) {
   const T = S.settings.town, el = $('#townScr');
-  TW.open = true; TW.done = done; TW.preview = !!preview;
+  TW.open = true; TW.done = done; TW.preview = !!preview; TW.keys = {};
   stopAllMusic(); stopPreviewAudio();
-  el.innerHTML = `<canvas width="1280" height="720"></canvas><button class="in-skip" type="button">Saltar ⏭</button><button class="ts-snd" type="button" hidden>🔈 Toca para activar la música</button>`;
+  el.innerHTML = `<canvas width="1280" height="720"></canvas><button class="in-skip" type="button">Saltar ⏭</button><button class="ts-snd" type="button" hidden>🔈 Toca para activar la música</button>
+    <div class="bar-help">⬅️➡️⬆️⬇️ / toca el suelo para andar · entra en el bar</div>`;
   el.hidden = false; document.body.classList.add('ts-lock');
   const cv = $('canvas', el), g = cv.getContext('2d');
   g.fillStyle = '#000'; g.fillRect(0, 0, 1280, 720);
-  const R = await twPrepare(T); R.g = g;
+  const R = await twLoad(T); R.g = g; TW.R = R;
   if (!TW.open) return;
   let locked = false;
   try { locked = !S.settings.muted && ac().state !== 'running'; } catch (e) {}
   if (locked) $('.ts-snd', el).hidden = false; else townMusic();
-  const t0 = performance.now();
-  const loop = () => {
+  R.t0 = performance.now();
+  setTimeout(() => { if (TW.open && TW.R === R) twSay(R, T.lines, (getF(T.heroFighter) || {}).name || 'Tú'); }, 2600);
+  let last = performance.now();
+  const loop = now => {
     if (!TW.open) return;
-    const t = (performance.now() - t0) / 1000;
-    twFrame(R, Math.min(t, TW_LEN));
-    if (t >= TW_LEN) return closeTown();
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (R.fade > 0 && !R.leaving) R.fade = Math.max(0, R.fade - dt * 2);
+    twStep(R, dt); twDraw(R, now / 1000);
     TW.raf = requestAnimationFrame(loop);
   };
-  loop();
+  TW.raf = requestAnimationFrame(loop);
 }
-async function closeTown() {
+async function closeTown(entered) {
   if (!TW.open) return;
   TW.open = false; cancelAnimationFrame(TW.raf);
   const el = $('#townScr');
   if (!TW.preview) { S.settings.town.seen = true; save(); }
-  const an = el.firstElementChild && el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
-  if (an) await an.finished.catch(() => {});
   el.hidden = true; el.innerHTML = '';
-  Music.stop();
   document.body.classList.remove('ts-lock');
-  const d = TW.done; TW.done = null; if (d) d();
+  const d = TW.done; TW.done = null; TW.R = null;
+  if (d) d(); else Music.stop();
 }
 $('#townScr').addEventListener('click', e => {
   if (!TW.open) return;
   const snd = e.target.closest('.ts-snd');
   if (snd) { snd.hidden = true; try { ac(); } catch (_) {} townMusic(); return; }
   if (e.target.closest('.in-skip')) return closeTown();
-  const b = $('#townScr .ts-snd'); if (b && !b.hidden) { b.hidden = true; try { ac(); } catch (_) {} townMusic(); }
+  const R = TW.R; if (!R) return;
+  if (twAdvance(R)) return;
+  const cv = $('#townScr canvas'); if (e.target !== cv) return;
+  const r = cv.getBoundingClientRect(), sc = Math.min(r.width / 1280, r.height / 720), ox = r.left + (r.width - 1280 * sc) / 2, oy = r.top + (r.height - 720 * sc) / 2;
+  const x = (e.clientX - ox) / sc / 4, y = (e.clientY - oy) / sc / 4 + Math.round(R.camY);
+  const d3 = R.map.h3, onBar = x > 12 * 16 && x < 19 * 16 && y > 15 * 16 && y < 21 * 16;
+  const p = onBar ? twPath(R.map, R.h.x, R.h.y, d3.dx, d3.dy + 10) : twPath(R.map, R.h.x, R.h.y, x, y);
+  if (p) { if (onBar) p.push({ x: d3.dx, y: d3.dy - 4 }); R.path = p; }
 });
-document.addEventListener('keydown', e => { if (TW.open && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) { e.preventDefault(); closeTown(); } });
-/* graba el vídeo del pueblo en un archivo .webm (sin abrir la pantalla completa) */
-async function recordTown(btn) {
-  if (typeof MediaRecorder === 'undefined') return toast('Este navegador no puede grabar vídeo');
-  const T = S.settings.town, cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720;
-  const R = await twPrepare(T); R.g = cv.getContext('2d');
-  const stream = cv.captureStream(30);
-  let audioEl = null;
-  if (T.musicMode === 'own' && T.music && src(T.music)) {
-    try { audioEl = new Audio(src(T.music)); const tr = T.musicTrim || {}; if (tr.start) audioEl.currentTime = tr.start; audioEl.volume = 1; const as = audioEl.captureStream ? audioEl.captureStream() : null; if (as) as.getAudioTracks().forEach(tk => stream.addTrack(tk)); } catch (e) { audioEl = null; }
-  }
-  const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
-  const rec = new MediaRecorder(stream, { mimeType: types.find(x => MediaRecorder.isTypeSupported(x)) || '', videoBitsPerSecond: 6e6 });
-  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-  const fin = new Promise(r => rec.onstop = r);
-  const old = btn.textContent; btn.disabled = true;
-  rec.start(500); if (audioEl) audioEl.play().catch(() => {});
-  const t0 = performance.now();
-  await new Promise(res => {
-    const step = () => { const t = (performance.now() - t0) / 1000; twFrame(R, Math.min(t, TW_LEN)); btn.textContent = `⏺ Grabando… ${Math.min(100, Math.round(t / TW_LEN * 100))}%`; if (t >= TW_LEN) return res(); requestAnimationFrame(step); };
-    step();
-  });
-  rec.stop(); if (audioEl) audioEl.pause(); await fin;
-  btn.disabled = false; btn.textContent = old;
-  await saveFile('pokemdk_pueblo.webm', new Blob(chunks, { type: 'video/webm' }));
-}
-/* =========================================================
-   El bar (Kirruli): se pide en la barra para elegir luchadores
-   ========================================================= */
+document.addEventListener('keydown', e => {
+  if (!TW.open) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd'].includes(k)) { TW.keys[k] = true; e.preventDefault(); }
+  if (k === 'Enter' || k === ' ') { e.preventDefault(); if (TW.R) twAdvance(TW.R); }
+  if (k === 'Escape') closeTown();
+});
+document.addEventListener('keyup', e => { if (!TW.open) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; TW.keys[k] = false; });
+
 const BAR = { open: false };
 const EAGLE = ['....###....', '#..#####..#', '##.#####.##', '###########', '.#########.', '...#####...', '....###....', '...#.#.#...', '..#..#..#..'];
 /* ikurriña y arrano beltza en píxeles */
@@ -6266,70 +6364,115 @@ function drawFlagPole(g, x, y, kind, w = 16, h = 10, wave = 0) {
   (kind === 'ik' ? drawIkurrina : drawArrano)(g, x + 1, y + Math.round(wave), w, h);
 }
 function barConf() { return S.settings.bar; }
+/* ---- elementos editables del bar ---- */
+const BAR_EL_TYPES = { ik: 'Ikurriña', ar: 'Arrano beltza', text: 'Cartel', img: 'Imagen', table: 'Mesa', person: 'Persona' };
+function barDefaultEls() {
+  const C = S.settings.bar, ids = (C.patrons || S.fighters.slice(0, 6).map(f => f.id)).slice(0, 8);
+  const spots = [[42, 128], [80, 122], [108, 153], [143, 150], [183, 131], [218, 126], [238, 160], [272, 156]];
+  const E = [
+    { t: 'ik', x: 38, y: 38, s: 1 }, { t: 'ar', x: 282, y: 38, s: 1 },
+    { t: 'ik', x: 77, y: 63, s: .55 }, { t: 'ar', x: 243, y: 63, s: .55 },
+    { t: 'ik', x: 100, y: 82, s: .4 }, { t: 'ar', x: 220, y: 82, s: .4 },
+    { t: 'table', x: 60, y: 125, s: 1 }, { t: 'table', x: 125, y: 150, s: 1 }, { t: 'table', x: 200, y: 128, s: 1 }, { t: 'table', x: 255, y: 158, s: 1 },
+    ...ids.map((f, i) => ({ t: 'person', f, x: spots[i][0], y: spots[i][1], s: 1, flip: i % 2 === 1 }))
+  ];
+  return E.map(e => normBarEl(e));
+}
+function normBarEl(e) {
+  if (!e || typeof e !== 'object' || !BAR_EL_TYPES[e.t]) return null;
+  const fl = (v, d, a, b) => Number.isFinite(+v) && v !== null && v !== '' ? clamp(+v, a, b) : d;
+  return { id: typeof e.id === 'string' ? e.id : uid(), t: e.t, x: fl(e.x, 160, 0, 320), y: fl(e.y, 120, 0, 180), s: fl(e.s, 1, .2, 5),
+    flip: !!e.flip, text: typeof e.text === 'string' ? e.text.slice(0, 40) : 'GORA!', color: hex(e.color, '#ffffff'), bg: e.bg === '' ? '' : hex(e.bg, '#d52b1e'),
+    img: refOr(e.img), f: typeof e.f === 'string' ? e.f : '' };
+}
+function barEls() { const C = S.settings.bar; if (!C.els) { C.els = barDefaultEls(); } return C.els; }
 function barBuild() {
-  const m = document.createElement('canvas'); m.width = 320; m.height = 180;
+  const C = S.settings.bar, m = document.createElement('canvas'); m.width = 320; m.height = 180;
   const g = m.getContext('2d'), rnd = twRand(11), px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
-  /* pared del fondo: madera */
-  px(0, 0, 320, 86, '#6b4226');
-  for (let x = 0; x < 320; x += 12) px(x, 0, 1, 86, '#583519');
-  px(0, 0, 320, 4, '#3d2410');
-  /* estantes con botellas */
+  px(0, 0, 320, 86, C.wall);
+  for (let x = 0; x < 320; x += 12) px(x, 0, 1, 86, twShade(C.wall, -20));
+  px(0, 0, 320, 4, twShade(C.wall, -45));
   for (const sy of [20, 38]) {
     px(96, sy + 10, 128, 3, '#3d2410');
     for (let x = 100; x < 220; x += 6) { const c = ['#2a9d8f', '#e9c46a', '#264653', '#9b2226', '#588157', '#f4a261'][Math.floor(rnd() * 6)]; const h = 6 + Math.floor(rnd() * 4); px(x, sy + 10 - h, 4, h, c); px(x + 1, sy + 10 - h - 2, 2, 2, c); px(x + 1, sy + 10 - h + 1, 1, h - 2, 'rgba(255,255,255,.35)'); }
   }
-  /* banderas en la pared */
-  drawIkurrina(g, 18, 14, 40, 24); px(17, 13, 42, 1, '#2b1a0c'); px(17, 38, 42, 1, '#2b1a0c');
-  drawArrano(g, 262, 14, 40, 24); px(261, 13, 42, 1, '#2b1a0c'); px(261, 38, 42, 1, '#2b1a0c');
-  drawIkurrina(g, 66, 50, 22, 13); drawArrano(g, 232, 50, 22, 13);
-  /* puerta de la zona de combate (derecha) */
-  /* suelo */
-  for (let y = 86; y < 180; y += 8) for (let x = (y / 8) % 2 ? -8 : 0; x < 320; x += 16) { px(x, y, 16, 8, ((x + y) / 8) % 2 ? '#c08552' : '#b5774a'); px(x, y, 16, 1, '#9c6239'); }
-  /* puerta de la zona de combate (derecha) */
+  for (let y = 86; y < 180; y += 8) for (let x = (y / 8) % 2 ? -8 : 0; x < 320; x += 16) { px(x, y, 16, 8, ((x + y) / 8) % 2 ? C.floor : twShade(C.floor, -12)); px(x, y, 16, 1, twShade(C.floor, -35)); }
   px(284, 90, 34, 54, '#2b1a0c'); px(287, 93, 28, 51, '#9b2226'); px(290, 96, 22, 21, '#ae2012'); px(290, 121, 22, 21, '#ae2012'); px(309, 118, 2, 4, '#ffd166');
   px(278, 78, 42, 11, '#111'); px(279, 79, 40, 9, '#2b1a0c');
-  /* felpudo de la entrada */
   px(140, 172, 40, 8, '#7f1d1d'); px(142, 174, 36, 4, '#991b1b');
   return m;
 }
-const BAR_TABLES = [{ x: 60, y: 125 }, { x: 125, y: 150 }, { x: 200, y: 128 }, { x: 255, y: 158 }];
+/* tamaño y caja de cada elemento (x,y = centro de abajo) */
+function barElBox(e, R) {
+  let w = 40 * e.s, h = 24 * e.s;
+  if (e.t === 'table') { w = 28 * e.s; h = 20 * e.s; }
+  if (e.t === 'person' || e.t === 'img') { const im = R && R.ims[e.id]; h = (e.t === 'person' ? 24 : 30) * e.s; w = im ? h * im.width / im.height : h * .8; }
+  if (e.t === 'text') { const tw = R && R.textW ? R.textW(e) : e.text.length * 6 * e.s; w = tw + 8 * e.s; h = 14 * e.s; }
+  return { x: e.x - w / 2, y: e.y - h, w, h };
+}
+const barLayer = e => e.t === 'table' || e.t === 'person' ? 'floor' : e.y <= 64 ? 'wall' : e.y <= 88 ? 'counter' : 'floor';
+function barDrawEl(l, e, R, t) {
+  const b = barElBox(e, R);
+  if (e.t === 'ik') drawIkurrina(l, Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h));
+  else if (e.t === 'ar') drawArrano(l, Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h));
+  else if (e.t === 'img') { const im = R.ims[e.id]; if (im) { l.save(); if (e.flip) { l.translate(e.x * 2, 0); l.scale(-1, 1); } l.drawImage(im, b.x, b.y, b.w, b.h); l.restore(); } else { l.fillStyle = 'rgba(255,255,255,.25)'; l.fillRect(b.x, b.y, b.w, b.h); } }
+  else if (e.t === 'table') {
+    const x = e.x, y = e.y, s = e.s;
+    l.fillStyle = 'rgba(0,0,0,.25)'; l.beginPath(); l.ellipse(x, y + 1, 14 * s, 4 * s, 0, 0, 7); l.fill();
+    l.fillStyle = '#5a2f17'; l.fillRect(x - 2 * s, y - 9 * s, 4 * s, 10 * s);
+    l.fillStyle = '#8b5a2b'; l.beginPath(); l.ellipse(x, y - 10 * s, 13 * s, 5 * s, 0, 0, 7); l.fill();
+    l.fillStyle = '#a9713c'; l.beginPath(); l.ellipse(x, y - 11 * s, 11 * s, 3.5 * s, 0, 0, 7); l.fill();
+    l.fillStyle = 'rgba(255,214,102,.95)'; l.fillRect(x - 4 * s, y - 16 * s, 3 * s, 4 * s); l.fillStyle = '#fff'; l.fillRect(x - 4 * s, y - 17 * s, 3 * s, 1 * s);
+  } else if (e.t === 'person') { const im = R.ims[e.id]; if (im) twDrawSprite(l, im, e.x, e.y - Math.abs(Math.sin(t * 2.5 + e.x)) * 1.2, 24 * e.s, e.flip); }
+}
 function barDraw(R, t) {
-  const { l, g, base } = R; l.imageSmoothingEnabled = false;
+  const { l, g, base } = R, C = S.settings.bar, els = barEls(); l.imageSmoothingEnabled = false;
   l.drawImage(base, 0, 0);
-  /* camarero detrás de la barra */
+  els.filter(e => barLayer(e) === 'wall').forEach(e => barDrawEl(l, e, R, t));
   if (R.barman) twDrawSprite(l, R.barman, 160, 70 + Math.sin(t * 2) * .6, 42, false);
-  /* barra */
-  l.fillStyle = '#4a2a14'; l.fillRect(36, 62, 248, 4);
-  l.fillStyle = '#a0522d'; l.fillRect(38, 64, 244, 6); l.fillStyle = '#c46a3a'; l.fillRect(38, 64, 244, 1);
-  l.fillStyle = '#6b3a1f'; l.fillRect(40, 70, 240, 16);
-  for (let x = 44; x < 276; x += 24) { l.fillStyle = '#5a2f17'; l.fillRect(x, 72, 20, 12); }
-  drawIkurrina(l, 92, 73, 16, 9); drawArrano(l, 212, 73, 16, 9);
-  /* grifos y vasos */
+  l.fillStyle = twShade(C.counter, -60); l.fillRect(36, 62, 248, 4);
+  l.fillStyle = C.counter; l.fillRect(38, 64, 244, 6); l.fillStyle = twShade(C.counter, 30); l.fillRect(38, 64, 244, 1);
+  l.fillStyle = twShade(C.counter, -40); l.fillRect(40, 70, 240, 16);
+  for (let x = 44; x < 276; x += 24) { l.fillStyle = twShade(C.counter, -55); l.fillRect(x, 72, 20, 12); }
   for (const x of [128, 136, 144]) { l.fillStyle = '#adb5bd'; l.fillRect(x, 56, 2, 8); l.fillStyle = '#dee2e6'; l.fillRect(x - 1, 55, 4, 2); }
   for (const x of [190, 200]) { l.fillStyle = 'rgba(255,214,102,.9)'; l.fillRect(x, 59, 5, 5); l.fillStyle = '#fff'; l.fillRect(x, 58, 5, 2); }
-  /* mesas y clientes */
-  const things = BAR_TABLES.map((tb, i) => ({ y: tb.y, draw: () => {
-    l.fillStyle = 'rgba(0,0,0,.25)'; l.beginPath(); l.ellipse(tb.x, tb.y + 4, 14, 4, 0, 0, 7); l.fill();
-    l.fillStyle = '#5a2f17'; l.fillRect(tb.x - 2, tb.y - 6, 4, 10);
-    l.fillStyle = '#8b5a2b'; l.beginPath(); l.ellipse(tb.x, tb.y - 7, 13, 5, 0, 0, 7); l.fill();
-    l.fillStyle = '#a9713c'; l.beginPath(); l.ellipse(tb.x, tb.y - 8, 11, 3.5, 0, 0, 7); l.fill();
-    l.fillStyle = 'rgba(255,214,102,.95)'; l.fillRect(tb.x - 4, tb.y - 13, 3, 4); l.fillStyle = '#fff'; l.fillRect(tb.x - 4, tb.y - 14, 3, 1);
-  } }));
-  R.patrons.forEach((p, i) => things.push({ y: p.y, draw: () => twDrawSprite(l, p.im, p.x, p.y - Math.abs(Math.sin(t * 2.5 + i * 1.7)) * 1.2, 24, p.flip) }));
-  if (R.hero) things.push({ y: R.h.y, draw: () => { if (R.h.alpha <= 0) return; l.globalAlpha = R.h.alpha; twDrawSprite(l, R.hero, R.h.x, R.h.y - (R.h.moving ? Math.abs(Math.sin(t * 11)) * 2 : 0), 28, R.h.flip); l.globalAlpha = 1; } });
+  els.filter(e => barLayer(e) === 'counter' && e.t !== 'text').forEach(e => barDrawEl(l, e, R, t));
+  const things = els.filter(e => barLayer(e) === 'floor' && e.t !== 'text').map(e => ({ y: e.y, draw: () => barDrawEl(l, e, R, t) }));
+  if (R.hero && R.h) things.push({ y: R.h.y, draw: () => { if (R.h.alpha <= 0) return; l.globalAlpha = R.h.alpha; twDrawSprite(l, R.hero, R.h.x, R.h.y - (R.h.moving ? Math.abs(Math.sin(t * 11)) * 2 : 0), 28, R.h.flip); l.globalAlpha = 1; } });
   things.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   g.imageSmoothingEnabled = false; g.drawImage(R.lb, 0, 0, 1280, 720);
-  /* rótulos nítidos */
   const font = n => `${n}px "Press Start 2P", monospace`;
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#2b1a0c'; g.fillRect(470, 4 * 4 + 4, 340, 56); g.fillStyle = '#e9c46a'; g.fillRect(476, 26, 328, 44);
+  g.fillStyle = '#2b1a0c'; g.fillRect(470, 20, 340, 56); g.fillStyle = '#e9c46a'; g.fillRect(476, 26, 328, 44);
   g.fillStyle = '#2b1a0c'; g.font = font(26); g.fillText(S.settings.town.building.toUpperCase(), 640, 49, 310);
   g.fillStyle = '#ffd166'; g.font = font(11); g.fillText('ZONA DE', 1196, 326); g.fillText('COMBATE', 1196, 343);
+  /* carteles de texto, nítidos */
+  els.filter(e => e.t === 'text').forEach(e => {
+    const b = barElBox(e, R);
+    if (e.bg) { g.fillStyle = '#111'; g.fillRect(b.x * 4 - 4, b.y * 4 - 4, b.w * 4 + 8, b.h * 4 + 8); g.fillStyle = e.bg; g.fillRect(b.x * 4, b.y * 4, b.w * 4, b.h * 4); }
+    g.fillStyle = e.color; g.font = `${Math.round(40 * e.s)}px 'Anton', Impact, sans-serif`; g.fillText(e.text, e.x * 4, (b.y + b.h / 2) * 4 + 2);
+  });
+  if (R.sel) { const e = els.find(x => x.id === R.sel); if (e) { const b = barElBox(e, R); g.setLineDash([12, 8]); g.strokeStyle = '#ffd166'; g.lineWidth = 4; g.strokeRect(b.x * 4 - 6, b.y * 4 - 6, b.w * 4 + 12, b.h * 4 + 12); g.setLineDash([]); } }
   if (R.fade) { g.fillStyle = `rgba(0,0,0,${R.fade})`; g.fillRect(0, 0, 1280, 720); }
+}
+async function barPrepare(cv) {
+  try { await document.fonts.load('20px "Press Start 2P"'); await document.fonts.load("40px 'Anton'"); } catch (e) {}
+  const C = barConf(), ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
+  const T = S.settings.town, els = barEls();
+  const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
+  const bmRef = C.barmanImg || (getF(C.barman) || {}).img || S.settings.intro.img || (S.fighters[1] || S.fighters[0] || {}).img;
+  const [hero, barman] = await Promise.all([ld(heroRef), ld(bmRef)]);
+  const ims = {};
+  await Promise.all(els.map(async e => { const ref = e.t === 'person' ? (getF(e.f) || {}).img : e.t === 'img' ? e.img : null; if (ref) ims[e.id] = await ld(ref); }));
+  const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
+  const g = cv.getContext('2d'), mg = document.createElement('canvas').getContext('2d');
+  const R = { lb, l: lb.getContext('2d'), g, base: barBuild(), hero, barman, ims, fade: 0,
+    textW: e => { mg.font = `${Math.round(40 * e.s)}px 'Anton', Impact, sans-serif`; return mg.measureText(e.text).width / 4; } };
+  return R;
 }
 function barBlocked(x, y) {
   if (x < 10 || x > 312 || y < 92 || y > 176) return true;
-  return BAR_TABLES.some(tb => Math.hypot((x - tb.x) / 1.6, y - tb.y) < 11);
+  return barEls().some(e => (e.t === 'table' || e.t === 'person') && e.y > 88 && Math.hypot((x - e.x) / 1.6, y - e.y) < 10 * e.s);
 }
 function barZone(R) {
   const h = R.h;
@@ -6337,28 +6480,24 @@ function barZone(R) {
   if (h.x > 270 && h.y > 100 && h.y < 150) return 'door';
   return null;
 }
+function barMusic() {
+  const C = barConf();
+  if (C.musics.length && !S.settings.muted) Music.playList(C.musics, 'bar');
+  else if (Music.kind !== 'menu') { Music.stop(); setTimeout(() => { if (!S.settings.menuMusics.length || S.settings.muted) return; Music.playList(S.settings.menuMusics, 'menu'); }, 0); }
+}
 async function showBar() {
   if (BAR.open) return;
-  const C = barConf(), el = $('#barScr');
-  BAR.open = true; BAR.busy = false; BAR.keys = {}; BAR.target = null;
+  const el = $('#barScr');
+  BAR.open = true; BAR.busy = false; BAR.keys = {}; BAR.target = null; BAR.leaving = false;
   el.innerHTML = `<canvas width="1280" height="720"></canvas>
     <button class="in-skip" type="button" data-bar="skip">Ir al menú ⏭</button>
     <div class="bar-hint" hidden></div>
     <div class="in-box bar-dlg" hidden><span class="in-name"></span><p class="in-txt"></p><div class="bar-opts"></div></div>
-    <div class="bar-help">⬅️➡️⬆️⬇️ / toca el suelo para andar · Enter para hablar</div>`;
+    <div class="bar-help">⬅️➡️⬆️⬇️ / toca el suelo para andar · habla con el camarero</div>`;
   el.hidden = false; document.body.classList.add('bar-lock');
-  try { await document.fonts.load('20px "Press Start 2P"'); } catch (e) {}
-  const ld = ref => new Promise(r => { const s = src(ref); if (!s) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = s; });
-  const T = S.settings.town;
-  const heroRef = T.hero || (getF(T.heroFighter) || {}).img || S.settings.intro.img || (S.fighters[0] || {}).img;
-  const bmRef = C.barmanImg || (getF(C.barman) || {}).img || S.settings.intro.img || (S.fighters[1] || S.fighters[0] || {}).img;
-  const pF = (C.patrons ? C.patrons.map(getF).filter(Boolean) : S.fighters.slice(0, 6)).slice(0, 8);
-  const [hero, barman, ...pims] = await Promise.all([ld(heroRef), ld(bmRef), ...pF.map(f => ld(f.img))]);
-  const spots = [[42, 128], [80, 122], [108, 153], [143, 150], [183, 131], [218, 126], [238, 160], [272, 156]];
-  const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
-  const R = BAR.R = { lb, l: lb.getContext('2d'), g: $('canvas', el).getContext('2d'), base: barBuild(), hero, barman,
-    patrons: pims.map((im, i) => im && { im, x: spots[i][0], y: spots[i][1], flip: spots[i][0] > BAR_TABLES[Math.min(3, Math.floor(i / 2))].x }).filter(Boolean),
-    h: { x: 160, y: 174, flip: false, moving: false, alpha: 1 }, fade: 1 };
+  barMusic();
+  const R = BAR.R = await barPrepare($('canvas', el));
+  R.h = { x: 160, y: 174, flip: false, moving: false, alpha: 1 }; R.fade = 1;
   let last = performance.now();
   const loop = now => {
     if (!BAR.open) return;
@@ -6392,10 +6531,11 @@ function barStep(R, dt) {
   } else h.moving = false;
   const z = BAR.busy ? null : barZone(R), hint = $('#barScr .bar-hint');
   if (hint) {
-    const txt = z === 'bar' ? '🍺 PEDIR EN LA BARRA' : z === 'door' ? '⚔️ ENTRAR A LA ZONA DE COMBATE' : '';
+    const txt = z === 'bar' ? '🍺 HABLAR CON EL CAMARERO' : z === 'door' ? '⚔️ ENTRAR A LA ZONA DE COMBATE' : '';
     if (hint.dataset.z !== (z || '')) { hint.dataset.z = z || ''; hint.textContent = txt; hint.hidden = !txt; }
   }
 }
+
 function barSay(name, text, opts) {
   const d = $('#barScr .bar-dlg'); if (!d) return;
   BAR.busy = true; d.hidden = false;
@@ -6466,16 +6606,15 @@ function townCard() {
   const T = S.settings.town, fo = cur => `<option value="">— Automático —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
   const npcs = T.npcs || S.fighters.slice(0, 6).map(f => f.id);
   return `<div class="card">
-    <h3>🎬 Vídeo del pueblo <span class="arow"><button class="btn primary sm" data-act="twPlay">▶ Ver vídeo</button><button class="btn sm" data-act="twRec">⬇️ Descargar vídeo</button></span></h3>
-    <p class="tip">Un pequeño vídeo pixelado de ${Math.round(TW_LEN)} segundos antes de todo: el cartel del pueblo, la cámara recorre las calles con tus personajes paseando, el protagonista sale de casa y entra en el bar. Se salta tocando «Saltar» o con Enter.</p>
+    <h3>🏘️ El pueblo <span class="arow"><button class="btn primary sm" data-act="twPlay">▶ Probar el pueblo</button></span></h3>
+    <p class="tip">Después de la secuencia inicial apareces en el pueblo. Te mueves con las flechas (o WASD) o tocando el suelo, y tienes que entrar por la puerta del bar.</p>
     <div class="tw-frame"><canvas id="twPrev" width="1280" height="720"></canvas></div>
     <div class="fields">
-      <label class="check"><input type="checkbox" data-tw="enabled" ${T.enabled ? 'checked' : ''}> Mostrar el vídeo al abrir</label>
-      <label class="check"><input type="checkbox" data-tw="once" ${T.once ? 'checked' : ''}> Solo la primera vez</label>
+      <label class="check full"><input type="checkbox" data-tw="enabled" ${T.enabled ? 'checked' : ''}> Mostrar el pueblo al abrir</label>
       <label>Nombre del pueblo<input type="text" maxlength="22" value="${esc(T.name)}" data-tw="name"></label>
       <label>Subtítulo<input type="text" maxlength="40" value="${esc(T.sub)}" data-tw="sub"></label>
       <label>Nombre del bar (cartel)<input type="text" maxlength="14" value="${esc(T.building)}" data-tw="building"></label>
-      ${T.lines.map((l, k) => `<label class="full">Texto ${k + 1} del protagonista<input type="text" maxlength="90" value="${esc(l)}" data-tw="l${k}"></label>`).join('')}
+      ${T.lines.map((l, k) => `<label class="full">Frase ${k + 1} del protagonista al llegar<input type="text" maxlength="90" value="${esc(l)}" data-tw="l${k}"></label>`).join('')}
     </div>
     <div class="imgrow" style="margin:12px 0">
       ${imgSlot('tw:hero', T.hero, 'Protagonista (opcional)', { optional: true })}
@@ -6484,40 +6623,100 @@ function townCard() {
         <p class="note full">Si no eliges nada sale la foto de la secuencia inicial.</p>
         <label>Tejado casa 1<input type="color" value="${T.roof1}" data-tw="roof1"></label>
         <label>Tejado casa 2<input type="color" value="${T.roof2}" data-tw="roof2"></label>
-        <label>Tejado edificio<input type="color" value="${T.roof3}" data-tw="roof3"></label>
+        <label>Tejado del bar<input type="color" value="${T.roof3}" data-tw="roof3"></label>
         <label>Césped<input type="color" value="${T.grass}" data-tw="grass"></label>
       </div>
     </div>
     <div class="sec-t">Quién pasea por el pueblo (máx. 8)</div>
     <div class="on-team" style="margin-bottom:12px">${S.fighters.map(f => { const on = npcs.includes(f.id); return `<button type="button" class="btn sm ${on ? 'primary' : ''}" data-twnpc="${f.id}">${on ? '✔ ' : ''}${esc(f.name)}</button>`; }).join('')}</div>
-    <div class="fields">
-      <label class="full">Música del vídeo<select data-tw="musicMode">${opt('title', T.musicMode, 'La de la portada')}${opt('own', T.musicMode, 'Una canción propia')}${opt('synth', T.musicMode, 'Melodía retro del juego')}${opt('none', T.musicMode, 'Sin música')}</select></label>
-      ${T.musicMode === 'own' ? `<div class="full">${audioSlot('tw:music', T.music, 'Canción del vídeo', 'Sube una canción')}</div>` : ''}
+    <div><span class="lbl">🎵 Música del pueblo</span>${musicList('twm', T.musics, 'Sin canciones: sonará la opción de abajo.')}</div>
+    <div class="fields" style="margin-top:8px">
+      <label class="full">Si no subes canciones<select data-tw="musicMode">${opt('title', T.musicMode, 'La música de la portada')}${opt('synth', T.musicMode, 'Melodía retro del juego')}${opt('none', T.musicMode, 'Sin música')}</select></label>
     </div>
   </div>`;
 }
+const BARED = { sel: null, R: null, drag: null };
 function barCard() {
   const C = S.settings.bar, fo = cur => `<option value="">— Automático —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
-  const pat = C.patrons || S.fighters.slice(0, 6).map(f => f.id);
+  barEls();
   return `<div class="card">
     <h3>🍺 El bar (${esc(S.settings.town.building)}) <span class="arow"><button class="btn primary sm" data-act="barPlay">▶ Entrar al bar</button></span></h3>
-    <p class="tip">Después de la portada entras en el bar: hay ikurriñas y arranos en la pared y en la barra. Para elegir luchadores tienes que pedir en la barra, y luego cruzar la puerta de la zona de combate. Se mueve con las flechas o tocando el suelo.</p>
-    <div class="fields">
-      <label class="check full"><input type="checkbox" data-bar="enabled" ${C.enabled ? 'checked' : ''}> Entrar al bar antes de elegir luchadores</label>
+    <p class="tip">Al entrar en el bar hay que ir a hablar con el camarero para elegir luchadores, y luego cruzar la puerta de la zona de combate. <b>Arrastra los elementos</b> en la imagen para colocarlos y tócalos para editarlos.</p>
+    <div class="tw-frame bar-ed"><canvas id="barPrev" width="1280" height="720"></canvas></div>
+    <div class="arow" style="flex-wrap:wrap;gap:6px;margin-bottom:10px"><span class="lbl" style="margin:0">Añadir:</span>${Object.entries(BAR_EL_TYPES).map(([k, v]) => `<button type="button" class="btn sm" data-bara="${k}">＋ ${v}</button>`).join('')}<button type="button" class="btn sm danger" data-bact="reset">↺ Colocación original</button></div>
+    <div id="barElProps">${barElProps()}</div>
+    <div class="fields" style="margin-top:12px">
+      <label class="check full"><input type="checkbox" data-bar="enabled" ${C.enabled ? 'checked' : ''}> Usar el bar para elegir luchadores</label>
       <label>Nombre del camarero<input type="text" maxlength="20" value="${esc(C.barmanName)}" data-bar="barmanName"></label>
       <label>El camarero es…<select data-bar="barman">${fo(C.barman)}</select></label>
-      <label class="full">Qué dice al pedir<input type="text" maxlength="140" value="${esc(C.greet)}" data-bar="greet"></label>
+      <label class="full">Qué dice el camarero<input type="text" maxlength="140" value="${esc(C.greet)}" data-bar="greet"></label>
+      <label>Pared<input type="color" value="${C.wall}" data-bar="wall"></label>
+      <label>Suelo<input type="color" value="${C.floor}" data-bar="floor"></label>
+      <label>Barra<input type="color" value="${C.counter}" data-bar="counter"></label>
     </div>
     <div class="imgrow" style="margin:12px 0">${imgSlot('bar:barmanImg', C.barmanImg, 'Foto del camarero (opcional)', { optional: true })}
       <p class="note">Si no subes foto ni eliges personaje, el camarero es quien habla en la secuencia inicial.</p></div>
-    <div class="sec-t">Quién está tomando algo en el bar (máx. 8)</div>
-    <div class="on-team">${S.fighters.map(f => { const on = pat.includes(f.id); return `<button type="button" class="btn sm ${on ? 'primary' : ''}" data-barp="${f.id}">${on ? '✔ ' : ''}${esc(f.name)}</button>`; }).join('')}</div>
+    <div><span class="lbl">🎵 Música del bar</span>${musicList('barm', C.musics, 'Sin canciones: sonará la música de la pantalla de selección.')}</div>
   </div>`;
 }
-let twPrevR = null;
-async function paintTownPrev(t = 9) {
+function barElProps() {
+  const e = barEls().find(x => x.id === BARED.sel);
+  if (!e) return `<p class="note">Toca un elemento de la imagen para cambiar su tamaño, girarlo o borrarlo.</p>`;
+  const fo = S.fighters.map(f => opt(f.id, e.f, esc(f.name))).join('');
+  return `<div class="bar-props"><b>${BAR_EL_TYPES[e.t]}</b>
+    <label class="bp-s">Tamaño<input type="range" min="20" max="400" value="${Math.round(e.s * 100)}" data-bae="s"></label>
+    ${e.t === 'text' ? `<label>Texto<input type="text" maxlength="40" value="${esc(e.text)}" data-bae="text"></label><label>Color<input type="color" value="${e.color}" data-bae="color"></label><label class="check"><input type="checkbox" data-bae="bgOn" ${e.bg ? 'checked' : ''}> Con fondo</label>${e.bg ? `<label>Fondo<input type="color" value="${e.bg}" data-bae="bg"></label>` : ''}` : ''}
+    ${e.t === 'person' ? `<label>Quién<select data-bae="f">${fo}</select></label>` : ''}
+    ${e.t === 'img' ? imgSlot(`bare:${e.id}:img`, e.img, 'Imagen', { optional: true }) : ''}
+    ${e.t === 'person' || e.t === 'img' ? `<label class="check"><input type="checkbox" data-bae="flip" ${e.flip ? 'checked' : ''}> Girar</label>` : ''}
+    <span class="arow"><button type="button" class="btn sm" data-bact="dup">⧉ Duplicar</button><button type="button" class="btn sm danger" data-bact="del">🗑 Borrar</button></span></div>`;
+}
+async function paintBarPrev(reload) {
+  const cv = $('#barPrev'); if (!cv) return;
+  if (reload || !BARED.R || BARED.R.g.canvas !== cv) BARED.R = await barPrepare(cv);
+  const R = BARED.R; R.sel = BARED.sel; R.h = null; barDraw(R, 1);
+}
+function barPrevXY(e) {
+  const cv = $('#barPrev'), r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 180 };
+}
+function barHit(p) {
+  const R = BARED.R, els = barEls();
+  const order = [...els.filter(e => e.t === 'text'), ...els.filter(e => barLayer(e) === 'floor' && e.t !== 'text').sort((a, b) => b.y - a.y), ...els.filter(e => barLayer(e) === 'counter' && e.t !== 'text'), ...els.filter(e => barLayer(e) === 'wall' && e.t !== 'text')];
+  return order.find(e => { const b = barElBox(e, R); return p.x >= b.x - 2 && p.x <= b.x + b.w + 2 && p.y >= b.y - 2 && p.y <= b.y + b.h + 2; });
+}
+function barEdSave() { save(); paintBarPrev(); }
+document.addEventListener('pointerdown', e => {
+  if (e.target.id !== 'barPrev' || !BARED.R) return;
+  const p = barPrevXY(e), el = barHit(p);
+  BARED.sel = el ? el.id : null;
+  if (el) { BARED.drag = { id: el.id, ox: p.x - el.x, oy: p.y - el.y }; e.target.setPointerCapture(e.pointerId); e.preventDefault(); }
+  $("#barElProps").innerHTML = barElProps();
+  paintBarPrev();
+});
+document.addEventListener('pointermove', e => {
+  const D = BARED.drag; if (!D || e.target.id !== 'barPrev') return;
+  const el = barEls().find(x => x.id === D.id); if (!el) return;
+  const p = barPrevXY(e); el.x = Math.round(clamp(p.x - D.ox, 0, 320)); el.y = Math.round(clamp(p.y - D.oy, 4, 180));
+  paintBarPrev();
+});
+document.addEventListener('pointerup', () => { if (BARED.drag) { BARED.drag = null; save(); } });
+function onBarElField(e) {
+  const k = e.target.dataset && e.target.dataset.bae; if (!k) return;
+  const el = barEls().find(x => x.id === BARED.sel); if (!el) return;
+  const v = e.target;
+  if (k === 's') el.s = clamp(+v.value / 100, .2, 5);
+  else if (k === 'flip') el.flip = v.checked;
+  else if (k === 'bgOn') { el.bg = v.checked ? '#d52b1e' : ''; $('#barElProps').innerHTML = barElProps(); }
+  else if (k === 'f') { el.f = v.value; save(); return paintBarPrev(true); }
+  else el[k] = String(v.value).slice(0, 40);
+  barEdSave();
+}
+
+async function paintTownPrev() {
   const cv = $('#twPrev'); if (!cv) return;
-  const R = await twPrepare(S.settings.town); R.g = cv.getContext('2d'); twFrame(R, t);
+  const R = await twLoad(S.settings.town); R.g = cv.getContext('2d'); R.t0 = performance.now() - 1e5; R.fade = 0;
+  R.camY = clamp(R.h.y - 100, 0, R.map.H - 180); twDraw(R, 1);
 }
 function onTownField(e) {
   const el = e.target; if (!el.dataset || !el.dataset.tw) return;
@@ -6526,12 +6725,12 @@ function onTownField(e) {
   else if (/^l\d$/.test(k)) T.lines[+k[1]] = String(el.value).slice(0, 90);
   else if (k === 'name') T.name = String(el.value).slice(0, 22) || 'PUEBLO';
   else if (k === 'sub') T.sub = String(el.value).slice(0, 40);
-  else if (k === 'building') T.building = String(el.value).slice(0, 14) || 'GIMNASIO';
+  else if (k === 'building') T.building = String(el.value).slice(0, 14) || 'KIRRULI';
   else T[k] = el.value;
   save();
-  if (k === 'musicMode' && e.type === 'change') return renderTitleEditor();
-  clearTimeout(onTownField.tm); onTownField.tm = setTimeout(() => paintTownPrev(/^l\d$/.test(k) ? 15.5 + 2.3 * +k[1] : k === 'name' || k === 'sub' ? 1.5 : 9), 120);
+  clearTimeout(onTownField.tm); onTownField.tm = setTimeout(() => { paintTownPrev(); if (k === 'building') paintBarPrev(); }, 150);
 }
+
 function renderTitleEditor() {
   const t = S.settings.title;
   const fopts = cur => `<option value="">— Ninguno —</option>` + S.fighters.map(f => opt(f.id, cur, esc(f.name))).join('');
@@ -6588,7 +6787,7 @@ function renderTitleEditor() {
   <div class="card">
     <h3>Pantalla de inicio <span class="arow"><button class="btn sm" data-act="tsPhone">${edT.phone ? '🖥️ Ver horizontal' : '📱 Ver como móvil'}</button><button class="btn primary sm" data-act="tsFull">▶ Ver a pantalla completa</button></span></h3>
     <div class="ts-frame${edT.phone ? ' phone' : ''}" id="tsPrev"></div>
-    <label class="check" style="margin-top:12px"><input type="checkbox" data-ti="enabled" ${t.enabled ? 'checked' : ''}> Mostrar al abrir la app</label>
+    <label class="check" style="margin-top:12px"><input type="checkbox" data-ti="enabled" ${t.enabled ? 'checked' : ''}> Mostrar al abrir la app (después del profesor y antes del pueblo)</label>
     <div class="arow" style="margin:10px 0 6px"><button class="btn sm primary" data-act="tsPublish">🌐 Publicar portada en la web</button><button class="btn sm" data-io="export">⬆ Exportar todo</button><button class="btn sm" data-io="import">⬇ Importar todo</button></div>
     <p class="note">«Publicar portada en la web» crea el archivo <b>portada.json</b>. Cuando lo subas a la carpeta pokemdk de GitHub, la web mostrará esta portada (y el aspecto y la música de la selección) a todo el que la abra, sin importar nada.</p>
     <p class="note">«Exportar todo» guarda en un archivo personajes, escenarios, esta pantalla de inicio y las músicas, para pasarlo a otro dispositivo o a la web.<br>Para volver a verla en cualquier momento, toca el logo de arriba a la izquierda. Se continúa pulsando Enter (o cualquier tecla) o tocando la pantalla.</p>
@@ -6662,7 +6861,7 @@ function renderTitleEditor() {
     </div>
     <p class="note" style="margin-top:8px">Los navegadores no dejan sonar música hasta que tocas la pantalla: si no se oye, aparecerá un botón para activarla.</p>
   </div>`;
-  paintTitlePrev(); paintIntroPrev(); paintTownPrev();
+  paintTitlePrev(); paintIntroPrev(); paintTownPrev(); paintBarPrev(true);
   hydrateTrims($('#tForm'));
 }
 async function paintIntroPrev() {
@@ -6713,6 +6912,23 @@ $('#tForm').addEventListener('input', e => {
   const C = S.settings.bar;
   if (k === 'enabled') C.enabled = el.checked; else C[k] = String(el.value).slice(0, k === 'greet' ? 140 : 20);
   save(); if (k === 'enabled') renderSetup();
+  if (['wall', 'floor', 'counter', 'barman'].includes(k)) paintBarPrev(true);
+});
+$('#tForm').addEventListener('input', onBarElField);
+$('#tForm').addEventListener('change', e => { if (e.target.dataset && (e.target.dataset.bae === 'f' || e.target.dataset.bae === 'bgOn')) return; if (e.target.type === 'checkbox' && e.target.dataset.bae) onBarElField(e); });
+$('#tForm').addEventListener('click', e => {
+  const a = e.target.closest('[data-bara]');
+  if (a) {
+    const t = a.dataset.bara, el = normBarEl({ t, x: 160, y: t === 'table' || t === 'person' ? 140 : 40, s: t === 'text' ? 1 : 1, f: (S.fighters[0] || {}).id || '' });
+    barEls().push(el); BARED.sel = el.id; save(); renderTitleEditor(); return;
+  }
+  const c = e.target.closest('[data-bact]'); if (!c) return;
+  const els = barEls(), i = els.findIndex(x => x.id === BARED.sel);
+  if (c.dataset.bact === 'reset') { if (!confirm('¿Volver a colocar el bar como al principio? Se borran tus cambios de elementos.')) return; S.settings.bar.els = barDefaultEls(); BARED.sel = null; }
+  else if (i < 0) return;
+  else if (c.dataset.bact === 'del') { els.splice(i, 1); BARED.sel = null; }
+  else if (c.dataset.bact === 'dup') { const d = normBarEl({ ...els[i], id: uid(), x: els[i].x + 12, y: Math.min(180, els[i].y + 6) }); els.push(d); BARED.sel = d.id; }
+  save(); renderTitleEditor();
 });
 editorCommon($('#tForm'));
 $('#tForm').addEventListener('click', e => {
@@ -6729,9 +6945,8 @@ $('#tForm').addEventListener('click', e => {
     T.npcs = L; save(); renderTitleEditor(); return;
   }
   const b = e.target.closest('[data-act]'); if (!b) return;
-  if (b.dataset.act === 'twPlay') return showTown(() => showView('title'), true);
+  if (b.dataset.act === 'twPlay') return showTown(() => { Music.stop(); showView('title'); }, true);
   if (b.dataset.act === 'barPlay') { B.ordered = false; return showBar(); }
-  if (b.dataset.act === 'twRec') return recordTown(b);
   if (b.dataset.act === 'tsFull') showTitle();
   else if (b.dataset.act === 'inPlay') showIntro(() => showView('title'), true);
   else if (b.dataset.act === 'ttsTest') speak(inText(S.settings.intro.texts.find(t => t.trim()) || '¡Hola! Bienvenido a POKEMDK.'));
@@ -6795,10 +7010,13 @@ $('#tForm').addEventListener('click', e => {
   paintSound();
   renderSetup();
   applySelSkin();
-  const afterIntro = () => { if (S.settings.title.enabled) showTitle(); else { playMenuMusic(); maybeBar(); } };
+  /* orden: secuencia inicial (profesor) → [portada] → pueblo → bar → selección */
+  if ((S.settings.bootV || 0) < 2) { S.settings.title.enabled = false; S.settings.bootV = 2; save(true); }
   const I = S.settings.intro, TWN = S.settings.town;
-  const goIntro = () => { if (I.enabled && !(I.once && I.seen)) showIntro(afterIntro); else afterIntro(); };
-  if (TWN.enabled && !(TWN.once && TWN.seen)) showTown(goIntro); else goIntro();
+  const toBar = () => { if (S.settings.bar.enabled && !B.online) showBar(); else playMenuMusic(); };
+  const toTown = () => { if (TWN.enabled) showTown(toBar); else toBar(); };
+  const afterIntro = () => { if (S.settings.title.enabled) { TS.after = toTown; showTitle(); } else toTown(); };
+  if (I.enabled && !(I.once && I.seen)) showIntro(afterIntro); else afterIntro();
 })();
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
   /* busca versión nueva en cada apertura; si la hay, recarga una vez para usarla */
