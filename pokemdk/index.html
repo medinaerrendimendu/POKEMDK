@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="peerjs.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Anton&family=Saira+Stencil+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Anton&family=Saira+Stencil+One&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Dancing+Script:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#2b2d42; --paper:#fffdf5; --bg:#1d1f33; --panel:#272a45; --line:#3b3f63;
@@ -294,32 +294,123 @@ body.th-ab .vs-l{background:linear-gradient(135deg,#5e0f09,#d52b1e)}
 body.th-ab .vs-r{background:linear-gradient(225deg,#00361a,#009b48)}
 body.th-ab .vs-big{font-family:var(--ab-sten);color:#fff;text-shadow:1cqmin 1cqmin 0 #000,-.4cqmin -.4cqmin 0 #d52b1e}
 body.th-ab .vs-name{font-family:var(--ab-font);letter-spacing:2px}
+body.th-abb{--ab-r:#d52b1e;--ab-g:#009b48;--ab-font:'Anton',Impact,'Arial Narrow',sans-serif;--ab-sten:'Saira Stencil One','Anton',Impact,sans-serif}
 /* ---- combate con estilo ezker abertzale ---- */
-body.th-ab .arena{border:4px solid #f4f1ea;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 0 0 5px #d52b1e}
-body.th-ab .hud{background:#f4f1ea;color:#111;border:3px solid #111;border-radius:2px;box-shadow:5px 5px 0 #000;font-family:var(--ab-font);font-size:clamp(9px,1.9cqw,18px);letter-spacing:.5px;clip-path:polygon(0 3%,100% 0,99% 100%,1% 97%)}
-body.th-ab .hud[class*="hpos-0"]{border-top:7px solid #d52b1e}
-body.th-ab .hud[class*="hpos-1"]{border-top:7px solid #009b48}
-body.th-ab .hud.active{outline-color:#d52b1e}
-body.th-ab .hud-name .n{text-transform:uppercase}
-body.th-ab .hpbar b{color:#d52b1e;font-family:var(--ab-font)}
-body.th-ab .hp-num{font-family:var(--ab-font)}
-body.th-ab .box{background:repeating-linear-gradient(45deg,transparent 0 26px,rgba(0,155,72,.12) 26px 34px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(0,155,72,.12) 26px 34px),#141414;border:4px solid #f4f1ea;border-top:0;border-radius:0 0 4px 4px;box-shadow:0 0 0 5px #d52b1e}
-body.th-ab .msg{background:#f4f1ea;color:#111;border:4px solid #111;border-radius:2px;font-family:var(--ab-font);font-size:clamp(14px,1.9vw,20px);letter-spacing:.5px;line-height:1.45;box-shadow:5px 5px 0 #d52b1e;transform:rotate(-.4deg)}
-body.th-ab .move{background:#f4f1ea;color:#111;border:3px solid #111;border-left:12px solid var(--c,#8d99ae);border-radius:2px;font-family:var(--ab-font);font-size:clamp(14px,1.6vw,18px);letter-spacing:.5px;text-transform:uppercase}
-body.th-ab .move:nth-child(odd){transform:rotate(-.6deg)}
-body.th-ab .move:nth-child(even){transform:rotate(.6deg)}
-body.th-ab .move:hover{background:#fff;box-shadow:4px 4px 0 #d52b1e;transform:translateY(-2px)}
-body.th-ab .move small{font-family:'Nunito',sans-serif;text-transform:none;letter-spacing:0;color:#555}
-body.th-ab .move.mega{background:linear-gradient(90deg,#ffe1dc,#f4f1ea)}
-body.th-ab .move.mega.on{background:#d52b1e;color:#fff}
-body.th-ab .move.mega.on small{color:#ffe1dc}
-body.th-ab .rcard{background:#f4f1ea;color:#111;border:4px solid #111;border-radius:2px;box-shadow:10px 10px 0 #d52b1e;transform:rotate(-1deg)}
-body.th-ab .rcard h3{font-family:var(--ab-font);font-size:clamp(24px,4cqw,40px);letter-spacing:1px;text-transform:uppercase;font-weight:400}
-body.th-ab #rematchBtn{background:#d52b1e;border-color:#111;color:#fff;font-family:var(--ab-font);letter-spacing:1px;font-weight:400;font-size:17px}
-body.th-ab #rematchBtn::before{content:'BERRIRO! · '}
-body.th-ab #backBtn{font-family:var(--ab-font);letter-spacing:.5px;font-weight:400;font-size:16px}
-body.th-ab .result{background:rgba(20,6,4,.6)}
-body.th-ab:has(#battle:not([hidden])){background:radial-gradient(ellipse at 50% 0%,#3a0d0a,#0c0c0c 70%) fixed}
+body.th-abb .arena{border:4px solid #f4f1ea;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:0 0 0 5px #d52b1e}
+body.th-abb .hud{background:#f4f1ea;color:#111;border:3px solid #111;border-radius:2px;box-shadow:5px 5px 0 #000;font-family:var(--ab-font);font-size:clamp(9px,1.9cqw,18px);letter-spacing:.5px;clip-path:polygon(0 3%,100% 0,99% 100%,1% 97%)}
+body.th-abb .hud[class*="hpos-0"]{border-top:7px solid #d52b1e}
+body.th-abb .hud[class*="hpos-1"]{border-top:7px solid #009b48}
+body.th-abb .hud.active{outline-color:#d52b1e}
+body.th-abb .hud-name .n{text-transform:uppercase}
+body.th-abb .hpbar b{color:#d52b1e;font-family:var(--ab-font)}
+body.th-abb .hp-num{font-family:var(--ab-font)}
+body.th-abb .box{background:repeating-linear-gradient(45deg,transparent 0 26px,rgba(0,155,72,.12) 26px 34px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(0,155,72,.12) 26px 34px),#141414;border:4px solid #f4f1ea;border-top:0;border-radius:0 0 4px 4px;box-shadow:0 0 0 5px #d52b1e}
+body.th-abb .msg{background:#f4f1ea;color:#111;border:4px solid #111;border-radius:2px;font-family:var(--ab-font);font-size:clamp(14px,1.9vw,20px);letter-spacing:.5px;line-height:1.45;box-shadow:5px 5px 0 #d52b1e;transform:rotate(-.4deg)}
+body.th-abb .move{background:#f4f1ea;color:#111;border:3px solid #111;border-left:12px solid var(--c,#8d99ae);border-radius:2px;font-family:var(--ab-font);font-size:clamp(14px,1.6vw,18px);letter-spacing:.5px;text-transform:uppercase}
+body.th-abb .move:nth-child(odd){transform:rotate(-.6deg)}
+body.th-abb .move:nth-child(even){transform:rotate(.6deg)}
+body.th-abb .move:hover{background:#fff;box-shadow:4px 4px 0 #d52b1e;transform:translateY(-2px)}
+body.th-abb .move small{font-family:'Nunito',sans-serif;text-transform:none;letter-spacing:0;color:#555}
+body.th-abb .move.mega{background:linear-gradient(90deg,#ffe1dc,#f4f1ea)}
+body.th-abb .move.mega.on{background:#d52b1e;color:#fff}
+body.th-abb .move.mega.on small{color:#ffe1dc}
+body.th-abb .rcard{background:#f4f1ea;color:#111;border:4px solid #111;border-radius:2px;box-shadow:10px 10px 0 #d52b1e;transform:rotate(-1deg)}
+body.th-abb .rcard h3{font-family:var(--ab-font);font-size:clamp(24px,4cqw,40px);letter-spacing:1px;text-transform:uppercase;font-weight:400}
+body.th-abb #rematchBtn{background:#d52b1e;border-color:#111;color:#fff;font-family:var(--ab-font);letter-spacing:1px;font-weight:400;font-size:17px}
+body.th-abb #rematchBtn::before{content:'BERRIRO! · '}
+body.th-abb #backBtn{font-family:var(--ab-font);letter-spacing:.5px;font-weight:400;font-size:16px}
+body.th-abb .result{background:rgba(20,6,4,.6)}
+body.th-abb:has(#battle:not([hidden])){background:radial-gradient(ellipse at 50% 0%,#3a0d0a,#0c0c0c 70%) fixed}
+.crowd{position:absolute;left:2%;right:2%;bottom:0;height:17%;display:flex;justify-content:space-around;align-items:flex-end;z-index:3;pointer-events:none}
+.crowd img{height:100%;max-width:12%;object-fit:contain;object-position:bottom;filter:brightness(.42) saturate(.6) drop-shadow(0 0 2px #000);transform:translateY(38%) scaleX(var(--fl,1))}
+.crowd.cheer img{animation:crJump .55s ease-out var(--d,0s) 2}
+@keyframes crJump{0%,100%{transform:translateY(38%) scaleX(var(--fl,1))}45%{transform:translateY(5%) scaleX(var(--fl,1));filter:brightness(.75) saturate(.9)}}
+.crowd-shout{position:absolute;bottom:105%;transform:translateX(-50%) rotate(-4deg);font-family:var(--ab-font,'Anton',Impact,sans-serif);font-size:clamp(14px,2.6cqw,30px);color:#fff;background:#d52b1e;border:3px solid #111;padding:2px 10px;white-space:nowrap;animation:crShout 1.4s ease-out forwards}
+@keyframes crShout{0%{opacity:0;margin-bottom:-10px}15%{opacity:1;margin-bottom:0}80%{opacity:1}100%{opacity:0;margin-bottom:12px}}
+.win-line{font-size:17px;margin:4px 0 12px;font-style:italic}
+body.th-ab .win-line{font-family:var(--ab-font);font-style:normal;letter-spacing:.5px;font-size:20px}
+/* ---- estilo carta de restaurante ---- */
+.menu-only{display:none!important}
+body.th-menu .menu-only{display:flex!important}
+body.th-menu{--mn-ink:#2b1d10;--mn-red:#7a1f12;--mn-green:#2f5d3a;--mn-paper:#f5ecd7;--mn-serif:'Playfair Display',Georgia,serif;--mn-script:'Dancing Script','Brush Script MT',cursive}
+body.th-menu.sel-on #selBg{background:radial-gradient(ellipse at 50% 20%,#5a3a22,#24150b 75%)!important}
+body.th-menu #setup{--accent:var(--mn-red);background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.55),transparent 40%),radial-gradient(circle at 80% 90%,rgba(160,120,60,.18),transparent 45%),var(--mn-paper)!important;color:var(--mn-ink);border:6px double var(--mn-ink)!important;outline:2px solid var(--mn-paper);box-shadow:0 0 0 10px #3b2a1a,0 20px 50px rgba(0,0,0,.6)!important;border-radius:4px!important;padding-left:clamp(14px,4vw,48px)!important;padding-right:clamp(14px,4vw,48px)!important}
+body.th-menu #setup .setup-h{border-bottom:3px double var(--mn-ink);justify-content:center;flex-direction:column;padding-bottom:14px}
+body.th-menu #setup .setup-h #selTitle{font-family:var(--mn-script);font-size:clamp(34px,5.5vw,60px);color:var(--mn-red);text-shadow:none;text-transform:none;letter-spacing:0;font-weight:700;line-height:1.1}
+body.th-menu #setup .setup-h #selTitle::before{content:'❦ ';color:var(--mn-ink);font-size:.6em}
+body.th-menu #setup .setup-h #selTitle::after{content:' ❦';color:var(--mn-ink);font-size:.6em}
+body.th-menu #setup .setup-h .btn{background:transparent;color:var(--mn-ink);border:1.5px solid var(--mn-ink);font-family:var(--mn-serif)}
+body.th-menu .sf-stage-h{display:flex;align-items:center;gap:14px;font-family:var(--mn-serif);font-size:12px;letter-spacing:3px;color:#7b6a55;margin:22px 0 10px;text-transform:uppercase}
+body.th-menu .sf-stage-h[data-menu]::before{content:attr(data-menu);font-family:var(--mn-script);font-size:34px;letter-spacing:0;text-transform:none;color:var(--mn-red);white-space:nowrap}
+body.th-menu .sf-stage-h::after{content:'';flex:1;height:0;border-top:1.5px solid var(--mn-ink);opacity:.5}
+body.th-menu .arc-modes button,body.th-menu .arc-fmts button{background:transparent!important;color:var(--mn-ink)!important;border:1.5px dashed var(--mn-ink)!important;border-radius:3px!important;clip-path:none;box-shadow:none;animation:none;transform:none!important}
+body.th-menu .arc-modes b,body.th-menu .arc-fmts b{font-family:var(--mn-serif);font-size:17px;letter-spacing:.5px;font-weight:800}
+body.th-menu .arc-modes small,body.th-menu .arc-fmts small{font-family:var(--mn-serif);font-style:italic;font-weight:600}
+body.th-menu .arc-modes button.on,body.th-menu .arc-fmts button.on{background:var(--mn-red)!important;color:var(--mn-paper)!important;border:1.5px solid var(--mn-red)!important;box-shadow:3px 3px 0 var(--mn-ink)}
+body.th-menu .arc-modes button.on::before,body.th-menu .arc-fmts button.on::before{content:'✦';animation:none}
+body.th-menu .sf-side{background:#fffaf0;border:2px solid var(--mn-ink);color:var(--mn-ink);clip-path:none;border-radius:4px;box-shadow:4px 4px 0 rgba(43,29,16,.25)}
+body.th-menu .sf-side.p1{--sc:var(--mn-red)}
+body.th-menu .sf-side.p2{--sc:var(--mn-green)}
+body.th-menu .sf-side::before{background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(43,29,16,.07) 23px 24px)}
+body.th-menu .sf-side.act{border-color:var(--sc);box-shadow:0 0 0 3px var(--sc),4px 4px 0 rgba(43,29,16,.25)}
+body.th-menu .sf-tag{font-family:var(--mn-serif);font-style:italic;font-size:14px;background:var(--sc);border-radius:2px}
+body.th-menu .sf-tag::before{content:'Comanda · '}
+body.th-menu .sf-turn{color:var(--mn-ink)}
+body.th-menu .sf-info{background:rgba(245,236,215,.92);border-top:1.5px dashed var(--mn-ink)}
+body.th-menu .sf-name{font-family:var(--mn-serif);font-size:22px;font-weight:800;color:var(--mn-ink);text-shadow:none}
+body.th-menu .sf-stats{color:var(--mn-ink);font-family:var(--mn-serif)}
+body.th-menu .sf-bar{background:rgba(43,29,16,.12)}
+body.th-menu .sf-bar i{background:var(--sc)}
+body.th-menu .sf-slot{border-color:rgba(43,29,16,.4);background:rgba(43,29,16,.05)}
+body.th-menu .sf-q{color:rgba(43,29,16,.25)}
+body.th-menu .sf-vs{font-family:var(--mn-script);font-size:44px;color:var(--mn-red);text-shadow:none;animation:none}
+body.th-menu .sf-vs::before{content:'';}
+body.th-menu .sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 34px;background:transparent;border:none;padding:4px 0}
+body.th-menu .sf-tile{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;background:transparent;border:none;border-radius:4px;padding:6px 8px;overflow:visible;text-align:left}
+body.th-menu .sf-tile:hover{background:rgba(122,31,18,.07);transform:none}
+body.th-menu .sf-tile img{height:52px;width:52px;object-fit:contain;flex:none}
+body.th-menu .sf-tile b{flex:1;display:flex;align-items:baseline;gap:8px;font-family:var(--mn-serif);font-size:18px;font-weight:800;color:var(--mn-ink);text-shadow:none;max-width:none;white-space:nowrap}
+body.th-menu .sf-tile b::after{content:'';flex:1;min-width:20px;border-bottom:2px dotted rgba(43,29,16,.55);transform:translateY(-4px)}
+body.th-menu .sf-tile::after{content:attr(data-price);font-family:var(--mn-serif);font-style:italic;font-weight:600;font-size:17px;color:var(--mn-red);white-space:nowrap}
+body.th-menu .sf-tile::before{content:attr(data-desc);position:absolute;left:72px;bottom:0;font-family:var(--mn-serif);font-style:italic;font-size:11px;color:#7b6a55;white-space:nowrap}
+body.th-menu .sf-tile.s0{background:rgba(122,31,18,.12);box-shadow:inset 4px 0 0 var(--mn-red)}
+body.th-menu .sf-tile.s1{background:rgba(47,93,58,.12);box-shadow:inset -4px 0 0 var(--mn-green)}
+body.th-menu .sf-tile .t0,body.th-menu .sf-tile .t1{position:static;order:5;font-family:var(--mn-serif);font-size:11px;border-radius:999px;padding:2px 8px}
+body.th-menu .sf-tile .t0{background:var(--mn-red)}
+body.th-menu .sf-tile .t1{background:var(--mn-green)}
+body.th-menu .sf-tile .mg{position:static;order:4}
+body.th-menu .st-big{border:4px double var(--mn-ink);box-shadow:4px 4px 0 rgba(43,29,16,.3);border-radius:4px}
+body.th-menu .st-name{font-family:var(--mn-serif);font-weight:800}
+body.th-menu .st-num{font-family:var(--mn-serif);font-style:italic;color:#fff}
+body.th-menu .st-th{background:#fffaf0;border-color:rgba(43,29,16,.3);color:var(--mn-ink);border-radius:3px}
+body.th-menu .st-th.on{border-color:var(--mn-red);box-shadow:0 0 0 2px var(--mn-red)}
+body.th-menu .st-nav{background:var(--mn-red);border-radius:50%}
+body.th-menu #startBtn{font-family:var(--mn-serif);font-weight:800;font-size:clamp(22px,2.6vw,32px);letter-spacing:1px;background:var(--mn-red);color:var(--mn-paper);border:2px solid var(--mn-ink);outline:3px double var(--mn-red);outline-offset:3px;box-shadow:none;clip-path:none;border-radius:4px;display:flex;flex-direction:column;align-items:center;margin-left:auto;margin-right:auto;width:fit-content;text-shadow:none;line-height:1.1}
+body.th-menu #startBtn small{font-family:var(--mn-serif);font-style:italic;font-weight:600;font-size:14px}
+body.th-menu #bagScr{background:radial-gradient(ellipse at 50% 20%,#5a3a22,#24150b 75%)}
+body.th-menu .bag-box{background:var(--mn-paper);color:var(--mn-ink);border:6px double var(--mn-ink);padding:20px;border-radius:4px}
+body.th-menu .bag-h{font-family:var(--mn-script);color:var(--mn-red);text-shadow:none;font-size:clamp(26px,4vw,44px)}
+body.th-menu .bag-tag{font-family:var(--mn-serif);font-style:italic;background:var(--mn-red);clip-path:none;border-radius:3px}
+body.th-menu .bag-cnt{color:var(--mn-red);font-family:var(--mn-serif)}
+body.th-menu .bag-ok{background:var(--mn-red);color:var(--mn-paper);font-family:var(--mn-serif);clip-path:none;border-radius:4px}
+body.th-menu .bag-grid .in-item{background:#fffaf0;color:var(--mn-ink);border-color:rgba(43,29,16,.35)}
+/* carta: en euskera y con colores de la ikurriña */
+body.th-menu{--mn-red:#c1121f;--mn-green:#00843d}
+body.th-menu #setup .setup-h #selTitle::before,body.th-menu #setup .setup-h #selTitle::after{content:'';display:inline-block;width:1.1em;height:.62em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2050%2028%27%3E%3Crect%20width%3D%2750%27%20height%3D%2728%27%20fill%3D%27%23d52b1e%27/%3E%3Cpath%20d%3D%27M0%200L50%2028M50%200L0%2028%27%20stroke%3D%27%23009b48%27%20stroke-width%3D%274.5%27/%3E%3Cpath%20d%3D%27M25%200V28M0%2014H50%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274.5%27/%3E%3C/svg%3E") center/cover;vertical-align:middle;margin:0 .3em;outline:1.5px solid var(--mn-ink)}
+body.th-menu #setup .setup-h::after{content:'Kirruli Taberna · Herri jatetxea · Euskal Herrian euskaraz';font-family:var(--mn-serif);font-style:italic;font-size:13px;letter-spacing:2px;color:#7b6a55;text-transform:uppercase;order:1}
+body.th-menu #setup .setup-h .arow{order:2}
+body.th-menu .arc-modes button[data-eu]::after,body.th-menu .arc-fmts button[data-eu]::after{content:attr(data-eu);font-family:var(--mn-serif);font-style:italic;font-size:12px;letter-spacing:1px;color:var(--mn-red)}
+body.th-menu .arc-modes button.on[data-eu]::after,body.th-menu .arc-fmts button.on[data-eu]::after{color:#fff}
+body.th-menu .arc-modes button.on::before,body.th-menu .arc-fmts button.on::before{content:'★'}
+body.th-menu .sf-tag::before{content:'Eskaera · '}
+body.th-menu .sf-vs{font-size:38px}
+body.th-menu .sf-vs::after{content:'';display:block;width:34px;height:20px;margin:6px auto 0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2050%2028%27%3E%3Crect%20width%3D%2750%27%20height%3D%2728%27%20fill%3D%27%23d52b1e%27/%3E%3Cpath%20d%3D%27M0%200L50%2028M50%200L0%2028%27%20stroke%3D%27%23009b48%27%20stroke-width%3D%274.5%27/%3E%3Cpath%20d%3D%27M25%200V28M0%2014H50%27%20stroke%3D%27%23fff%27%20stroke-width%3D%274.5%27/%3E%3C/svg%3E") center/cover;outline:1.5px solid var(--mn-ink)}
+body.th-menu .sf-stage-h[data-menu]::before{color:var(--mn-red)}
+body.th-menu .sf-stage-h::after{border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--mn-red) 0 33%,#fff 33% 66%,var(--mn-green) 66%) 1;opacity:1}
+body.th-menu #setup::after{content:'★ Prezio herrikoiak · BEZa barne · Gora Kirruli! ★';display:block;text-align:center;font-family:var(--mn-serif);font-style:italic;font-size:13px;letter-spacing:2px;color:#7b6a55;margin-top:22px;padding-top:12px;border-top:3px double var(--mn-ink)}
+body.th-menu .bag-h[data-eu]::before{content:attr(data-eu);display:block;flex-basis:100%;font-family:var(--mn-serif);font-style:italic;font-size:.45em;letter-spacing:2px;color:#7b6a55}
+body.th-menu .bag-h{flex-wrap:wrap}
+@media (max-width:700px){body.th-menu .sf-grid{grid-template-columns:1fr}body.th-menu .sf-tile::before{display:none}body.th-menu .sf-stage-h[data-menu]::before{font-size:28px}}
 .mlist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .mlist .file-btn{align-self:flex-start}
 .setup-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -726,13 +817,13 @@ body.ts-lock{overflow:hidden}
     <div id="setup" class="panel">
       <div id="selLogo" hidden></div>
       <h2 class="setup-h"><span id="selTitle">Prepara el combate</span><span class="arow"><button class="btn sm" id="barBtn" type="button" title="Volver al bar">🍺 Bar</button><button class="btn sm" id="itemsBtn" type="button" title="Crear y editar los objetos de la mochila">🎒 Objetos</button><button class="btn sm" id="selSkinBtn" type="button" title="Cambiar colores, fondo y logo de esta pantalla">🎨 Personalizar</button><button class="btn sm" id="menuMusicBtn" type="button" title="Elegir la música de esta pantalla">🎵 Música</button></span></h2>
-      <div class="sf-stage-h" data-eu="JOKO MODUA">MODO DE JUEGO</div>
+      <div class="sf-stage-h" data-eu="JOKO MODUA" data-menu="Hasierakoak">MODO DE JUEGO</div>
       <div class="mode arc-modes" id="modeRow">
         <button data-mode="cpu" class="on" data-eu="JOKALARI BAT"><span class="mi">🤖</span><b>1 JUGADOR</b><small>Contra la CPU</small></button>
         <button data-mode="pvp" data-eu="BI JOKALARI"><span class="mi">🎮</span><b>VERSUS</b><small>2 jugadores en este dispositivo</small></button>
         <button data-mode="online" data-eu="SAREAN"><span class="mi">🌐</span><b>ONLINE</b><small>Sala con tus amigos</small></button>
       </div>
-      <div class="sf-stage-h" id="fmtH" data-eu="FORMATUA">FORMATO</div>
+      <div class="sf-stage-h" id="fmtH" data-eu="FORMATUA" data-menu="Anoak">FORMATO</div>
       <div class="mode arc-fmts" id="formatRow">
         <button data-format="single" class="on" data-eu="BAKARKA"><b>1 VS 1</b><small>Individual</small></button>
         <button data-format="double" data-eu="BIKOTEKA"><b>2 VS 2</b><small>Parejas</small></button>
@@ -743,8 +834,9 @@ body.ts-lock{overflow:hidden}
       <div id="pickArea">
         <div class="sf" id="sfTop"></div>
         <p class="note rnd-note" hidden style="margin:14px 0;text-align:center">🎲 Los personajes de los dos bandos se sortean al pulsar «¡A combatir!».</p>
+        <div class="sf-stage-h menu-only" data-menu="Plater nagusiak">ELIGE TUS LUCHADORES</div>
         <div class="sf-grid" id="sfGrid"></div>
-        <div class="sf-stage-h" data-eu="AUKERATU AGERTOKIA">ELIGE ESCENARIO</div>
+        <div class="sf-stage-h" data-eu="AUKERATU AGERTOKIA" data-menu="Postreak">ELIGE ESCENARIO</div>
         <div class="sf-stages" id="arenaPick"></div>
         <button class="big-btn" id="startBtn">¡A COMBATIR!</button>
       </div>
@@ -790,6 +882,7 @@ body.ts-lock{overflow:hidden}
         <div class="io">
           <button class="btn" data-io="export">⬆ Exportar todo</button>
           <button class="btn" data-io="import">⬇ Importar todo</button>
+          <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
         </div>
       </aside>
@@ -1502,7 +1595,7 @@ function dataURLToBuffer(s) {
 async function audioInfo(ref) {
   if (WAVE[ref]) return WAVE[ref];
   const raw = rawMedia(ref); if (!raw) throw new Error('none');
-  const buf = raw instanceof Blob ? await raw.arrayBuffer() : dataURLToBuffer(raw);
+  const buf = raw instanceof Blob ? await raw.arrayBuffer() : raw.startsWith('data:') ? dataURLToBuffer(raw) : await (await fetch(raw)).arrayBuffer();
   const ab = await new Promise((res, rej) => { const p = ac().decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); });
   const ch = ab.getChannelData(0), N = 160, step = Math.max(1, Math.floor(ch.length / N)), peaks = [];
   for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step, e = Math.min(ch.length, j + step); j < e; j += 4) m = Math.max(m, Math.abs(ch[j])); peaks.push(m); }
@@ -1690,6 +1783,7 @@ function normFighter(f = {}) {
     hp: num(f.hp, 100, 10, 999), atk: num(f.atk, 50, 1, 255), def: num(f.def, 50, 1, 255), spd: num(f.spd, 50, 1, 255),
     entry: { type: oneOf(e.type, Object.keys(ENTRY_LABEL), 'throw'), img: refOr(e.img) },
     cry: refOr(f.cry), cryTrim: normTrim(f.cryTrim),
+    talk: typeof f.talk === 'string' ? f.talk.slice(0, 120) : '', enterLine: typeof f.enterLine === 'string' ? f.enterLine.slice(0, 120) : '', winLine: typeof f.winLine === 'string' ? f.winLine.slice(0, 120) : '',
     transform: normTransform(f.transform),
     attacks: (Array.isArray(f.attacks) ? f.attacks : []).slice(0, 4).map(normAtk)
   };
@@ -1796,7 +1890,7 @@ function normSel(s = {}) {
     c1: col(s.c1, '#33386a'), c2: col(s.c2, '#1d1f33'), fx: oneOf(s.fx, ['none', 'rays', 'stars'], 'none'),
     panel: col(s.panel, '#272a45'), panelAlpha: num(s.panelAlpha, 100, 0, 100), line: col(s.line, '#3b3f63'),
     accent: col(s.accent, '#ffbe0b'), text: col(s.text, '#eef0ff'),
-    theme: oneOf(s.theme, ['abertzale', 'arcade'], 'abertzale'),
+    theme: oneOf(s.theme, ['abertzale', 'carta', 'arcade'], 'carta'),
     title: typeof s.title === 'string' ? s.title.slice(0, 40) : 'Prepara el combate', showTitle: s.showTitle !== false,
     logo: refOr(s.logo), logoSize: num(s.logoSize, 45, 10, 100), logoPos: oneOf(s.logoPos, ['left', 'center', 'right'], 'center')
   };
@@ -2169,6 +2263,8 @@ function applySelSkin() {
   if (bgEl.hidden !== !show) bgEl.hidden = !show;
   document.body.classList.toggle('sel-on', show);
   document.body.classList.toggle('th-ab', c.theme === 'abertzale');
+  document.body.classList.toggle('th-menu', c.theme === 'carta');
+  document.body.classList.toggle('th-abb', c.theme !== 'arcade');
   if (typeof renderSetupLabels === 'function') renderSetupLabels();
   const v = $('video', bgEl); if (v) { if (show) v.play().catch(() => {}); else v.pause(); }
   /* panel */
@@ -2193,8 +2289,8 @@ function renderSelEditor() {
   const colr = (k, label) => `<label>${label}<input type="color" value="${c[k]}" data-sel="${k}"></label>`;
   $('#selBox').innerHTML = `
     <div class="sec-t">Estilo</div>
-    <div class="fields"><label class="full">Estilo de los menús<select data-sel="theme">${opt('abertzale', c.theme, '✊ Ezker abertzale (pancartas, ikurriña, euskera)')}${opt('arcade', c.theme, '🕹️ Arcade (Street Fighter)')}</select></label>
-      <p class="note full">Con el estilo ezker abertzale los colores del panel de abajo no se usan.</p></div>
+    <div class="fields"><label class="full">Estilo de los menús<select data-sel="theme">${opt('abertzale', c.theme, '✊ Ezker abertzale (pancartas, ikurriña, euskera)')}${opt('carta', c.theme, '🍽️ Carta de restaurante')}${opt('arcade', c.theme, '🕹️ Arcade (Street Fighter)')}</select></label>
+      <p class="note full">Con los estilos abertzale y carta los colores del panel de abajo no se usan. El combate mantiene el estilo abertzale salvo con «Arcade».</p></div>
     <div class="sec-t">Título y logo</div>
     <div class="fields">
       <label class="full">Título<input type="text" maxlength="40" value="${esc(c.title)}" data-sel="title"></label>
@@ -2973,7 +3069,7 @@ function renderSetup() {
     <div class="st-thumbs">${S.arenas.map(a => `<button class="st-th ${a.id === B.arenaId ? 'on' : ''}" data-arena="${a.id}" title="${esc(a.name)}" type="button">${arenaThumb(a)}<b>${esc(a.name)}</b></button>`).join('')}</div>`; }
   if (!rnd) $('#sfGrid').innerHTML = fs.map(f => {
     const o0 = B.sel[0].indexOf(f.id), o1 = B.sel[1].indexOf(f.id);
-    return `<button class="sf-tile ${o0 >= 0 ? 's0' : ''} ${o1 >= 0 ? 's1' : ''}" data-sfid="${f.id}" title="${esc(f.name)}">
+    return `<button class="sf-tile ${o0 >= 0 ? 's0' : ''} ${o1 >= 0 ? 's1' : ''}" data-sfid="${f.id}" title="${esc(f.name)}" data-price="${((f.hp + f.atk + f.def + f.spd) / 25).toFixed(2).replace('.', ',')} €" data-desc="Bizitza ${f.hp} · Erasoa ${f.atk} · Defentsa ${f.def} · Abiadura ${f.spd}">
       ${o0 >= 0 ? `<span class="t0">1P${n > 1 ? ' ' + (o0 + 1) : ''}</span>` : ''}${o1 >= 0 ? `<span class="t1">${B.mode === 'cpu' ? 'CPU' : '2P'}${n > 1 ? ' ' + (o1 + 1) : ''}</span>` : ''}
       ${f.transform.enabled ? '<span class="mg">✨</span>' : ''}<img src="${esc(src(f.img))}" alt=""><b>${esc(f.name)}</b></button>`;
   }).join('');
@@ -3128,11 +3224,12 @@ function vsSplash(teams) {
 function renderSetupLabels() {
   const btn = $('#startBtn'); if (!btn) return;
   const isOn = B.mode === 'online', viaBar = B.fromBar && S.settings.bar.enabled && !isOn, ab = S.settings.sel.theme === 'abertzale';
-  const t = ab ? (viaBar ? '⚔️ BORROKA GUNERA! <small>¡A la zona de combate!</small>' : 'BORROKARA! <small>¡A combatir!</small>') : (viaBar ? '⚔️ ¡A LA ZONA DE COMBATE!' : '¡A COMBATIR!');
+  const carta = S.settings.sel.theme === 'carta';
+  const t = carta ? (viaBar ? '🛎️ ON EGIN! <small>borroka gunera · a la zona de combate</small>' : '🛎️ ON EGIN! <small>borrokara · ¡marchando!</small>') : ab ? (viaBar ? '⚔️ BORROKA GUNERA! <small>¡A la zona de combate!</small>' : 'BORROKARA! <small>¡A combatir!</small>') : (viaBar ? '⚔️ ¡A LA ZONA DE COMBATE!' : '¡A COMBATIR!');
   if (btn.innerHTML !== t) btn.innerHTML = t;
   const bb = $('#barBtn'); if (bb && bb.hidden !== !S.settings.bar.enabled) bb.hidden = !S.settings.bar.enabled;
 }
-function bagSelect() {
+function bagSelect(o = {}) {
   return new Promise(res => {
     const cfg = S.settings.items, L = cfg.list, n = Math.min(cfg.pick || 3, L.length), el = $('#bagScr');
     const players = B.mode === 'pvp' ? [0, 1] : [0];
@@ -3142,10 +3239,10 @@ function bagSelect() {
       const side = players[pi], who = B.mode === 'pvp' ? `JUGADOR ${side + 1}` : 'TU MOCHILA';
       el.innerHTML = `<div class="bag-box p${side + 1}">
         <div class="bag-top"><button type="button" class="btn sm" data-bag="back">◀ Volver</button><span class="bag-tag">${who}</span><span class="bag-cnt">${sel.length}/${n}</span></div>
-        <div class="bag-h" data-eu="AUKERATU OBJEKTUAK">${cfg.icon ? `<img src="${esc(src(cfg.icon))}" alt="">` : '🎒'} ELIGE ${n} OBJETO${n === 1 ? '' : 'S'}</div>
+        <div class="bag-h" data-eu="${o.bar ? 'TABERNAKO KARTA' : 'AUKERATU OBJEKTUAK'}">${o.bar ? '🍺' : cfg.icon ? `<img src="${esc(src(cfg.icon))}" alt="">` : '🎒'} ${o.bar ? `LA CARTA DEL ${esc(S.settings.town.building.toUpperCase())} · PIDE ${n}` : `ELIGE ${n} OBJETO${n === 1 ? '' : 'S'}`}</div>
         <div class="in-grid bag-grid">${L.map(it => { const on = sel.includes(it.id); return `<button type="button" class="in-item ${on ? 'on' : ''}" data-bagit="${it.id}" style="--c:${it.color}">
           ${it.img ? `<img src="${esc(src(it.img))}" alt="">` : '<span class="in-emo">🎒</span>'}<b>${esc(it.name)} ×${it.qty}</b><small>${esc(itemInfo(it))}</small>${on ? '<i>✔</i>' : ''}</button>`; }).join('')}</div>
-        <button type="button" class="big-btn bag-ok" data-bag="ok" ${sel.length === n ? '' : 'disabled'}>${pi < players.length - 1 ? '¡LISTO! → JUGADOR 2' : '¡LISTO! A COMBATIR'}</button></div>`;
+        <button type="button" class="big-btn bag-ok" data-bag="ok" ${sel.length === n ? '' : 'disabled'}>${pi < players.length - 1 ? '¡LISTO! → JUGADOR 2' : o.bar ? '¡MARCHANDO! 🍺' : '¡LISTO! A COMBATIR'}</button></div>`;
     };
     const close = v => { el.onclick = null; el.hidden = true; el.innerHTML = ''; res(v); };
     el.onclick = e => {
@@ -3177,7 +3274,14 @@ async function startBattle(opts) {
   }
   if (!(opts && (opts.bags || opts.items))) {
     const cfg = S.settings.items;
-    if (cfg.on && cfg.list.length) { const bags = await bagSelect(); if (!bags) return; opts = { ...(opts || {}), teams, arena: ar, bags }; }
+    if (cfg.on && cfg.list.length) {
+      let bags = null;
+      if (B.preBags && !B.online) { bags = B.preBags; B.preBags = null; }
+      else if (B.fromBar && S.settings.bar.enabled && B.lastBags && !B.online) bags = B.lastBags;
+      else { bags = await bagSelect(); if (!bags) return; }
+      B.lastBags = bags;
+      opts = { ...(opts || {}), teams, arena: ar, bags };
+    }
   }
   stopAllMusic();
   $('#setup').hidden = true; $('#battle').hidden = false; $('#result').hidden = true;
@@ -3274,14 +3378,17 @@ async function intro() {
   $('#moves').innerHTML = ''; $('#msg').textContent = ''; setMoves(false);
   const c = $('#arena');
   startBattleMusic();
+  crowdSetup();
   await transitionAnim(c, B.arena.transition);
   const Rv = B.units.filter(U => U.side !== LOCAL()), P = B.units.filter(U => U.side === LOCAL());
   await Promise.all(Rv.map((U, i) => wait(i * 350).then(() => entryAnim(c, U, U.vside))));
   Rv.forEach(showHud);
+  for (const U of Rv) if (U.f.enterLine) await say(`${U.label}: «${U.f.enterLine}»`);
   await say(fmtText(B.arena.introText));
   await say(fmtText(B.arena.goText), 150);
   await Promise.all(P.map((U, i) => wait(i * 350).then(() => entryAnim(c, U, U.vside))));
   P.forEach(showHud);
+  for (const U of P) if (U.f.enterLine) await say(`${U.label}: «${U.f.enterLine}»`);
   await wait(300);
   beginTurn();
 }
@@ -3521,8 +3628,45 @@ async function resolveTurn(actions) {
   await endTurn();
   beginTurn();
 }
+/* público del bar: tus personajes animan cuando hay golpes fuertes */
+const CROWD_SHOUTS = ['¡AUPA!', '¡GORA!', '¡OSTIA!', '¡HORI DA!', '¡TOMA YA!', '¡IIIEPA!', '¡ZORIONAK!', '¡BEGIRA!'];
+function crowdSetup() {
+  const c = $('#arena'), old = $('.crowd', c); if (old) old.remove();
+  B.crowd = null;
+  if (B.online || !B.fromBar || !S.settings.bar.enabled) return;
+  const fs = [...new Set(barEls().filter(e => e.t === 'person').map(e => e.f))].map(getF).filter(Boolean).slice(0, 8);
+  if (!fs.length) return;
+  const d = document.createElement('div'); d.className = 'crowd';
+  d.innerHTML = fs.map((f, i) => `<img src="${esc(src(f.img))}" alt="" style="--d:${(i % 4) * .07}s;--fl:${i % 2 ? -1 : 1}">`).join('');
+  c.appendChild(d); B.crowd = d;
+}
+function crowdRoar(big) {
+  if (S.settings.muted) return;
+  try {
+    const A = ac(), len = big ? 1.4 : .9, buf = A.createBuffer(1, A.sampleRate * len, A.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 + .4 * Math.sin(i / 900));
+    const src = A.createBufferSource(), bp = A.createBiquadFilter(), g = A.createGain();
+    src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = .7;
+    const v = .22 * (S.settings.sfxVol ?? 1), t = A.currentTime;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .12); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    src.connect(bp).connect(g).connect(A.destination); src.start(t); src.stop(t + len);
+  } catch (e) {}
+}
+function crowdCheer(big) {
+  const d = B.crowd; if (!d || !d.isConnected) return;
+  d.classList.remove('cheer'); void d.offsetWidth; d.classList.add('cheer');
+  crowdRoar(big);
+  const imgs = $$('img', d), im = imgs[Math.floor(Math.random() * imgs.length)];
+  if (!im) return;
+  const b = document.createElement('span'); b.className = 'crowd-shout';
+  b.textContent = CROWD_SHOUTS[Math.floor(Math.random() * CROWD_SHOUTS.length)];
+  b.style.left = (im.offsetLeft + im.offsetWidth / 2) + 'px';
+  d.appendChild(b); setTimeout(() => b.remove(), 1400);
+  if (big) setTimeout(() => crowdCheer(false), 500);
+}
 function setHP(C, v) {
   const from = C.hp; C.hp = v;
+  if (B.crowd && v < from && (from - v >= C.max * .25 || v <= 0)) crowdCheer(v <= 0);
   const pct = v / C.max * 100;
   C.fill.style.width = pct + '%';
   C.fill.className = 'fill' + (pct <= 20 ? ' low' : pct <= 50 ? ' mid' : '');
@@ -3996,6 +4140,9 @@ function endBattle(side) {
   if (B.online) onlineBattleEnded(side);
   $('#resultTitle').innerHTML = `🏆 ${esc(who)}<br><span style="font-size:.7em">${esc(joinY(team.map(U => U.label)))} ${team.length > 1 ? 'vencen' : 'es el vencedor'}</span>`;
   $('#resultImgs').innerHTML = team.map(U => `<img src="${esc(src(U.f.img))}" alt="">`).join('');
+  { const wl = team.map(U => U.f).find(f => f.winLine), old = $('#resultLine'); if (old) old.remove();
+    if (wl) $('#resultImgs').insertAdjacentHTML('afterend', `<p class="win-line" id="resultLine"><b>${esc(wl.name)}:</b> «${esc(wl.winLine)}»</p>`); }
+  if (B.crowd) crowdCheer(true);
   $('#rematchBtn').textContent = B.online ? '↩ Volver a la sala' : '🔁 Revancha';
   $('#backBtn').textContent = B.online ? 'Salir de la partida' : 'Elegir otros luchadores';
   $('#result').hidden = false;
@@ -4478,6 +4625,10 @@ function renderForm0() {
         <label>En tu PNG, el personaje mira hacia…
           <select data-f="facing">${opt('right', f.facing, 'la derecha →')}${opt('left', f.facing, '← la izquierda')}</select></label>
         <label class="full">Animación en reposo<select data-f="idle">${Object.entries(IDLE_LABEL).map(([k, v]) => opt(k, f.idle, v)).join('')}</select></label>
+        <div class="sec-t full" style="margin:6px 0 0">💬 Frases</div>
+        <label class="full">Lo que dice si le hablas en el pueblo o en el bar<input type="text" maxlength="120" value="${esc(f.talk)}" data-f="talk" placeholder="¡Kaixo! ¿Vas al Kirruli?"></label>
+        <label class="full">Al salir al combate<input type="text" maxlength="120" value="${esc(f.enterLine)}" data-f="enterLine" placeholder="¡Hoy no me gana nadie!"></label>
+        <label class="full">Al ganar<input type="text" maxlength="120" value="${esc(f.winLine)}" data-f="winLine" placeholder="¡Gora! ¡Otra ronda!"></label>
         ${statField('data-f', 'hp', 'Puntos de salud (PS)', 20, 400, f.hp)}
         ${statField('data-f', 'atk', 'Ataque', 10, 150, f.atk)}
         ${statField('data-f', 'def', 'Defensa', 10, 150, f.def)}
@@ -4554,6 +4705,7 @@ function onFighterField(e) {
   if (el.dataset.f) {
     const k = el.dataset.f;
     if (k === 'name') f.name = String(val).slice(0, 24) || 'Sin nombre';
+    else if (k === 'talk' || k === 'enterLine' || k === 'winLine') { f[k] = String(val).slice(0, 120); return save(); }
     else if (k === 'facing') {
       f.facing = val; const s = val === 'right' ? 1 : -1;
       const big = $('#fForm .drop.big img'); if (big) big.style.transform = `scaleX(${s})`;
@@ -5736,6 +5888,7 @@ function doImport() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-io]'); if (!b) return;
   const io = b.dataset.io;
+  if (io === 'publish') return openPublish();
   if (io === 'export') doExport();
   else if (io === 'import') doImport();
   else if (io === 'reset') {
@@ -6050,6 +6203,114 @@ async function publishPortada() {
     <p class="note">Cada vez que cambies la portada, vuelve a pulsar «Publicar portada en la web» y sube el archivo nuevo. Lo que se edite en la web de cada uno se mantiene hasta que publiques una portada nueva.</p>
     <div class="row"><button class="btn primary" data-close>Entendido</button></div>`);
 }
+/* =========================================================
+   Juego publicado: el dueño lo sube a GitHub y todos lo cargan solos
+   ========================================================= */
+const GAME_DIR = 'juego';
+const GH_DEF = { owner: 'medinaerrendimendu', repo: 'POKEMDK', branch: 'main', path: 'pokemdk' };
+const LOCAL_KEEP = ['muted', 'musicVol', 'sfxVol', 'myBag', 'myBag2', 'bootV'];
+function ghConf() { try { return { ...GH_DEF, ...JSON.parse(localStorage.getItem('pokemdk-gh') || '{}') }; } catch (e) { return { ...GH_DEF }; } }
+function ghSave(c) { try { localStorage.setItem('pokemdk-gh', JSON.stringify(c)); } catch (e) {} }
+const extOf = mime => ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'image/svg+xml': 'svg', 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' }[mime] || 'bin');
+/* al abrir la web: carga el juego publicado (si lo hay) */
+async function loadGame() {
+  if (!/^https?:/.test(location.protocol) || window.claude) return false;
+  let p;
+  try { const r = await fetch(GAME_DIR + '/juego.json', { cache: 'no-cache' }); if (!r.ok) return false; p = await r.json(); } catch (e) { return false; }
+  if (!p || p.app !== 'pokemdk-juego' || !Array.isArray(p.fighters)) return false;
+  /* las imágenes y sonidos se leen directamente de la web (no hace falta importarlos) */
+  for (const [id, file] of Object.entries(p.media || {})) if (/^[a-z0-9]+$/.test(id) && typeof file === 'string' && !MEDIA[id]) MEDIA[id] = GAME_DIR + '/m/' + file;
+  window.GAME_PUBLISHED = p;
+  if (S.gameStamp === p.stamp) return 'same';
+  const keep = {}; LOCAL_KEEP.forEach(k => { keep[k] = S.settings[k]; });
+  const seen = { intro: S.settings.intro.seen, town: S.settings.town.seen };
+  S.fighters = p.fighters.map(normFighter);
+  if (Array.isArray(p.arenas) && p.arenas.length) S.arenas = p.arenas.map(normArena);
+  if (p.settings) {
+    S.settings = normSettings({ ...p.settings, ...Object.fromEntries(Object.entries(keep).filter(([, v]) => v !== undefined)) });
+    S.settings.intro.seen = seen.intro; S.settings.town.seen = seen.town;
+  }
+  S.gameStamp = p.stamp; S.portadaStamp = p.stamp;
+  repairSceneRefs();
+  save(true);
+  return true;
+}
+/* --- publicar: sube juego.json y los archivos nuevos a GitHub en un solo commit --- */
+async function mediaBytes(id) {
+  const v = MEDIA[id]; if (!v) return null;
+  if (v instanceof Blob) return { mime: v.type || 'application/octet-stream', b64: (await blobToDataURL(v)).split(',')[1] };
+  if (typeof v === 'string' && v.startsWith('data:')) { const m = /^data:([^;,]+)/.exec(v); return { mime: m ? m[1] : 'application/octet-stream', b64: v.slice(v.indexOf(',') + 1) }; }
+  return null; /* ya está en la web */
+}
+async function gh(c, method, url, body) {
+  const r = await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/${url}`, { method, headers: { Authorization: `Bearer ${c.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} throw new Error(`${r.status} ${m}`); }
+  return r.json();
+}
+async function publishGame(log) {
+  const c = ghConf(); if (!c.token) throw new Error('Falta el token de GitHub');
+  const pub = window.GAME_PUBLISHED && window.GAME_PUBLISHED.media || {};
+  const ids = [...usedMedia([S.fighters, S.arenas, S.settings])];
+  const media = {}, tree = [];
+  let n = 0, up = 0;
+  for (const id of ids) {
+    n++;
+    if (pub[id] && (typeof MEDIA[id] === 'string' && !MEDIA[id].startsWith('data:') || true) && pub[id]) { media[id] = pub[id]; continue; }
+    const b = await mediaBytes(id); if (!b) continue;
+    const file = `${id}.${extOf(b.mime)}`;
+    log(`Subiendo archivos… ${n}/${ids.length}`);
+    const blob = await gh(c, 'POST', 'git/blobs', { content: b.b64, encoding: 'base64' });
+    tree.push({ path: `${c.path ? c.path + '/' : ''}${GAME_DIR}/m/${file}`, mode: '100644', type: 'blob', sha: blob.sha });
+    media[id] = file; up++;
+  }
+  const stamp = Date.now();
+  const data = { app: 'pokemdk-juego', v: 1, stamp, fighters: S.fighters, arenas: S.arenas, settings: { ...S.settings, muted: false }, media };
+  log('Guardando el juego…');
+  const jb = await gh(c, 'POST', 'git/blobs', { content: JSON.stringify(data), encoding: 'utf-8' });
+  tree.push({ path: `${c.path ? c.path + '/' : ''}${GAME_DIR}/juego.json`, mode: '100644', type: 'blob', sha: jb.sha });
+  const ref = await gh(c, 'GET', `git/ref/heads/${c.branch}`);
+  const head = await gh(c, 'GET', `git/commits/${ref.object.sha}`);
+  const nt = await gh(c, 'POST', 'git/trees', { base_tree: head.tree.sha, tree });
+  const cm = await gh(c, 'POST', 'git/commits', { message: `Juego publicado (${new Date(stamp).toLocaleString('es-ES')})`, tree: nt.sha, parents: [ref.object.sha] });
+  await gh(c, 'PATCH', `git/refs/heads/${c.branch}`, { sha: cm.sha });
+  window.GAME_PUBLISHED = data; S.gameStamp = stamp; save(true);
+  return { up, total: ids.length };
+}
+function openPublish() {
+  const c = ghConf();
+  openModal(`<h3>📤 Publicar para todos</h3>
+    <p class="tip" style="margin:0 0 10px">Sube a la web <b>todo lo que tienes aquí</b> (personajes, escenarios, pueblo, bar, músicas…). Cualquiera que abra la web, desde cualquier dispositivo, lo tendrá automáticamente sin importar nada. La primera vez tarda un poco porque sube todas las imágenes y sonidos; las siguientes solo sube lo nuevo.</p>
+    <div class="fields">
+      <label class="full">Token de GitHub (solo se guarda en este dispositivo)<input type="password" id="ghTok" value="${esc(c.token || '')}" placeholder="github_pat_…" autocomplete="off"></label>
+      <label>Usuario<input type="text" id="ghOwner" value="${esc(c.owner)}"></label>
+      <label>Repositorio<input type="text" id="ghRepo" value="${esc(c.repo)}"></label>
+      <label>Rama<input type="text" id="ghBranch" value="${esc(c.branch)}"></label>
+      <label>Carpeta de la web<input type="text" id="ghPath" value="${esc(c.path)}"></label>
+    </div>
+    <details style="margin:8px 0"><summary>¿Cómo consigo el token?</summary>
+      <ol class="small" style="margin:6px 0 0 18px;line-height:1.6">
+        <li>En GitHub: tu foto → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>En <b>Repository access</b> elige <b>Only select repositories</b> → <b>POKEMDK</b>.</li>
+        <li>En <b>Permissions → Repository permissions → Contents</b> elige <b>Read and write</b>.</li>
+        <li>Genera el token, cópialo y pégalo aquí. No lo compartas con nadie.</li>
+      </ol></details>
+    <p class="note" id="ghLog"></p>
+    <div class="row"><button class="btn" data-close>Cerrar</button><button class="btn primary" id="ghGo">📤 Publicar ahora</button></div>`);
+  $('#ghGo').onclick = async () => {
+    const cfg = { token: $('#ghTok').value.trim(), owner: $('#ghOwner').value.trim() || GH_DEF.owner, repo: $('#ghRepo').value.trim() || GH_DEF.repo, branch: $('#ghBranch').value.trim() || 'main', path: $('#ghPath').value.trim().replace(/^\/|\/$/g, '') };
+    ghSave(cfg);
+    const btn = $('#ghGo'), log = t => { const l = $('#ghLog'); if (l) l.textContent = t; };
+    btn.disabled = true;
+    try {
+      const r = await publishGame(log);
+      log(`✔ Publicado (${r.up} archivo(s) nuevo(s)). En uno o dos minutos todos lo verán al abrir la web.`);
+      toast('📤 Juego publicado para todos ✔');
+    } catch (e) {
+      log('✖ No se pudo publicar: ' + e.message + (String(e.message).startsWith('401') ? ' (revisa el token)' : String(e.message).startsWith('404') ? ' (revisa usuario, repositorio y permisos del token)' : ''));
+    }
+    btn.disabled = false;
+  };
+}
 async function loadPortada() {
   if (!/^https?:/.test(location.protocol) || window.claude) return false;
   try {
@@ -6203,7 +6464,7 @@ async function twLoad(T) {
     [P(1, 11), P(18, 11)], [P(9, 3), P(9, 23)], [P(10, 12), P(18, 12)], [P(15, 9), P(15, 11), P(11, 11)],
     [P(1, 12), P(8, 12)], [P(10, 13), P(10, 21), P(14, 21)], [P(11, 22), P(15, 22)], [P(4, 9), P(4, 12), P(8, 12)]
   ].map(pts => ({ pts, len: pts.slice(1).reduce((s, p, k) => s + Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]), 0) }));
-  const npcs = ims.map((im, i) => ({ im, name: npcF[i].name, route: routes[i % routes.length], v: 14 + (i * 7) % 10, ph: i * 37 })).filter(n => n.im);
+  const npcs = ims.map((im, i) => ({ im, f: npcF[i], name: npcF[i].name, route: routes[i % routes.length], v: 14 + (i * 7) % 10, ph: i * 37 })).filter(n => n.im);
   const lb = document.createElement('canvas'); lb.width = 320; lb.height = 180;
   return { map, hero, npcs, lb, l: lb.getContext('2d'), T, h: { x: map.h1.dx, y: map.h1.dy + 8, flip: false, moving: false, alpha: 1 }, camY: 0, path: null, fade: 1, t0: performance.now() };
 }
@@ -6247,6 +6508,8 @@ function twDraw(R, t) {
     g.fillStyle = '#1d1d1d'; g.font = font(36); g.fillText(T.name.toUpperCase(), W / 2, y + 2, 760);
     g.fillStyle = '#555'; g.font = font(15); g.fillText(T.sub, W / 2, y + 42, 760); g.restore();
   }
+  /* bocadillo para hablar con alguien cercano */
+  if (!R.dlg && !R.leaving) { const n = twNearNpc(R); if (n) { const q = twNpcPos(n, t), bx = q.x * 4, by = (q.y - 30 - camY) * 4; g.font = font(11); const lab = '💬 ' + n.name.toUpperCase(), w = g.measureText(lab).width + 24; g.fillStyle = '#1d1d1d'; g.fillRect(bx - w / 2 - 3, by - 19, w + 6, 34); g.fillStyle = '#fff'; g.fillRect(bx - w / 2, by - 16, w, 28); g.fillStyle = '#1d1d1d'; g.fillText(lab, bx, by - 1); } }
   /* indicador de la puerta del bar */
   const d3 = map.h3, near = Math.hypot(h.x - d3.dx, h.y - (d3.dy + 10)) < 46;
   if (near && !R.dlg) {
@@ -6270,6 +6533,17 @@ function twDraw(R, t) {
     g.textAlign = 'center';
   }
   if (R.fade > 0) { g.fillStyle = `rgba(0,0,0,${R.fade})`; g.fillRect(0, 0, W, H); }
+}
+function twNearNpc(R) {
+  const t = performance.now() / 1000; let best = null, bd = 24;
+  for (const n of R.npcs) { const p = twNpcPos(n, t), d = Math.hypot(R.h.x - p.x, (R.h.y - p.y) * 1.3); if (d < bd) { bd = d; best = n; } }
+  return best;
+}
+function twTalk(R, n) {
+  n = n || twNearNpc(R); if (!n || R.dlg) return false;
+  sfx('select'); playSnd(n.f, 'cry', null, S.settings.sfxVol);
+  twSay(R, [n.f.talk || TALK_DEFAULT[Math.abs([...n.f.name].reduce((a, c) => a + c.charCodeAt(0), 0)) % TALK_DEFAULT.length]], n.name);
+  return true;
 }
 function twSay(R, lines, name) { const L = lines.filter(s => s && s.trim()); if (!L.length) return; R.dlg = { lines: L, i: 0, k: 0, name }; }
 function twAdvance(R) {
@@ -6361,6 +6635,8 @@ $('#townScr').addEventListener('click', e => {
   const cv = $('#townScr canvas'); if (e.target !== cv) return;
   const r = cv.getBoundingClientRect(), sc = Math.min(r.width / 1280, r.height / 720), ox = r.left + (r.width - 1280 * sc) / 2, oy = r.top + (r.height - 720 * sc) / 2;
   const x = (e.clientX - ox) / sc / 4, y = (e.clientY - oy) / sc / 4 + Math.round(R.camY);
+  { const tnow = performance.now() / 1000, hit = R.npcs.find(n => { const q = twNpcPos(n, tnow), h = 22, w = n.im ? h * n.im.width / n.im.height : 16; return x > q.x - w / 2 - 3 && x < q.x + w / 2 + 3 && y > q.y - h - 3 && y < q.y + 4; });
+    if (hit) { const q = twNpcPos(hit, tnow); if (Math.hypot(R.h.x - q.x, R.h.y - q.y) < 40) twTalk(R, hit); else { const pp = twPath(R.map, R.h.x, R.h.y, q.x, q.y); if (pp) { R.path = pp; R.onArrive = () => twTalk(R, hit); } } return; } }
   const d3 = R.map.h3, onBar = x > 12 * 16 && x < 19 * 16 && y > 15 * 16 && y < 21 * 16;
   const p = onBar ? twPath(R.map, R.h.x, R.h.y, d3.dx, d3.dy + 10) : twPath(R.map, R.h.x, R.h.y, x, y);
   if (p) { if (onBar) p.push({ x: d3.dx, y: d3.dy - 4 }); R.path = p; }
@@ -6369,7 +6645,7 @@ document.addEventListener('keydown', e => {
   if (!TW.open) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd'].includes(k)) { TW.keys[k] = true; e.preventDefault(); }
-  if (k === 'Enter' || k === ' ') { e.preventDefault(); if (TW.R) twAdvance(TW.R); }
+  if (k === 'Enter' || k === ' ') { e.preventDefault(); if (TW.R && !twAdvance(TW.R)) twTalk(TW.R); }
   if (k === 'Escape') closeTown();
 });
 document.addEventListener('keyup', e => { if (!TW.open) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; TW.keys[k] = false; });
@@ -6542,8 +6818,22 @@ function barZone(R) {
   const h = R.h;
   if (h.y < 104 && h.x > 40 && h.x < 280) return 'bar';
   if (h.x > 270 && h.y > 100 && h.y < 150) return 'door';
-  return null;
+  let best = null, bd = 26;
+  for (const e of barEls()) if (e.t === 'person' && getF(e.f)) { const d = Math.hypot(h.x - e.x, (h.y - e.y) * 1.4); if (d < bd) { bd = d; best = e; } }
+  return best ? 'p:' + best.id : null;
 }
+const TALK_DEFAULT = ['¡Kaixo!', '¿Qué tal? Yo aquí, con mi zurito.', 'Dicen que hoy hay combate en la zona del fondo...', '¡Aupa! A ver si me invitas a algo.', 'Aquí se viene a ganar, ¿eh?'];
+function needBag() { const c = S.settings.items; return c.on && c.list.length > 0 && !B.online; }
+async function barOrderBag(after) {
+  const C = barConf(), bm = barmanLabel();
+  barCloseDlg(); BAR.busy = true;
+  const bags = await bagSelect({ bar: true });
+  if (!BAR.open) return;
+  if (!bags) { BAR.busy = false; return; }
+  B.preBags = bags; B.lastBags = bags; sfx('heal');
+  barSay(bm, '¡Marchando! Ya tienes lo tuyo. On egin!', [{ label: after ? '⚔️ A la zona de combate' : '🙏 Eskerrik asko', go: () => { barCloseDlg(); if (after) after(); } }]);
+}
+function barmanLabel() { const C = barConf(); return (C.barmanName && C.barmanName !== 'Camarero') || C.barmanImg ? (C.barmanName || 'Camarero') : ((barmanFighter() || {}).name || 'Camarero'); }
 function barMusic() {
   const C = barConf();
   if (C.musics.length && !S.settings.muted) Music.playList(C.musics, 'bar');
@@ -6595,7 +6885,8 @@ function barStep(R, dt) {
   } else h.moving = false;
   const z = BAR.busy ? null : barZone(R), hint = $('#barScr .bar-hint');
   if (hint) {
-    const txt = z === 'bar' ? '🍺 HABLAR CON EL CAMARERO' : z === 'door' ? '⚔️ ENTRAR A LA ZONA DE COMBATE' : '';
+    const pf = z && z.startsWith('p:') ? getF((barEls().find(x => x.id === z.slice(2)) || {}).f) : null;
+    const txt = z === 'bar' ? '🍺 HABLAR CON EL CAMARERO' : z === 'door' ? '⚔️ ENTRAR A LA ZONA DE COMBATE' : pf ? `💬 HABLAR CON ${pf.name.toUpperCase()}` : '';
     if (hint.dataset.z !== (z || '')) { hint.dataset.z = z || ''; hint.textContent = txt; hint.hidden = !txt; }
   }
 }
@@ -6612,22 +6903,32 @@ function barSay(name, text, opts) {
 function barCloseDlg() { const d = $('#barScr .bar-dlg'); if (d) d.hidden = true; clearInterval(BAR.typer); BAR.busy = false; }
 function barInteract() {
   const R = BAR.R; if (!R || BAR.busy) return;
-  const z = barZone(R), C = barConf(), bm = (C.barmanName && C.barmanName !== 'Camarero') || C.barmanImg ? (C.barmanName || 'Camarero') : ((barmanFighter() || {}).name || 'Camarero');
+  const z = barZone(R), C = barConf(), bm = barmanLabel();
   if (z === 'bar') {
     sfx('select');
     barSay(bm, C.greet, [
       { label: '🥊 Elegir luchadores', go: () => { barCloseDlg(); B.ordered = true; hideBar(true); } },
+      ...(needBag() ? [{ label: B.preBags ? '🍺 Cambiar mis objetos' : '🍺 Pedir objetos para el combate', go: () => barOrderBag() }] : []),
       { label: '👋 Nada, gracias', go: () => barCloseDlg() }
     ]);
   } else if (z === 'door') {
     sfx('select');
-    if (!B.ordered) barSay(bm, '¡Ep! Primero pide algo en la barra y elige a tus luchadores.', [{ label: 'Vale', go: () => barCloseDlg() }]);
+    if (!B.ordered) barSay(bm, '¡Ep! Primero pide en la barra y elige a tus luchadores.', [{ label: 'Vale', go: () => barCloseDlg() }]);
     else barWalkToFight();
+  } else if (z && z.startsWith('p:')) {
+    const e = barEls().find(x => x.id === z.slice(2)), f = e && getF(e.f); if (!f) return;
+    sfx('select'); playSnd(f, 'cry', null, S.settings.sfxVol);
+    barSay(f.name, f.talk || TALK_DEFAULT[Math.abs([...f.name].reduce((a, c) => a + c.charCodeAt(0), 0)) % TALK_DEFAULT.length], [{ label: '👋 Agur', go: () => barCloseDlg() }]);
   }
 }
 /* el protagonista cruza la puerta de la zona de combate y empieza el combate */
 function barWalkToFight() {
   const R = BAR.R; if (!R) return;
+  if (needBag() && !B.preBags) {
+    BAR.busy = true;
+    BAR.target = { x: clamp(R.h.x, 120, 200), y: 98, cb: () => { BAR.busy = false; barSay(barmanLabel(), '¡Ep! Antes de pasar, ¿qué vas a llevar? Pide tus objetos.', [{ label: '🍺 Ver la carta', go: () => barOrderBag(barWalkToFight) }]); } };
+    return;
+  }
   BAR.busy = true;
   const go = () => { BAR.target = { x: 300, y: 128, free: true, cb: async () => {
     BAR.leaving = true; sfx('appear');
@@ -6654,6 +6955,8 @@ $('#barScr').addEventListener('click', e => {
   const cv = $('#barScr canvas'); if (e.target !== cv) return;
   const r = cv.getBoundingClientRect(), sc = Math.min(r.width / 1280, r.height / 720), ox = r.left + (r.width - 1280 * sc) / 2, oy = r.top + (r.height - 720 * sc) / 2;
   const x = (e.clientX - ox) / sc / 4, y = (e.clientY - oy) / sc / 4;
+  const per = barEls().find(e => { if (e.t !== 'person' || !getF(e.f)) return false; const b = barElBox(e, BAR.R); return x >= b.x - 3 && x <= b.x + b.w + 3 && y >= b.y - 3 && y <= b.y + b.h + 4; });
+  if (per) { const sx = per.x + (BAR.R.h.x < per.x ? -16 : 16); BAR.target = { x: clamp(sx, 12, 310), y: clamp(per.y + 2, 94, 175), cb: barInteract }; return; }
   if (y < 90 && x > 24 && x < 296) BAR.target = { x: clamp(x, 50, 270), y: 96, cb: barInteract };
   else if (x > 284 && y > 88 && y < 145) BAR.target = { x: 290, y: 125, cb: barInteract };
   else BAR.target = { x: clamp(x, 12, 310), y: clamp(y, 94, 175) };
@@ -7033,7 +7336,7 @@ $('#tForm').addEventListener('click', e => {
       (keys || []).forEach((k, i) => { MEDIA[k] = vals[i]; });
       const st = await idb('kv', 'readonly', s => s.get('state'));
       if (st && Array.isArray(st.fighters)) {
-        S = { v: 7, fighters: st.fighters.map(normFighter), arenas: (st.arenas || []).map(normArena), settings: normSettings(st.settings), portadaStamp: st.portadaStamp || 0 };
+        S = { v: 7, fighters: st.fighters.map(normFighter), arenas: (st.arenas || []).map(normArena), settings: normSettings(st.settings), portadaStamp: st.portadaStamp || 0, gameStamp: st.gameStamp || 0 };
         if (!S.arenas.length) S.arenas = defaultArenas();
         repairSceneRefs();
         if (applyDefaultFades(S)) save(true);
@@ -7074,12 +7377,14 @@ $('#tForm').addEventListener('click', e => {
       }
     } catch (e) {}
   }
-  await Promise.race([loadPortada(), wait(3000)]);
+  const gotGame = await Promise.race([loadGame(), wait(5000)]);
+  if (!gotGame) await Promise.race([loadPortada(), wait(3000)]);
   paintSound();
   renderSetup();
   applySelSkin();
   /* orden: secuencia inicial (profesor) → [portada] → pueblo → bar → selección */
   if ((S.settings.bootV || 0) < 2) { S.settings.title.enabled = false; S.settings.bootV = 2; save(true); }
+  if ((S.settings.bootV || 0) < 3) { S.settings.sel.theme = 'carta'; S.settings.bootV = 3; save(true); applySelSkin(); }
   const I = S.settings.intro, TWN = S.settings.town;
   const toBar = () => { if (S.settings.bar.enabled && !B.online) showBar(); else playMenuMusic(); };
   const toTown = () => { if (TWN.enabled) showTown(toBar); else toBar(); };
