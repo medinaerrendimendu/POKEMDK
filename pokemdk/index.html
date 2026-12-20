@@ -898,6 +898,7 @@ body.ts-lock{overflow:hidden}
           <button class="btn" data-io="import">⬇ Importar todo</button>
           <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
+          <span class="note" style="align-self:center">Versión v53</span>
         </div>
       </aside>
       <div id="fForm"></div>
@@ -1737,6 +1738,7 @@ function normAtk(a = {}) {
     formImg: refOr(a.formImg),
     charge: { enabled: !!chg.enabled, turns: num(chg.turns, 1, 1, 3), text: str(chg.text, '¡{usuario} está acumulando energía!', 80) },
     chargeImg: refOr(a.chargeImg), chargeSound: refOr(a.chargeSound), chargeSoundTrim: normTrim(a.chargeSoundTrim),
+    userImg: refOr(a.userImg),
     cure: !!a.cure,
     status: {
       type: oneOf(sta.type, ['none', ...ST_KEYS], kind === 'status' ? 'poison' : 'none'),
@@ -2452,6 +2454,14 @@ function showFx(c, url, x, y, size, mode) {
   return an.finished.then(() => el.remove(), () => el.remove());
 }
 /* cambia temporalmente la imagen (poses) */
+/* imagen propia del ataque: el personaje que lo lanza cambia a esa imagen mientras ataca */
+function poseAtkImg(U, ref) {
+  if (!U || !U.img || !ref) return () => {};
+  const prev = U.img.src;
+  U.img.src = src(ref); U.img.classList.add('pose-atk');
+  try { U.img.animate([{ transform: U.img.style.transform + ' scale(1.12)', filter: 'brightness(1.6)' }, { transform: U.img.style.transform, filter: 'none' }], { duration: 260, easing: 'ease-out' }); } catch (e) {}
+  return () => { U.img.src = prev; U.img.classList.remove('pose-atk'); };
+}
 function poseOn(U, key) {
   if (!U.f || !U.f[key] || U.transformed || U.form) return () => {};
   const prev = U.img.src;
@@ -2803,7 +2813,8 @@ function updateStatusVisual(U) {
 async function animateAttack(c, A, Ds, m, outs, opt = {}) {
   outs = outs.map(o => o === true ? 'hit' : o === false ? 'miss' : o);
   const hitMask = outs.map(o => o === 'hit');
-  const back = poseOn(A, 'poseAtk');
+  const back = m.userImg ? poseAtkImg(A, m.userImg) : poseOn(A, 'poseAtk');
+  if (m.userImg) await wait(280);
   try {
     if (!opt.noStart) await runVfx(c, m, 'start', A, Ds, hitMask);
     if (m.kind === 'heal') { await healAnim(c, A, m); runVfx(c, m, 'impact', A, Ds, hitMask); }
@@ -4347,7 +4358,7 @@ async function handleUpload(input, file) {
   }
   toast({ audio: 'Cargando audio…', video: 'Cargando vídeo…' }[type] || 'Cargando imagen…');
   try {
-    const data = type === 'audio' ? await readAudio(file) : type === 'video' ? await readVideo(file) : await readImage(file, IMG_MAX[key] || 240);
+    const data = type === 'audio' ? await readAudio(file) : type === 'video' ? await readVideo(file) : await readImage(file, IMG_MAX[key] || (/:userImg$/.test(key) ? 400 : 240));
     t[0][t[1]] = await putMedia(data);
     if (type === 'audio') t[0][t[1] + 'Trim'] = { start: 0, end: 0, vol: 1, fadeIn: 0, fadeOut: /^(music|winMusic|ref)$/.test(t[1]) ? 1.5 : .3 };
     save(true); rerenderFor(key);
@@ -4534,6 +4545,11 @@ function atkCard(a, i) {
     </div>
 
 `}
+    <div class="sec">
+      <div class="sec-t">Imagen del personaje al lanzarlo (opcional)</div>
+      <div class="imgrow">${imgSlot(`atk:${i}:userImg`, a.userImg, 'Así se ve al usar este ataque', { optional: true })}
+        <p class="note">Mientras lanza este ataque, el personaje cambia a esta imagen y luego vuelve a la normal. Si no pones ninguna se usa la imagen «Al atacar» del personaje.</p></div>
+    </div>
     ${k !== 'vanish' && k !== 'protect' ? `
     <div class="sec">
       <div class="sec-t">Carga (opcional)</div>
@@ -5872,10 +5888,19 @@ function doImport() {
     <textarea id="impTxt" placeholder='{"app":"arena-combates", ...}'></textarea>
     <div class="row"><button class="btn" data-close>Cancelar</button><button class="btn" id="impAdd">Añadir solo personajes y escenarios</button><button class="btn primary" id="impRep">Reemplazar todo</button></div>`);
   let fileText = null;
-  $('#impFile').onchange = e => { const fl = e.target.files[0]; if (fl) fl.text().then(t => { fileText = t; $('#impTxt').value = t.length > 2e6 ? '(archivo cargado: ' + (t.length / 1048576).toFixed(1) + ' MB)' : t; }); };
+  $('#impFile').onchange = e => {
+    const fl = e.target.files[0]; if (!fl) return;
+    fileText = null; const bs = [$('#impRep'), $('#impAdd')]; bs.forEach(b => { b.disabled = true; });
+    $('#impTxt').value = `⏳ Cargando el archivo (${(fl.size / 1048576).toFixed(1)} MB)… espera a que termine.`;
+    fl.text().then(t => { fileText = t; $('#impTxt').value = t.length > 2e6 ? '✔ Archivo cargado: ' + (t.length / 1048576).toFixed(1) + ' MB. Ya puedes pulsar «Reemplazar todo».' : t; bs.forEach(b => { b.disabled = false; }); })
+      .catch(() => { $('#impTxt').value = '✖ No se pudo leer el archivo.'; bs.forEach(b => { b.disabled = false; }); });
+  };
   const go = async replace => {
     let d;
-    try { d = JSON.parse(fileText || $('#impTxt').value); } catch (e) { return toast('Ese texto no es una exportación válida'); }
+    if (!fileText && /^(⏳|✔|✖)/.test($('#impTxt').value)) return toast('Espera a que termine de cargar el archivo');
+    const raw = fileText || $('#impTxt').value;
+    $('#impRep').disabled = $('#impAdd').disabled = true; if (fileText) $('#impTxt').value = '⏳ Importando…';
+    try { d = JSON.parse(raw); } catch (e) { $('#impRep').disabled = $('#impAdd').disabled = false; return toast('Ese texto no es una exportación válida'); }
     if (d && d.app === 'pokemdk-equilibrado') {
       let nf = 0, na = 0;
       for (const x of d.fighters || []) {
