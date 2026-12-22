@@ -898,7 +898,7 @@ body.ts-lock{overflow:hidden}
           <button class="btn" data-io="import">⬇ Importar todo</button>
           <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
-          <span class="note" style="align-self:center">Versión v53</span>
+          <span class="note" style="align-self:center">Versión v56</span>
         </div>
       </aside>
       <div id="fForm"></div>
@@ -2088,31 +2088,64 @@ function playSnd(obj, field, fallback, vol) {
 const MEL = [69,0,72,0,76,0,74,72, 74,0,72,0,69,0,67,0,  65,0,69,0,72,0,74,72, 69,0,0,0,65,0,67,69,
              72,0,76,0,79,0,77,76, 74,0,72,0,76,0,79,0,  79,0,77,76,74,0,71,0, 67,0,71,0,74,0,76,0];
 const BASS = [45, 41, 48, 43];
+/* música por defecto: tema de combate original al estilo de las consolas portátiles (8 bits) */
+const BTL = (() => {
+  const N = { B4: 71, C5: 72, D5: 74, 'D#5': 75, E5: 76, 'F#5': 78, G5: 79, A5: 81, B5: 83, C6: 84, D6: 86, 'D#6': 87, E6: 88, '-': 0 };
+  const bar = s => s.trim().split(/\s+/).flatMap(t => { const [n, l] = t.split(':'); const a = new Array(+l).fill(-1); a[0] = N[n]; return a; });
+  const lead = [
+    'B4:4 E5:2 F#5:2 G5:6 F#5:2', 'E5:4 G5:2 A5:2 G5:4 E5:4', 'F#5:6 A5:2 D6:4 C6:2 A5:2', 'B5:8 A5:2 G5:2 F#5:2 D#5:2',
+    'B4:2 B4:2 E5:2 G5:2 B5:4 A5:2 G5:2', 'A5:4 G5:2 E5:2 C5:4 E5:4', 'D5:2 F#5:2 A5:2 D6:2 C6:2 A5:2 F#5:2 D5:2', 'D#5:4 F#5:4 B5:8',
+    'A5:6 C6:2 B5:4 A5:4', 'G5:6 B5:2 A5:4 G5:4', 'E5:4 G5:4 C6:4 B5:2 G5:2', 'A5:8 F#5:4 D5:4',
+    'C6:4 B5:2 A5:2 E6:8', 'D#6:4 C6:2 B5:2 F#5:8', 'G5:2 F#5:2 E5:2 F#5:2 G5:2 A5:2 B5:4', 'E5:12 -:4'
+  ].flatMap(bar);
+  const CH = { Em: [40, [64, 67, 71, 76]], C: [36, [60, 64, 67, 72]], D: [38, [62, 66, 69, 74]], B: [35, [59, 63, 66, 71]], Am: [45, [57, 60, 64, 69]] };
+  const chords = 'Em C D B Em C D B Am Em C D Am B Em Em'.split(' ').map(k => CH[k]);
+  const intro = [88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 0, 64, 0, 71, 0, 76, 0];
+  return { lead, chords, intro };
+})();
 function startSynth() {
   const ctx = ac();
   const master = ctx.createGain();
-  master.gain.value = S.settings.musicVol * .5;
+  master.gain.value = S.settings.musicVol * .55;
   master.connect(ctx.destination);
-  const spb = 60 / 138 / 4;
-  let step = 0, next = ctx.currentTime + .08;
-  const note = (m, t, d, type, g) => {
+  const pulse = d => { const n = 32, re = new Float32Array(n), im = new Float32Array(n); for (let k = 1; k < n; k++) re[k] = 2 / (k * Math.PI) * Math.sin(k * Math.PI * d); return ctx.createPeriodicWave(re, im); };
+  const P50 = pulse(.5), P25 = pulse(.25), P12 = pulse(.125);
+  const noiseBuf = ctx.createBuffer(1, ctx.sampleRate * .3, ctx.sampleRate);
+  { const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const spb = 60 / 168 / 4;
+  const tone = (wave, m, t, d, g, vib) => {
     const o = ctx.createOscillator(), gn = ctx.createGain();
-    o.type = type; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
-    gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
-    o.connect(gn); gn.connect(master); o.start(t); o.stop(t + d + .02);
+    o.setPeriodicWave(wave); o.frequency.value = hz(m);
+    gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(g, t + .005);
+    gn.gain.setTargetAtTime(g * .65, t + .02, .08); gn.gain.setTargetAtTime(0, t + d * .92, .015);
+    if (vib) { const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 6; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(hz(m) * .012, t + d * .6); l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + d + .05); }
+    o.connect(gn); gn.connect(master); o.start(t); o.stop(t + d + .1);
   };
+  const tri = (m, t, d, g) => { const o = ctx.createOscillator(), gn = ctx.createGain(); o.type = 'triangle'; o.frequency.value = hz(m); gn.gain.setValueAtTime(g, t); gn.gain.setTargetAtTime(0, t + d * .85, .01); o.connect(gn); gn.connect(master); o.start(t); o.stop(t + d + .05); };
+  const noise = (t, d, g, f) => { const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), gn = ctx.createGain(); s.buffer = noiseBuf; fl.type = 'highpass'; fl.frequency.value = f; gn.gain.setValueAtTime(g, t); gn.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(fl); fl.connect(gn); gn.connect(master); s.start(t); s.stop(t + d + .02); };
+  const kick = t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(45, t + .1); g.gain.setValueAtTime(.3, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); o.connect(g); g.connect(master); o.start(t); o.stop(t + .14); };
+  const { lead, chords, intro } = BTL;
+  const LEN = lead.length;
+  let step = -intro.length, next = ctx.currentTime + .08;
+  const len = (arr, i) => { let n = 1; while (i + n < arr.length && arr[i + n] === -1) n++; return n; };
   const timer = setInterval(() => {
-    while (next < ctx.currentTime + .2) {
-      const m = MEL[step];
-      if (m) note(m, next, spb * 1.8, 'square', .05);
-      if (step % 2 === 0) note(BASS[Math.floor(step / 16)] + (step % 4 === 2 ? 12 : 0), next, spb * 1.7, 'triangle', .16);
-      if (step % 8 === 0) {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.frequency.setValueAtTime(150, next); o.frequency.exponentialRampToValueAtTime(40, next + .12);
-        g.gain.setValueAtTime(.25, next); g.gain.exponentialRampToValueAtTime(.0001, next + .14);
-        o.connect(g); g.connect(master); o.start(next); o.stop(next + .16);
+    while (next < ctx.currentTime + .25) {
+      if (step < 0) {
+        const i = step + intro.length, m = intro[i];
+        if (m) tone(i < 24 ? P25 : P50, m, next, spb * (i < 24 ? .95 : 1.6), .07);
+        if (i >= 24 && m) { tri(m - 24, next, spb * 1.6, .2); kick(next); noise(next, .08, .12, 2000); }
+      } else {
+        const s = step % LEN, inBar = s % 16, [root, arp] = chords[Math.floor(s / 16)];
+        const m = lead[s];
+        if (m > 0) { const l = len(lead, s); tone(P50, m, next, spb * l, .075, l >= 6); }
+        tone(P12, arp[inBar % 4] + (Math.floor(inBar / 8) % 2 ? 12 : 0), next, spb * .9, .028);
+        if (inBar % 2 === 0) tri(root + (inBar % 4 === 2 ? 12 : 0), next, spb * 1.8, .22);
+        if (inBar % 8 === 0 || inBar === 10) kick(next);
+        if (inBar === 4 || inBar === 12) noise(next, .14, .16, 900);
+        if (inBar % 2 === 0) noise(next, .035, .05, 6000);
       }
-      next += spb; step = (step + 1) % 64;
+      next += spb; step++;
     }
   }, 50);
   return {
@@ -3525,8 +3558,9 @@ function commit(C, i, target) {
   nextChooser();
 }
 $('#moves').onclick = e => {
-  if (B.busy) return;
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rep !== undefined) { if (B.repPick) { sfx('select'); B.repPick(+b.dataset.rep); } return; }
+  if (B.busy) return;
   sfx('select');
   const C = B.cur;
   if (b.hasAttribute('data-mega')) { B.megaToggle = !B.megaToggle; return showMenu(C); }
@@ -3958,7 +3992,7 @@ async function performAction(A, m, targets, act = {}) {
   if (m.kind === 'status') {
     const st = m.status;
     if (st.type === 'none') { await say('Pero no pasó nada…'); return; }
-    if (st.target === 'self') { await animateAttack(c, A, [A], m, ['hit']); await inflict(A, st.type, true); return; }
+    if (st.target === 'self') { await animateAttack(c, A, [A], m, ['hit']); await inflict(A, st.type, true); if (rollFx()) await applyFx(A, A, m, false); return; }
     const outs = targets.map(T => outcomeFor(A, m, T));
     if (!outs.includes('hit')) {
       targets.forEach((T, i) => { floatText(c, T.img, OUT_FLOAT[outs[i]], 'miss'); if (outs[i] === 'block') shieldFlash(T); });
@@ -4150,6 +4184,36 @@ async function useItem(C, k, target) {
   if (it.stat !== 'none' && T.hp > 0) await applyFx(C, T, { fx: { stat: it.stat, amount: it.amount, extra: it.extra, target: 'self', chance: 100 }, color: it.color }, false);
   if (it.status !== 'none' && T.hp > 0) await inflict(T, it.status, true);
 }
+/* 3 vs 3: al caer uno, el jugador elige quién sale (la máquina elige sola; online se envía la elección al rival) */
+async function pickReplacement(side, U) {
+  const bench = B.bench[side];
+  if (bench.length < 2) return 0;
+  const o = B.online;
+  const human = o ? side === o.side : (B.mode === 'pvp' || side === 0);
+  const key = `${o ? o.turn : 0}:${side}:${U.slot}`;
+  if (!human && !o) {
+    const sc = bench.map(e => (e.hp == null ? 1 : e.hp / e.f.hp) * (e.status ? .7 : 1) + Math.random() * .35);
+    return sc.indexOf(Math.max(...sc));
+  }
+  if (!human) {
+    $('#msg').textContent = 'Esperando a que tu rival elija a su siguiente luchador…';
+    $('#moves').innerHTML = '';
+    const k = await new Promise(res => { const tick = () => { if (!B.online || B.online.ended) return res(0); const v = o.reps[key]; if (Number.isInteger(v)) return res(v); setTimeout(tick, 150); }; tick(); });
+    return k >= 0 && k < bench.length ? k : 0;
+  }
+  const who = B.mode === 'pvp' ? `Jugador ${side + 1}: ` : '';
+  const k = await new Promise(res => {
+    $('#msg').textContent = `${who}¿A quién sacas ahora?`;
+    $('#moves').innerHTML = bench.map((e, j) => {
+      const hp = e.hp == null ? e.f.hp : e.hp;
+      return `<button class="move target" data-rep="${j}" style="--c:#4cc9f0"><img src="${esc(src(e.f.img))}" alt="">${esc(e.f.name)}<small>PS ${hp}/${e.f.hp}${e.status ? ' · ' + esc(S.settings.status[e.status].short) : ''}</small></button>`;
+    }).join('');
+    $('#moves').classList.remove('disabled');
+    B.repPick = j => { B.repPick = null; $('#moves').innerHTML = ''; res(j); };
+  });
+  if (o) { o.repMine[key] = { t: 'rep', gid: o.gid, side, key, k }; sendMatch(o.repMine[key]); }
+  return k;
+}
 async function replaceFainted() {
   if (!B.relay) return;
   const c = $('#arena');
@@ -4157,7 +4221,8 @@ async function replaceFainted() {
     for (let i = 0; i < B.units.length; i++) {
       const U = B.units[i];
       if (U.side !== side || !U.fainted || !B.bench[side].length) continue;
-      const e = B.bench[side].shift();
+      const k = await pickReplacement(side, U);
+      const e = B.bench[side].splice(k, 1)[0];
       U.wrap.remove(); U.hud.remove(); if (U.shieldEl) U.shieldEl.remove(); U.gone = true;
       const N = spawnFromBench(e, side, U.slot);
       B.units[i] = N;
@@ -5469,6 +5534,7 @@ function onClient(d) {
   if (d.t === 'mmsg' && d.msg) {
     const o = B.online;
     if (d.msg.t === 'act') return onAct(d.msg);
+    if (d.msg.t === 'rep') { if (o && d.msg.gid === o.gid && d.msg.side === 1 - o.side && typeof d.msg.key === 'string') o.reps[d.msg.key] = d.msg.k | 0; return; }
     if (d.msg.t === 'bye') {
       if (o && o.mid === d.mid && !o.ended) {
         o.ended = true; o.endMsg = 'Tu rival ha abandonado el combate.'; B.busy = false;
@@ -5691,7 +5757,7 @@ function launchOnline(sm) {
   if (!host && O.roster) { O.savedStatus = S.settings.status; S.settings.status = O.roster.status; }
   RNG = seeded(sm.seed >>> 0);
   O.msg = '';
-  B.online = { side: O.match.side, mid: sm.mid, gid: sm.gid, turn: 0, acts: {}, mine: {}, hpAt: {}, waiting: false, ended: false, warned: false };
+  B.online = { side: O.match.side, mid: sm.mid, gid: sm.gid, turn: 0, acts: {}, mine: {}, reps: {}, repMine: {}, hpAt: {}, waiting: false, ended: false, warned: false };
   showView('battle');
   O.myBagSel = null;
   startBattle({ teams: [t0.map(clone), t1.map(clone)], arena, items: O.role === 'host' ? S.settings.items : ((O.roster && O.roster.items) || S.settings.items), bags: sm.bags || null });
@@ -5771,7 +5837,7 @@ async function closeOnline(silent) {
   if (B.online) { RNG = Math.random; if (O.savedStatus) { S.settings.status = O.savedStatus; O.savedStatus = null; } B.online = null; }
   renderSetup();
 }
-setInterval(() => { const o = B.online; if (o && !o.ended) for (const t of [o.turn - 1, o.turn]) if (o.mine[t]) sendMatch(o.mine[t]); }, 2500);
+setInterval(() => { const o = B.online; if (o && !o.ended) { for (const t of [o.turn - 1, o.turn]) if (o.mine[t]) sendMatch(o.mine[t]); for (const r of Object.values(o.repMine || {})) sendMatch(r); } }, 2500);
 window.addEventListener('beforeunload', () => {
   try { if (O.role === 'host') Object.values(O.conns).forEach(c => c.send({ t: 'closed' })); else if (O.hostConn) O.hostConn.close(); } catch (e) {}
 });
@@ -5906,7 +5972,7 @@ function doImport() {
       for (const x of d.fighters || []) {
         const f = S.fighters.find(y => y.id === x.id) || S.fighters.find(y => y.name === x.name); if (!f) continue;
         ['hp', 'atk', 'def', 'spd'].forEach(k => { if (typeof x[k] === 'number') f[k] = x[k]; }); nf++;
-        for (const a of x.attacks || []) { const m = f.attacks.find(z => z.id === a.id) || f.attacks.find(z => z.name === a.name); if (m && typeof a.power === 'number' && m.power !== a.power) { m.power = a.power; na++; } }
+        for (const a of x.attacks || []) { const m = f.attacks.find(z => z.id === a.id) || f.attacks.find(z => z.name === a.name); if (!m) continue; let ch = false; if (typeof a.power === 'number' && m.power !== a.power) { m.power = a.power; ch = true; } if (typeof a.priority === 'number' && m.priority !== a.priority) { m.priority = a.priority; ch = true; } if (typeof a.drain === 'number' && m.drain !== a.drain) { m.drain = a.drain; ch = true; } if (a.status) { m.status = { ...m.status, ...a.status }; ch = true; } if (a.fx) { m.fx = { ...m.fx, ...a.fx }; ch = true; } if (ch) na++; }
       }
       save(true); closeModal(); renderEditor(); renderSetup();
       return toast(`⚖️ Equilibrado aplicado: ${nf} personaje(s) y ${na} ataque(s) ajustados ✔`);
