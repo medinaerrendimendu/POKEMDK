@@ -898,7 +898,7 @@ body.ts-lock{overflow:hidden}
           <button class="btn" data-io="import">⬇ Importar todo</button>
           <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
-          <span class="note" style="align-self:center">Versión v56</span>
+          <span class="note" style="align-self:center">Versión v58</span>
         </div>
       </aside>
       <div id="fForm"></div>
@@ -4263,7 +4263,10 @@ function endBattle(side) {
 }
 function leaveBattle() {
   B.active = false; stopAllMusic(); $('#battle').hidden = true; $('#setup').hidden = false;
+  const wasOnline = !!B.online;
   if (B.online) onlineBackToRoom(); else renderSetup();
+  /* al acabar un combate se vuelve al bar: hay que pedir otra vez luchadores y objetos */
+  if (!wasOnline && S.settings.bar.enabled) { B.ordered = false; B.preBags = null; showBar(); return; }
   playMenuMusic();
 }
 $('#rematchBtn').onclick = () => { if (B.online) leaveBattle(); else startBattle(); };
@@ -5714,7 +5717,7 @@ function renderOnline() {
       </div>
     </div>
     ${O.msg ? `<p class="on-status bad" style="text-align:center">${esc(O.msg)}</p>` : ''}
-    <p class="note" style="margin-top:12px">Todos necesitáis conexión a internet y abrir este mismo enlace. El anfitrión tiene que tener la página abierta mientras jugáis.</p>`;
+    <p class="note" style="margin-top:12px">Todos necesitáis conexión a internet y abrir este mismo enlace. El anfitrión tiene que tener la página abierta mientras jugáis. <b>Si el anfitrión está en el móvil</b>: que no bloquee la pantalla y, si sale a WhatsApp a pasar el código, que vuelva a la web enseguida (los demás siguen intentando entrar durante un minuto).</p>`;
 }
 const list0 = () => myList().length > 0;
 function readName() {
@@ -5723,6 +5726,25 @@ function readName() {
   O.name = v; try { localStorage.setItem('pokemdk-name', v); } catch (e) {}
   return v;
 }
+/* anfitrión en el móvil: mantener la pantalla encendida y, al volver a la web, reconectar la sala con el mismo código */
+let WAKE = null;
+async function hostKeepAlive() {
+  try { if ('wakeLock' in navigator && !WAKE && document.visibilityState === 'visible') { WAKE = await navigator.wakeLock.request('screen'); WAKE.addEventListener('release', () => { WAKE = null; }); } } catch (e) {}
+}
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || O.role !== 'host' || !O.code) return;
+  hostKeepAlive();
+  const p = O.peer;
+  if (p && !p.destroyed && p.disconnected) { try { p.reconnect(); } catch (e) {} return; }
+  if (!p || p.destroyed) {
+    if (O.reviving) return; O.reviving = true;
+    for (let k = 0; k < 12 && O.role === 'host'; k++) {
+      try { const np = await openPeer(PEER_PREFIX + O.code); np.on('connection', hostAccept); np.on('disconnected', () => setTimeout(() => { try { if (!np.destroyed && np.disconnected) np.reconnect(); } catch (e) {} }, 600)); O.peer = np; toast('Sala reconectada'); break; }
+      catch (e) { if (k === 11) toast('No se pudo reconectar la sala: créala de nuevo'); else await wait(2500); }
+    }
+    O.reviving = false;
+  }
+});
 function guestConn(conn) {
   O.hostConn = conn;
   conn.on('data', onClient);
@@ -5876,7 +5898,8 @@ $('#onlineArea').addEventListener('click', async e => {
       if (!peer) throw new Error('noid');
       Object.assign(O, { peer, code, role: 'host', pid: 'host', players: [{ pid: 'host', name: O.name, busy: null }], conns: {}, matches: {}, challenges: {}, tour: null, ver: Date.now(), sig: rosterSig() });
       peer.on('connection', hostAccept);
-      peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
+      peer.on('disconnected', () => setTimeout(() => { try { if (!peer.destroyed && peer.disconnected) peer.reconnect(); } catch (e) {} }, 600));
+      hostKeepAlive();
       O.phase = 'room'; O.msg = '';
       O.lobby = lobbySnap();
     } catch (err) { O.phase = 'idle'; O.msg = 'No se pudo crear la sala. Comprueba tu conexión a internet.'; }
@@ -5890,14 +5913,30 @@ $('#onlineArea').addEventListener('click', async e => {
     try {
       const peer = await openPeer(null);
       O.peer = peer; O.code = code; O.role = 'guest';
-      const conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
-      guestConn(conn);
-      await new Promise((res, rej) => {
-        if (conn.open) return res();
-        const to = setTimeout(() => rej(new Error('timeout')), 15000);
-        peer.on('error', err => { clearTimeout(to); rej(err); });
-        conn.on('open', () => { clearTimeout(to); res(); });
-      });
+      /* si el anfitrión está en el móvil y ha salido un momento de la web (p. ej. a WhatsApp), su sala no contesta:
+         se reintenta durante un minuto mientras vuelve */
+      const t0 = Date.now();
+      for (let k = 0; ; k++) {
+        try {
+          const conn = peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' });
+          await new Promise((res, rej) => {
+            if (conn.open) return res();
+            const to = setTimeout(() => { off(); rej(new Error('timeout')); }, 12000);
+            const onErr = err => { clearTimeout(to); off(); rej(err); };
+            const off = () => { try { peer.off('error', onErr); } catch (e) {} };
+            peer.on('error', onErr);
+            conn.on('open', () => { clearTimeout(to); off(); res(); });
+          });
+          guestConn(conn);
+          break;
+        } catch (err) {
+          if (Date.now() - t0 > 60000 || O.phase !== 'connecting') throw err;
+          if (peer.disconnected && !peer.destroyed) { try { peer.reconnect(); } catch (e) {} }
+          O.msg = `Buscando la sala… (intento ${k + 2}). Si el anfitrión juega desde el móvil, que vuelva a abrir la web y no bloquee la pantalla.`;
+          renderOnline();
+          await wait(3000);
+        }
+      }
       O.phase = 'room'; O.msg = '';
     } catch (err) {
       O.msg = err && err.type === 'peer-unavailable' ? 'No hay ninguna sala con ese código.' : 'No se pudo conectar con la sala. Comprueba el código y tu conexión.';
