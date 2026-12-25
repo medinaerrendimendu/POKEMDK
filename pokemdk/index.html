@@ -898,7 +898,7 @@ body.ts-lock{overflow:hidden}
           <button class="btn" data-io="import">⬇ Importar todo</button>
           <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
-          <span class="note" style="align-self:center">Versión v60</span>
+          <span class="note" style="align-self:center">Versión v61</span>
         </div>
       </aside>
       <div id="fForm"></div>
@@ -2045,6 +2045,53 @@ function sfx(type) {
   try { const c = SFX[type]; tone(c[0], c[1], c[2], c[3], .09 * S.settings.sfxVol); } catch (e) {}
 }
 let AUDIO_COL = null; /* mientras se resuelve un ataque, recoge sus sonidos para esperar a que acaben */
+/* sonidos de combate por Web Audio: ya decodificados de antemano, suenan siempre y a tiempo (también en iPhone, online) */
+const SBUF = {};
+function loadBuf(ref) {
+  if (!ref || SBUF[ref]) return SBUF[ref] || null;
+  const raw = rawMedia(ref); if (!raw) return null;
+  const p = (async () => {
+    const buf = raw instanceof Blob ? await raw.arrayBuffer() : raw.startsWith('data:') ? dataURLToBuffer(raw) : await (await fetch(raw)).arrayBuffer();
+    return await new Promise((res, rej) => { const q = ac().decodeAudioData(buf, res, rej); if (q && q.then) q.then(res, rej); });
+  })();
+  SBUF[ref] = p;
+  p.then(b => { SBUF[ref] = b; }, () => { delete SBUF[ref]; });
+  return p;
+}
+const IMGPRE = {};
+function preloadMedia(objs) {
+  const seen = new Set();
+  const walk = (o, key) => {
+    if (!o || seen.size > 600) return;
+    if (typeof o === 'string') {
+      if (!/^(m|r|u):/.test(o) || seen.has(o)) return; seen.add(o);
+      if (/ound|cry|Snd|voice/i.test(key || '')) loadBuf(o);
+      else if (!/video|music/i.test(key || '') && !IMGPRE[o]) { const s = src(o); if (s) { const im = new Image(); im.decoding = 'async'; im.src = s; IMGPRE[o] = im; if (im.decode) im.decode().catch(() => {}); } }
+      return;
+    }
+    if (Array.isArray(o)) return o.forEach(x => walk(x, key));
+    if (typeof o === 'object') for (const k in o) walk(o[k], k);
+  };
+  try { walk(objs, ''); } catch (e) {}
+}
+function playBuf(ref, vol, trim) {
+  const b = SBUF[ref]; if (!(b instanceof AudioBuffer)) return null;
+  const ctx = ac(), t = trim || {};
+  const node = ctx.createBufferSource(), g = ctx.createGain();
+  node.buffer = b; node.connect(g); g.connect(ctx.destination);
+  const base = clamp((vol ?? S.settings.sfxVol) * (t.vol ?? 1), 0, 1);
+  const st = Math.min(t.start || 0, b.duration), en = t.end > st ? Math.min(t.end, b.duration) : b.duration, len = Math.max(.02, en - st);
+  const now = ctx.currentTime + .01, fi = Math.min(t.fadeIn || 0, len / 2), fo = Math.min(t.fadeOut || 0, len / 2);
+  g.gain.setValueAtTime(fi > 0 ? 0 : base, now);
+  if (fi > 0) g.gain.linearRampToValueAtTime(base, now + fi);
+  if (fo > 0) { g.gain.setValueAtTime(base, now + len - fo); g.gain.linearRampToValueAtTime(0, now + len); }
+  const a = {};
+  a._done = new Promise(res => { a._fin = res; node.onended = () => res(); setTimeout(res, len * 1000 + 500); });
+  a.pause = () => { try { node.stop(); } catch (e) {} a._fin(); };
+  if (AUDIO_COL) AUDIO_COL.push(a._done);
+  node.start(now, st, len);
+  return a;
+}
 function playClip(ref, vol, trim, force) {
   if ((S.settings.muted && !force) || !ref) return null;
   const s = src(ref); if (!s) return null;
@@ -2080,7 +2127,10 @@ async function withAudioWait(fn) {
 }
 /* obj[field] es el audio y obj[field+'Trim'] su recorte */
 function playSnd(obj, field, fallback, vol) {
-  if (obj && obj[field]) return playClip(obj[field], vol, obj[field + 'Trim']);
+  if (obj && obj[field]) {
+    if (vol == null && !S.settings.muted) { const a = playBuf(obj[field], vol, obj[field + 'Trim']); if (a) return a; loadBuf(obj[field]); }
+    return playClip(obj[field], vol, obj[field + 'Trim']);
+  }
   if (fallback) sfx(fallback);
   return null;
 }
@@ -3339,6 +3389,7 @@ async function startBattle(opts) {
     if (teams.some(t => t.length !== need())) return toast(need() > 1 ? `Elige ${need()} luchadores para cada bando` : 'Elige un luchador para cada bando');
     ar = getArena(B.arenaId) || S.arenas[0];
   }
+  preloadMedia([teams, itemsCfg, S.settings.status]);
   if (!(opts && (opts.bags || opts.items))) {
     const cfg = S.settings.items;
     if (cfg.on && cfg.list.length) {
