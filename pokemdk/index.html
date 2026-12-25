@@ -898,7 +898,7 @@ body.ts-lock{overflow:hidden}
           <button class="btn" data-io="import">⬇ Importar todo</button>
           <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
-          <span class="note" style="align-self:center">Versión v61</span>
+          <span class="note" style="align-self:center">Versión v62</span>
         </div>
       </aside>
       <div id="fForm"></div>
@@ -1942,6 +1942,7 @@ function normTitle(t = {}) {
 function normSettings(s = {}) {
   return {
     musicVol: clamp(Number(s.musicVol ?? .5) || 0, 0, 1),
+    turn: typeof s.turn === 'string' ? s.turn.slice(0, 4000) : '',
     sfxVol: clamp(Number(s.sfxVol ?? .8) || 0, 0, 1),
     defaultMusic: s.defaultMusic !== false,
     waitAudio: s.waitAudio !== false,
@@ -5304,10 +5305,33 @@ const fmtN = f => FMT_N[f] || 1;
 const rosterSig = () => { const t = JSON.stringify({ f: S.fighters, a: S.arenas, s: S.settings.status, i: S.settings.items }); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + ':' + h; };
 const randCode = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; return Array.from({ length: 4 }, () => a[Math.floor(Math.random() * a.length)]).join(''); };
 try { O.name = localStorage.getItem('pokemdk-name') || ''; } catch (e) {}
-function openPeer(id) {
+/* servidor puente (TURN) para jugar con datos móviles: se configura una vez en Online y se publica con el juego */
+function turnParse(raw) {
+  raw = String(raw || '').trim(); if (!raw) return null;
+  const api = /https:\/\/([a-z0-9-]+)\.metered\.live\/api\/v1\/turn\/credentials\?apiKey=([A-Za-z0-9_-]+)/.exec(raw);
+  if (api) return { url: api[0] };
+  const urls = [...raw.matchAll(/["']((?:turns?|stun):[^"'\s]+)["']/g)].map(m => m[1]);
+  const user = /username["']?\s*:\s*["']([^"']+)["']/.exec(raw), cred = /credential["']?\s*:\s*["']([^"']+)["']/.exec(raw);
+  if (!urls.length) return null;
+  return { ice: urls.map(u => u.startsWith('stun:') ? { urls: u } : { urls: u, username: user ? user[1] : '', credential: cred ? cred[1] : '' }) };
+}
+let ICE = null;
+async function getIce() {
+  const t = turnParse(S.settings.turn); if (!t) return null;
+  if (ICE && ICE.raw === S.settings.turn && Date.now() - ICE.at < 3600e3) return ICE.list;
+  let list = t.ice || null;
+  if (t.url) { try { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000); const r = await fetch(t.url, { signal: ctl.signal }); clearTimeout(tm); if (r.ok) list = await r.json(); } catch (e) {} }
+  if (!Array.isArray(list) || !list.length) return null;
+  list = [{ urls: 'stun:stun.l.google.com:19302' }, ...list];
+  ICE = { raw: S.settings.turn, at: Date.now(), list };
+  return list;
+}
+async function openPeer(id) {
+  const ice = await getIce();
+  const opts = ice ? { ...PEER_OPTS, config: { iceServers: ice } } : PEER_OPTS;
   return new Promise((res, rej) => {
     let p;
-    try { p = id ? new Peer(id, PEER_OPTS) : new Peer(PEER_OPTS); } catch (e) { return rej(e); }
+    try { p = id ? new Peer(id, opts) : new Peer(opts); } catch (e) { return rej(e); }
     const to = setTimeout(() => { try { p.destroy(); } catch (e) {} rej(new Error('timeout')); }, 15000);
     p.on('open', () => { clearTimeout(to); res(p); });
     p.on('error', e => { clearTimeout(to); rej(e); });
@@ -5771,7 +5795,12 @@ function renderOnline() {
       </div>
     </div>
     ${O.msg ? `<p class="on-status bad" style="text-align:center">${esc(O.msg)}</p>` : ''}
-    <p class="note" style="margin-top:12px">Todos necesitáis conexión a internet y abrir este mismo enlace. El anfitrión tiene que tener la página abierta mientras jugáis. <b>Si el anfitrión está en el móvil</b>: que no bloquee la pantalla y, si sale a WhatsApp a pasar el código, que vuelva a la web enseguida (los demás siguen intentando entrar durante un minuto).</p>`;
+    <p class="note" style="margin-top:12px">Todos necesitáis conexión a internet y abrir este mismo enlace. El anfitrión tiene que tener la página abierta mientras jugáis. <b>Si el anfitrión está en el móvil</b>: que no bloquee la pantalla y, si sale a WhatsApp a pasar el código, que vuelva a la web enseguida (los demás siguen intentando entrar durante un minuto).</p>
+    <details class="card" style="margin-top:12px" ${S.settings.turn ? '' : 'open'}><summary><b>📶 Jugar con datos móviles</b> ${turnParse(S.settings.turn) ? '<span class="ok">✔ activado</span>' : '<span class="note">(sin configurar)</span>'}</summary>
+      <p class="note" style="margin:8px 0">Con 4G/5G muchas compañías no dejan conectar dos móviles directamente. Con un servidor puente gratuito sí: crea una cuenta en <b>dashboard.metered.ca</b>, ve a <b>TURN Server → Add Credential → Show ICE Servers Array</b> y pega aquí todo lo que salga (o el enlace con <i>apiKey</i>). Después pulsa <b>Publicar para todos</b> para que lo tengan tus amigos.</p>
+      <textarea id="turnIn" rows="4" style="width:100%" placeholder="Pega aquí lo de Metered…">${esc(S.settings.turn || '')}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn sm primary" data-on="turnSave">Guardar</button></div>
+    </details>`;
 }
 const list0 = () => myList().length > 0;
 function readName() {
@@ -5933,6 +5962,7 @@ $('#onlineArea').addEventListener('click', async e => {
     return renderOnline();
   }
   const act = t.dataset.on;
+  if (act === 'turnSave') { const v = ($('#turnIn') || {}).value || ''; if (v.trim() && !turnParse(v)) return toast('No reconozco eso: pega el bloque de Metered o el enlace con apiKey'); S.settings.turn = v.trim(); ICE = null; save(true); renderOnline(); return toast(v.trim() ? '📶 Servidor puente guardado. Publica para que lo tengan tus amigos.' : 'Servidor puente quitado'); }
   if (act === 'ready') { const M = O.match; if (M && O.myTeam.length === fmtN(M.format)) { M.teams[M.side] = O.myTeam.slice(); toServer({ t: 'mpick', mid: M.mid, team: O.myTeam, items: O.myBagSel || [] }); renderOnline(); } return; }
   if (act === 'mquit') { const M = O.match; if (M) { toServer({ t: 'mquit', mid: M.mid }); O.match = null; renderOnline(); } return; }
   if (act === 'tour') return openTourDialog();
