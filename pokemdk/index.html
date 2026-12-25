@@ -898,7 +898,7 @@ body.ts-lock{overflow:hidden}
           <button class="btn" data-io="import">⬇ Importar todo</button>
           <button class="btn primary" data-io="publish">📤 Publicar para todos</button>
           <button class="btn danger" data-io="reset">Restaurar demo</button>
-          <span class="note" style="align-self:center">Versión v59</span>
+          <span class="note" style="align-self:center">Versión v60</span>
         </div>
       </aside>
       <div id="fForm"></div>
@@ -5317,9 +5317,12 @@ async function sendRosterTo(conn) {
   const JC = 4000, jn = Math.max(1, Math.ceil(json.length / JC));
   await rawSend(conn, { t: 'roster', ver, parts: jn, media: ids.length });
   for (let i = 0; i < jn; i++) await rawSend(conn, { t: 'rj', ver, i, d: json.slice(i * JC, (i + 1) * JC) });
+  const pubMedia = (window.GAME_PUBLISHED && window.GAME_PUBLISHED.media) || {};
   for (const id of ids) {
     let v = MEDIA[id];
-    if (v instanceof Blob) v = await blobToDataURL(v);
+    /* si ya está publicado en la web, solo se manda su dirección: cada uno lo descarga de la web (rápido y sin cortar la conexión) */
+    if (typeof pubMedia[id] === 'string' && /^[a-z0-9]+\.[a-z0-9]+$/.test(pubMedia[id])) v = GAME_DIR + '/m/' + pubMedia[id];
+    else if (v instanceof Blob) v = await blobToDataURL(v);
     const CH = 12000, n = Math.max(1, Math.ceil(v.length / CH));
     for (let i = 0; i < n; i++) await rawSend(conn, { t: 'm', ver, id, i, n, d: v.slice(i * CH, (i + 1) * CH) });
     if (O.ver !== ver || !conn.open) return;
